@@ -7,6 +7,7 @@ import Modal from "./ui/Modal";
 import CampusLegend from "./CampusLegend";
 import Tutorial from "./Tutorial";
 import RecentLocations from "./RecentLocations";
+import About from "./About";
 import NavigationUI from "./NavigationUI";
 
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
@@ -46,17 +47,6 @@ function CampusNavigator() {
         window.innerWidth >= 1024
     );
     const [filtersOpen, setFiltersOpen] = useState(false);
-
-    useEffect(() => {
-        const closeInfoPanelOnOutsideClick = event => {
-            const target = event.target;
-            if (target.closest?.("#info-panel") || target.closest?.(".location")) return;
-            setIsInfoOpen(false);
-        };
-
-        document.addEventListener("pointerdown", closeInfoPanelOnOutsideClick);
-        return () => document.removeEventListener("pointerdown", closeInfoPanelOnOutsideClick);
-    }, []);
 
     const [modalOpen, setModalOpen] = useState(false);
     const [modalName, setModalName] = useState("");

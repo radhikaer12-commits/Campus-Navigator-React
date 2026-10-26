@@ -12,7 +12,7 @@ export default function ({ currentLocation, selectedLocation, walkTime,isInfoOpe
   return (
     <div className='navigationUI'>
       <p id="navigation-current-loc">{currentLocation?.name}</p>
-      <div className="navigation-route-arrow" role="img" aria-label="toward destination">→</div>
+      <div className="navigation-route-arrow" role="img" aria-label="toward destination"><i class="fa-solid fa-arrow-right"></i></div>
       <p id="navigation-destination-loc">{selectedLocation?.name}</p>
       <div id="navigation-content">
         <button onClick={() => onExit()} id="navigation-exit-btn">Exit</button>

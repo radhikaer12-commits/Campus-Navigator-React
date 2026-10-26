@@ -1,8 +1,4 @@
 
- // Auto-generated road graph from the current campus SVG road elements.
- // Graph nodes use SVG IDs directly: road-svg-0 ... road-svg-77.
- // Connections are inferred where road centerlines intersect or come within 4.5 SVG units.
- // Edge weight = destination road length / 10; inspect inferred junctions before live use.
 
 export const campusGraph = {
   "road-svg-0": {
@@ -435,6 +431,3 @@ export const campusGraph = {
   }
 };
 
-// Add location connectors separately in both directions, for example:
-// campusGraph["library"] = { "road-svg-53": 2.6 };
-// campusGraph["road-svg-53"]["library"] = 2.6;
