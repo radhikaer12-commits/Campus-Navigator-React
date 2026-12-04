@@ -1,0 +1,420 @@
+/* =========================================
+   Profile (Login & Sign-Up) — Mobile First
+   ========================================= */
+
+#main-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 16px 24px;
+    background-color: var(--surface, #F5F7F4);
+    color: #1f2937;
+    position: relative;
+}
+
+#back-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 8px;
+    color: #1f2937;
+    cursor: pointer;
+}
+
+#back-btn:hover {
+    background-color: var(--surface, #F5F7F4);
+}
+
+#login-container,
+#signup-container {
+    width: 100%;
+    max-width: 440px;
+    background-color: #ffffff;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+#login-container h2,
+#signup-container h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+#login-container h3,
+#signup-container h3 {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+#login-container form,
+#signup-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#login-container form input[type="email"],
+#login-container form input[type="tel"],
+#login-container form input[type="password"],
+#signup-container form input[type="number"],
+#signup-container form input[type="email"],
+#signup-container form input[type="password"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+}
+
+.profile-image-upload {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px dashed var(--border, #C8D1CB);
+    border-radius: 6px;
+    background-color: var(--surface, #F5F7F4);
+    font-size: 0.875rem;
+}
+
+.profile-image-upload label {
+    font-weight: 500;
+}
+
+.profile-image-upload img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 1px solid var(--border, #C8D1CB);
+}
+
+.gender-options,
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 8px 0;
+    font-size: 0.9rem;
+}
+
+.gender-options p,
+.radio-group p {
+    width: 100%;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.gender-options label,
+.radio-group label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+#login-container > p,
+#signup-container > p {
+    font-size: 0.875rem;
+    color: #4b5563;
+}
+
+#login-container > p button,
+#signup-container > p button {
+    background: none;
+    border: none;
+    color: #2d6a4f;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 4px;
+    text-decoration: underline;
+}
+
+#login-container > button[type="Submit"],
+#signup-container > button[type="Submit"] {
+    width: 100%;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    background-color: #2d6a4f;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#login-container > button[type="Submit"]:hover,
+#signup-container > button[type="Submit"]:hover {
+    background-color: #245740;
+}
+
+#visitors-mode-container {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border, #C8D1CB);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+#visitors-mode-container p {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+#visitors-mode-container h4 {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+#visitors-mode-container button {
+    width: 100%;
+    padding: 9px 14px;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 6px;
+    background-color: var(--surface, #F5F7F4);
+    color: #1f2937;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#visitors-mode-container button:hover {
+    background-color: #e5ebe6;
+}
+
+/* =========================================
+   UserProfile — Mobile First
+   ========================================= */
+
+.user-profile-page {
+    min-height: 100vh;
+    padding: 16px;
+    background-color: var(--surface, #F5F7F4);
+    color: #1f2937;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.user-profile-card {
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.user-profile-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border, #C8D1CB);
+}
+
+.user-profile-header h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.user-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.user-profile-btn {
+    padding: 7px 14px;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.user-profile-btn:hover {
+    background-color: var(--surface, #F5F7F4);
+}
+
+.user-profile-btn.danger {
+    border-color: #e5b8b8;
+    color: #991b1b;
+}
+
+.user-profile-btn.danger:hover {
+    background-color: #fef2f2;
+}
+
+.user-profile-btn.primary {
+    border-color: #2d6a4f;
+    background-color: #2d6a4f;
+    color: #ffffff;
+}
+
+.user-profile-btn.primary:hover {
+    background-color: #245740;
+}
+
+.user-profile-warning {
+    padding: 12px 14px;
+    border: 1px solid #f3c6c6;
+    border-radius: 8px;
+    background-color: #fef2f2;
+    font-size: 0.875rem;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-profile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.user-profile-details-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.user-profile-details-header h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.user-profile-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 8px;
+    background-color: var(--surface, #F5F7F4);
+}
+
+.user-profile-edit-form input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border, #C8D1CB);
+    border-radius: 6px;
+    background-color: #ffffff;
+    font-size: 0.9rem;
+}
+
+.user-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.user-profile-avatar-wrap {
+    display: flex;
+    justify-content: center;
+}
+
+.user-profile-image {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border, #C8D1CB);
+    background-color: var(--surface, #F5F7F4);
+}
+
+.user-profile-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.92rem;
+}
+
+.user-profile-fields p {
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: var(--surface, #F5F7F4);
+    word-break: break-word;
+}
+
+.user-profile-fields span {
+    font-weight: 600;
+}
+
+/* =========================================
+   Tablet & Desktop Breakpoint
+   ========================================= */
+
+@media (min-width: 768px) {
+    #main-container {
+        padding: 32px 24px;
+    }
+
+    #back-btn {
+        top: 24px;
+        left: 24px;
+    }
+
+    #login-container,
+    #signup-container {
+        padding: 28px;
+    }
+
+    .user-profile-page {
+        padding: 32px 24px;
+    }
+
+    .user-profile-card {
+        padding: 28px;
+    }
+
+    .user-profile-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .user-profile-info {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .user-profile-avatar-wrap {
+        justify-content: flex-start;
+        flex-shrink: 0;
+    }
+
+    .user-profile-fields {
+        flex: 1;
+    }
+}

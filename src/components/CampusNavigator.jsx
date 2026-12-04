@@ -4,7 +4,7 @@ import Header from "./Header";
 import Map from "./Map";
 import InfoPanel from "./InfoPanel";
 import Modal from "./ui/Modal";
-import CampusLegend from "./CampusLegend";
+import { CampusLegend } from "./CampusLegend";
 import Tutorial from "./Tutorial";
 import RecentLocations from "./RecentLocations";
 import About from "./About";
@@ -16,21 +16,37 @@ import Toast from "./ui/Toast";
 import LeftPanel from "./LeftPanel";
 import { saveNotification } from "../utils/getNotifications";
 import { findShortestRoute } from "../utils/findShortestRoute";
+import { useAuth } from "../Context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+
+
+import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
 
 function CampusNavigator() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const { User, setUser } = useAuth();
+    const { visitorsMode, setVisitorsMode } = useAuth();
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+    const { items: locations, loading, error } = useSelector(
+        state => state.locations
+    )
+    useEffect(() => {
+        dispatch(fetchLocations());
+    }, [dispatch]);
+    const selectedLocation = useSelector(
+        state => state.location.selectedLocation
+    );
+    useEffect(() => {
+        const recent = JSON.parse(
+            localStorage.getItem("recentLocations") || "[]"
+        );
 
-    const [selectedLocation, setSelectedLocation] = useState(() => {
-        try {
-            const recent = JSON.parse(
-                localStorage.getItem("recentLocations")
-            ) || [];
-
-            return recent.length > 0 ? recent[0] : null;
-        } catch {
-            return null;
+        if (recent.length > 0) {
+            dispatch(setSelectedLocation(recent[0]));
         }
-    });
+    }, [dispatch]);
 
     const [search, setSearch] = useState("");
     const [isSearchBar, setSearchBar] = useState(false);
@@ -167,6 +183,11 @@ function CampusNavigator() {
             alert(`You are already in ${currentLocation.name}.`);
             return;
         }
+        if (selectedLocation.category === "hostel" && !User && !visitorsMode) {
+            alert("Restricted Access! Identity verification required. Please log-in or sign-in first. ");
+            navigate("/users/");
+            return;
+        }
 
         const svg = document.querySelector("#map-container svg");
         const path = findShortestRoute(svg, currentLocation, selectedLocation);
@@ -187,7 +208,7 @@ function CampusNavigator() {
 
     function handleLocationSelect(location) {
 
-        setSelectedLocation(location);
+        dispatch(setSelectedLocation(location));
         setRoute([]);
 
         setIsInfoOpen(true);
@@ -299,34 +320,12 @@ function CampusNavigator() {
                     <TransformComponent>
 
                         <Map
-                            selectedLocation={
-                                selectedLocation
-                            }
-
-                            setSelectedLocation={
-                                setSelectedLocation
-                            }
 
                             selectedCategory={
                                 selectedCategory
                             }
-
-                            setIsInfoOpen={
-                                setIsInfoOpen
-                            }
-
-                            onLocationSelect={
-                                handleLocationSelect
-                            }
-
-                            currentLocation={
-                                currentLocation
-                            }
                             route={route}
                             setMenuOpen={setMenuOpen}
-                            mapTheme={mapTheme}
-                            setMapTheme={setMapTheme}
-                            setSelectedCategory={setSelectedCategory}
 
                         />
 
@@ -336,9 +335,6 @@ function CampusNavigator() {
 
 
                 <InfoPanel
-                    selectedLocation={
-                        selectedLocation
-                    }
 
                     isInfoOpen={
                         isInfoOpen
@@ -382,7 +378,7 @@ function CampusNavigator() {
                             )}
 
                             {modalName === "about" && (
-                                <About/>
+                                <About />
                             )}
                             {modalName === "howtouse" && (
                                 <HowToUse setTutorialActive={setTutorialActive} setModalOpen={setModalOpen} />

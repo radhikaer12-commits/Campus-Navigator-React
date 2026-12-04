@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import "./Tutorial.css";
-import { locations } from "../data/locations";
-
 function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen, setToastContent, setToastActive, setSearchBar,
     setSelectedLocation
 }) {

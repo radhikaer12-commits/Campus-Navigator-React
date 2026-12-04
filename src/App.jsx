@@ -1,7 +1,9 @@
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
 import { Routes, Route } from "react-router-dom"
-import CampusLegend from "./components/CampusLegend";
+import { CampusLegend } from "./components/CampusLegend";
+import Admin from "./components/Admin";
+import Userfeedback from "./components/Userfeedback";
 
 import "./App.css";
 import "./components/howtouse.css";
@@ -16,6 +18,13 @@ import "./components/ui/modal.css";
 import "./components/mobilemenu.css";
 import "./components/notifications.css";
 import "./components/recentlocations.css";
+import "./components/profile.css";
+import Profile from "./components/Profile";
+import UserProfile from "./components/UserProfile";
+import MapInformation from "./components/MapInformation";
+import FeedbackForm from "./components/FeedbackForm";
+
+
 
 function App() {
 
@@ -33,8 +42,23 @@ function App() {
         path="/campuslegend/feedback"
         element={<CampusLegend />}
       />
+      <Route
+        path="/users/"
+        element={<Profile />}>
+
+      </Route>
+      <Route path="users/:userId"
+        element={<UserProfile />}>
+
+      </Route>
+      <Route path='/admin' element={<Admin />}>
+        <Route path='userfeedback' element={<Userfeedback />}></Route>
+        <Route path='editing-map-locations' element={<MapInformation />}></Route>
+      </Route>
+      <Route path='/feedback-form' element={<FeedbackForm />}></Route>
 
     </Routes>
+
   );
 }
 export default App;

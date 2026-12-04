@@ -15,6 +15,10 @@ function MobileMenu({menuOpen,onHowToUse,onTheme,darkMode,onAbout,onRecent,onLeg
             <button onClick={onLegend}>Campus Legend</button>
             <button onClick={onTheme}>{darkMode ? "Light Mode" : "Dark Mode"}</button>
             <button onClick={onAbout} id="about-btn">About</button>
+            <button onClick={()=>{
+                navigate("/feedback-form");
+            }} id="feedback-btn">Feedback</button>
+
         </div>
     );
 }

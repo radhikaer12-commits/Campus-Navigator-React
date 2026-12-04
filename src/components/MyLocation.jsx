@@ -1,5 +1,3 @@
-import { useState } from "react";
-import { locations } from "../data/locations";
 
 function MyLocation({currentLocation,setSelectedLocation,setIsInfoOpen}) {
     const handleLocationClick = () => {

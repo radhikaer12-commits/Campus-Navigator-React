@@ -238,17 +238,6 @@
     .legend-header h2 {
         font-size: 21px;
     }
-<<<<<<< HEAD
-}
-
-.feedback-highlight {
-    border: 2px solid #4f46e5;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
-    transition: all 0.3s ease;
-    scroll-margin-top: 24px;
-=======
 
     .feedback-highlight {
         padding: 14px;
@@ -265,5 +254,4 @@
     color: #16a34a;
     font-size: 14px;
     margin-top: 10px;
->>>>>>> e7565e8ba63ce2e64db173b96ec79d159e18c190
 }

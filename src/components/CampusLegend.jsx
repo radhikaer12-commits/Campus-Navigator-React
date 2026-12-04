@@ -3,18 +3,15 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import "./CampusLegend.css";
 
-function CampusLegend() {
+export function CampusLegend() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
-<<<<<<< HEAD
-=======
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
->>>>>>> e7565e8ba63ce2e64db173b96ec79d159e18c190
   const location = useLocation();
   const feedbackRef = useRef(null);
 
@@ -207,4 +204,3 @@ function CampusLegend() {
   );
 }
 
-export default CampusLegend;
