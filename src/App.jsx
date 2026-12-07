@@ -15,12 +15,9 @@ import "./components/filters.css";
 import "./components/infopanel.css";
 import "./components/ui/toast.css";
 import "./components/ui/modal.css";
-// import "./components/mobilemenu.css";
+import "./components/mobilemenu.css";
 import "./components/notifications.css";
 import "./components/recentlocations.css";
-<<<<<<< HEAD:campus-navigator-react/src/App.jsx
-import Error from "./components/ui/Error";
-=======
 import "./components/profile.css";
 import Profile from "./components/Profile";
 import UserProfile from "./components/UserProfile";
@@ -28,7 +25,6 @@ import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
 
 
->>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/App.jsx
 
 function App() {
 
@@ -60,11 +56,6 @@ function App() {
         <Route path='editing-map-locations' element={<MapInformation />}></Route>
       </Route>
       <Route path='/feedback-form' element={<FeedbackForm />}></Route>
-
-      <Route
-        path="*"
-        element={<Error />}
-      />
 
     </Routes>
 

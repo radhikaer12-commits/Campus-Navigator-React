@@ -9,7 +9,6 @@ import Tutorial from "./Tutorial";
 import RecentLocations from "./RecentLocations";
 import About from "./About";
 import NavigationUI from "./NavigationUI";
-import About from './About';
 
 import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
 import HowToUse from "./HowToUse";
@@ -25,9 +24,6 @@ import { useSelector, useDispatch } from "react-redux";
 import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
 
 function CampusNavigator() {
-<<<<<<< HEAD:campus-navigator-react/src/components/CampusNavigator.jsx
-    // const [menuOpen, setMenuOpen] = useState(false);
-=======
     const [menuOpen, setMenuOpen] = useState(false);
     const { User, setUser } = useAuth();
     const { visitorsMode, setVisitorsMode } = useAuth();
@@ -46,7 +42,6 @@ function CampusNavigator() {
         const recent = JSON.parse(
             localStorage.getItem("recentLocations") || "[]"
         );
->>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/components/CampusNavigator.jsx
 
         if (recent.length > 0) {
             dispatch(setSelectedLocation(recent[0]));
@@ -202,39 +197,13 @@ function CampusNavigator() {
         }
         setRoute(path);
         setWalkTime(Math.round((path.weight ?? 0) * 0.1));
-
-        document.querySelector(".navigationUI")?.classList.add("active");
-        document.querySelector("header")?.classList.add("navigation-header-hidden");
-        document.querySelector("#current-location-container")?.style.setProperty("display", "none");
-
+        document.querySelector(".navigationUI").classList.add("active");
+        document.querySelector("header").style.display = "none";
+        document.querySelector("#current-location-container").style.display = "none";
         setIsInfoOpen(false);
         setFiltersOpen(false);
+        setMenuOpen(false);
     }
-
-    useEffect(() => {
-        const navigationUI = document.querySelector(".navigationUI");
-
-        if (!navigationUI) return;
-
-        const observer = new MutationObserver(() => {
-            if (!navigationUI.classList.contains("active")) {
-                document.querySelector("header")?.classList.remove("navigation-header-hidden");
-
-                const currentLocationContainer = document.querySelector("#current-location-container");
-
-                if (currentLocationContainer) {
-                    currentLocationContainer.style.display = "";
-                }
-            }
-        });
-
-        observer.observe(navigationUI, {
-            attributes: true,
-            attributeFilter: ["class"]
-        });
-
-        return () => observer.disconnect();
-    }, []);
 
 
     function handleLocationSelect(location) {
@@ -300,8 +269,8 @@ function CampusNavigator() {
                 setIsInfoOpen={setIsInfoOpen}
 
                 darkMode={darkMode}
-                // menuOpen={menuOpen}
-                // setMenuOpen={setMenuOpen}
+                menuOpen={menuOpen}
+                setMenuOpen={setMenuOpen}
                 onAbout={onAbout}
                 onLegend={onLegend}
                 onRecent={onRecent}
@@ -356,14 +325,7 @@ function CampusNavigator() {
                                 selectedCategory
                             }
                             route={route}
-<<<<<<< HEAD:campus-navigator-react/src/components/CampusNavigator.jsx
-                            // setMenuOpen={setMenuOpen}
-                            mapTheme={mapTheme}
-                            setMapTheme={setMapTheme}
-                            setSelectedCategory={setSelectedCategory}
-=======
                             setMenuOpen={setMenuOpen}
->>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/components/CampusNavigator.jsx
 
                         />
 
@@ -463,7 +425,7 @@ function CampusNavigator() {
                         }
                         setFiltersOpen={setFiltersOpen}
                         setIsInfoOpen={setIsInfoOpen}
-                        onRecent={onRecent}
+                        setMenuOpen={setMenuOpen}
                         setToastContent={setToastContent}
                         setToastActive={setToastActive}
                         setSearchBar={setSearchBar}

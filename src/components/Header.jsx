@@ -1,100 +1,38 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import MobileMenu from "./MobileMenu";
 import SearchBar from "./SearchBar";
+import SearchFilters from "./SearchFilters";
+import MapThemePalette from "./MapThemePalette";
+import Filters from "./Filters";
 import MyLocation from "./MyLocation";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 
 function Header({
-    search,
-    setSearch,
-    setSelectedLocation,
-    onTheme,
-    setIsInfoOpen,
-    darkMode,
-    onHowToUse,
-    onRecent,
-    onAbout,
-    onLegend,
-    setToastContent,
-    setToastActive,
-    currentLocation,
-    setSearchBar,
-    isSearchBar
+    search, setSearch, setSelectedLocation, onTheme, setIsInfoOpen, darkMode, onHowToUse,
+    menuOpen, setMenuOpen, onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
+    setSearchBar, isSearchBar
 }) {
     const { User, setUser } = useAuth();
     const [isFood, setOnFood] = useState(false);
-<<<<<<< HEAD:campus-navigator-react/src/components/Header.jsx
-
-    if (
-        document.querySelector(".navigationUI")
-            ?.classList.contains("active")
-    ) {
-        document.querySelector("#search-wrapper")
-            ?.classList.add("hidden");
-=======
     const {visitorsMode, setVisitorsMode} = useAuth();
     const navigate = useNavigate();
     function toggleMenu() {
         setMenuOpen(!menuOpen);
->>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/components/Header.jsx
     }
-
+    function handleHowToUse() {
+        setMenuOpen(false);
+        onHowToUse();
+    }
+    if (document.querySelector(".navigationUI")?.classList.contains("active")) {
+        document.querySelector('#search-wrapper')?.classList.add('hidden');
+    };
     return (
-            <header className="main-header">
-            {/* LEFT: Logo */}
-            <div className="header-logo">
-                <Link to="/" id="logo">
-                    Explore <span>U.</span>
-                </Link>
-            </div>
+        <header>
+            <nav>
+                <div id="nav-title">
+                    <button id="logo">Explore <span>U.</span></button>
 
-<<<<<<< HEAD:campus-navigator-react/src/components/Header.jsx
-            {/* AFTER LOGO: Search */}
-            <div className="header-search">
-                <SearchBar
-                    search={search}
-                    setSearch={setSearch}
-                    setSelectedLocation={setSelectedLocation}
-                    setIsInfoOpen={setIsInfoOpen}
-                    isFood={isFood}
-                    setOnFood={setOnFood}
-                    setToastActive={setToastActive}
-                    setToastContent={setToastContent}
-                    isSearchBar={isSearchBar}
-                    setSearchBar={setSearchBar}
-                />
-            </div>
-
-            {/* CENTRE: Navigation */}
-            <nav className="navbar-links">
-                <Link to="/" className="navbar-link">Home</Link>
-
-                <button
-                    id="recent-locations-btn"
-                    className="navbar-link"
-                    onClick={onRecent}
-                >
-                    Recent Locations
-                </button>
-
-                <button className="navbar-link" onClick={onLegend}>
-                    Campus Legend
-                </button>
-
-                <button className="navbar-link" onClick={onHowToUse}>
-                    How to Use
-                </button>
-
-                <button className="navbar-link" onClick={onAbout}>
-                    About
-                </button>
-
-                <button className="navbar-link" onClick={onTheme}>
-                    {darkMode ? "Light Mode" : "Dark Mode"}
-                </button>
-=======
                 </div>
                 <div id='search-wrapper'>
                     <SearchBar
@@ -140,19 +78,17 @@ function Header({
                     : "fa-solid fa-bars"
                 }></i></button>
 
->>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/components/Header.jsx
             </nav>
+            <MobileMenu menuOpen={menuOpen}
+                onTheme={onTheme}
+                darkMode={darkMode}
+                onHowToUse={handleHowToUse}
+                onAbout={onAbout}
+                onLegend={onLegend}
+                onRecent={onRecent}
 
-            {/* RIGHT: Current Location */}
-            <div className="header-location">
-                <MyLocation
-                    currentLocation={currentLocation}
-                    setSelectedLocation={setSelectedLocation}
-                    setIsInfoOpen={setIsInfoOpen}
-                />
-            </div>
-    </header>
+            />
+        </header>
     );
 }
-
 export default Header;
