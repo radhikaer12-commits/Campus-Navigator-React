@@ -1,8 +1,13 @@
-// import { dijkstra } from "../utils/dijkstra";
 import { getCurrentStatus } from "../utils/status";
+import { useSelector } from "react-redux";
 
-function InfoPanel({ selectedLocation, isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent }) {
+function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent }) {
 
+    const selectedLocation = useSelector(
+        state => state.location.selectedLocation
+    );
+
+    if (!selectedLocation) return null;
     const status = selectedLocation
         ? getCurrentStatus(selectedLocation)
         : null;

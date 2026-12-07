@@ -1,4 +1,4 @@
-import { locations } from "../data/locations";
+import { useSelector } from "react-redux";
 import { foodOutlets } from "../data/FoodOutlets";
 import { useState } from "react";
 import SearchFilters from "./SearchFilters";
@@ -6,6 +6,7 @@ import SearchFilters from "./SearchFilters";
 function SearchBar({ search, setSearch, setSelectedLocation, setIsInfoOpen, isFood, setOnFood, setToastActive, setToastContent, isSearchBar,
     setSearchBar
 }) {
+    const locations = useSelector(state => state.locations.items);
     const query = search.trim().toLowerCase();
     let matches = [];
     const [recentSearches, setRecentSearches] = useState([]);

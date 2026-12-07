@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import "./CampusLegend.css";
 
-function CampusLegend() {
+export function CampusLegend() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [feedbackSubmitted, setFeedbackSubmitted] = useState(false);
 
@@ -204,4 +204,3 @@ function CampusLegend() {
   );
 }
 
-export default CampusLegend;

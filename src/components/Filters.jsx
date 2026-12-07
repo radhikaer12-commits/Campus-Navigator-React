@@ -1,5 +1,4 @@
-
-import { locations } from "../data/locations";
+import { useSelector } from "react-redux";
 import { categoryIcons } from "../data/categoryIcons";
 
 function Filters({
@@ -8,6 +7,7 @@ function Filters({
     filtersOpen,
     setFiltersOpen
 }) {
+    const locations = useSelector(state=>state.locations.items);
     const categories = [
         "all",
         ...new Set(locations.map(location => location.category))

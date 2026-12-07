@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
 import "./Tutorial.css";
+<<<<<<< HEAD:campus-navigator-react/src/components/Tutorial.jsx
 import { locations } from "../data/locations";
 
 function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen,onRecent, setToastContent, setToastActive, setSearchBar,
     setSelectedLocation,
+=======
+function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen, setToastContent, setToastActive, setSearchBar,
+    setSelectedLocation
+>>>>>>> 72ad14a5fdc1094d4d365734c50f45f2de3b3ec6:src/components/Tutorial.jsx
 }) {
     const [step, setStep] = useState(0);
     const [highlight, setHighlight] = useState(null);
@@ -70,36 +75,46 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen,onRecent, set
         setStep(0);
     }, [active]);
 
+
     useEffect(() => {
-        if (!active) return;
+        if (!active) {
+            setHighlight(null);
+            return;
+        }
 
         const currentStep = steps[step];
 
         if (!currentStep) return;
 
+        let scrollTimeout;
+        let highlightTimeout;
 
-        if (currentStep.action) {
-            currentStep.action()
-        }
         const updateHighlight = () => {
-            const element = document.querySelector(currentStep.selector);
+            const element = document.querySelector(
+                currentStep.selector
+            );
 
-            if (element) {
-                const rect = element.getBoundingClientRect();
-
-                setHighlight({
-                    top: rect.top,
-                    left: rect.left,
-                    width: rect.width,
-                    height: rect.height
-                });
-            } else {
+            if (!element) {
                 setHighlight(null);
+                return;
             }
+
+            const rect = element.getBoundingClientRect();
+
+            setHighlight({
+                top: rect.top,
+                left: rect.left,
+                width: rect.width,
+                height: rect.height
+            });
         };
 
+        if (currentStep.action) {
+            currentStep.action();
+        }
+
         if (currentStep.selector === "#navigation-btn") {
-            setTimeout(() => {
+            scrollTimeout = setTimeout(() => {
                 const button = document.querySelector("#navigation-btn");
                 const infoContent = document.querySelector("#info-content");
 
@@ -117,8 +132,10 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen,onRecent, set
                         behavior: "smooth"
                     });
 
-                    // Update highlight after the smooth scroll
-                    setTimeout(updateHighlight, 400);
+                    highlightTimeout = setTimeout(
+                        updateHighlight,
+                        400
+                    );
                 } else {
                     updateHighlight();
                 }
@@ -126,27 +143,13 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen,onRecent, set
         } else {
             updateHighlight();
         }
-        const element = document.querySelector(
-            currentStep.selector
-        );
 
-        if (element) {
-            const rect = element.getBoundingClientRect();
-
-            setHighlight({
-                top: rect.top,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height
-            });
-        } else {
-            setHighlight(null);
-        }
-        if (currentStep.action) {
-            currentStep.action(false);
-        }
-
+        return () => {
+            clearTimeout(scrollTimeout);
+            clearTimeout(highlightTimeout);
+        };
     }, [active, step]);
+
 
     if (!active) return null;
 
