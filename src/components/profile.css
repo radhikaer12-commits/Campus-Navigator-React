@@ -148,8 +148,8 @@
     text-decoration: underline;
 }
 
-#login-container > button[type="Submit"],
-#signup-container > button[type="Submit"] {
+#login-container form button[type="submit"],
+#signup-container form button[type="submit"] {
     width: 100%;
     padding: 10px 16px;
     border: none;
@@ -161,9 +161,14 @@
     cursor: pointer;
 }
 
-#login-container > button[type="Submit"]:hover,
-#signup-container > button[type="Submit"]:hover {
+#login-container form button[type="submit"]:hover,
+#signup-container form button[type="submit"]:hover {
     background-color: #245740;
+}
+
+.auth-error {
+    color: #b42318;
+    font-size: 0.875rem;
 }
 
 #visitors-mode-container {
@@ -256,7 +261,7 @@
     border-radius: 6px;
     background-color: #ffffff;
     color: #1f2937;
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 500;
     cursor: pointer;
 }
@@ -350,6 +355,20 @@
     object-fit: cover;
     border: 1px solid var(--border, #C8D1CB);
     background-color: var(--surface, #F5F7F4);
+}
+
+.user-profile-avatar-fallback {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border, #C8D1CB);
+    background-color: var(--surface, #F5F7F4);
+    color: #315c45;
+    font-size: 2rem;
+    font-weight: 600;
 }
 
 .user-profile-fields {

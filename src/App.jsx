@@ -23,6 +23,7 @@ import Profile from "./components/Profile";
 import UserProfile from "./components/UserProfile";
 import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
+import AdminGraphs from "./components/AdminGraphs";
 
 
 
@@ -54,6 +55,7 @@ function App() {
       <Route path='/admin' element={<Admin />}>
         <Route path='userfeedback' element={<Userfeedback />}></Route>
         <Route path='editing-map-locations' element={<MapInformation />}></Route>
+        <Route path='graphs' element={<AdminGraphs />}></Route>
       </Route>
       <Route path='/feedback-form' element={<FeedbackForm />}></Route>
 

@@ -21,7 +21,7 @@ import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 
 
-import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
+import { clearSelectedLocation, fetchLocations, setSelectedLocation } from "../redux/locationSlice";
 
 function CampusNavigator() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -51,7 +51,7 @@ function CampusNavigator() {
     const [search, setSearch] = useState("");
     const [isSearchBar, setSearchBar] = useState(false);
 
-    const [selectedCategory, setSelectedCategory] = useState("all");
+    const [selectedCategory, setSelectedCategory] = useState("");
 
     const [darkMode, setDarkMode] = useState(() => {
         return localStorage.getItem("darkMode") === "true";
@@ -256,9 +256,7 @@ function CampusNavigator() {
                 search={search}
                 setSearch={setSearch}
 
-                setSelectedLocation={
-                    setSelectedLocation
-                }
+                setSelectedLocation={handleLocationSelect}
 
 
                 onTheme={() =>
@@ -324,6 +322,7 @@ function CampusNavigator() {
                             selectedCategory={
                                 selectedCategory
                             }
+                            onLocationSelect={handleLocationSelect}
                             route={route}
                             setMenuOpen={setMenuOpen}
 
@@ -363,7 +362,7 @@ function CampusNavigator() {
                                         : "About"
                         }>
                             {modalName === "recent" && <RecentLocations
-                                recentLocations={recentLocations} setSelectedLocation={setSelectedLocation}
+                                recentLocations={recentLocations} setSelectedLocation={handleLocationSelect}
                                 setIsInfoOpen={setIsInfoOpen} setModalOpen={setModalOpen} />}
                             {modalName === "legend" && (
                                 <CampusLegend
@@ -373,7 +372,7 @@ function CampusNavigator() {
                                         setModalName(null);
                                     }}
                                     setSearch={setSearch}
-                                    setSelectedLocation={setSelectedLocation}
+                                    setSelectedLocation={handleLocationSelect}
                                 />
                             )}
 
@@ -425,11 +424,16 @@ function CampusNavigator() {
                         }
                         setFiltersOpen={setFiltersOpen}
                         setIsInfoOpen={setIsInfoOpen}
-                        setMenuOpen={setMenuOpen}
                         setToastContent={setToastContent}
                         setToastActive={setToastActive}
                         setSearchBar={setSearchBar}
-                        setSelectedLocation={setSelectedLocation}
+                        setSelectedLocation={location => {
+                            if (location) {
+                                handleLocationSelect(location);
+                            } else {
+                                dispatch(clearSelectedLocation());
+                            }
+                        }}
                     />
                 )}
 

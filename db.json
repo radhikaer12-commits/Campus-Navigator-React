@@ -1830,7 +1830,7 @@
     },
     {
       "id": "haveli",
-      "name": "The Haveli",
+      "name": "Samosa Express",
       "category": "food",
       "type": "restaurant",
       "schedule": {
@@ -2464,5 +2464,27 @@
         "Outdoor Events"
       ]
     }
-  ]
+  ],
+  "users": [
+    {
+      "id": "admin",
+      "email": "admin@campus.com",
+      "password": "admin123",
+      "role": "admin",
+      "label": "Admin",
+      "joinedOn": "2026-12-07T00:00:00.000Z"
+    },
+    {
+      "universityId": "2510992824",
+      "email": "mahikadhull03@gmail.com",
+      "password": "1234",
+      "label": "Student",
+      "shift": "Evening",
+      "gender": "Female",
+      "profileImage": null,
+      "joinedOn": "2026-12-07T18:03:00.492Z",
+      "id": "qEeyy7dhR7Y"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

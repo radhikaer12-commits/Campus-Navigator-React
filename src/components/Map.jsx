@@ -1,16 +1,14 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { useDispatch, useSelector } from "react-redux";
-import { setSelectedLocation } from "../redux/locationSlice";
+import { useSelector } from "react-redux";
 
 function Map({
     selectedCategory = "all",
     setMenuOpen = () => {},
+    onLocationSelect,
     route = []
 }) {
-
-    const dispatch = useDispatch();
 
     // Get selected location from Redux
     const selectedLocation = useSelector(
@@ -122,8 +120,6 @@ function Map({
                 return;
             }
 
-            console.log("Selected location:", location);
-
             const box = building.getBoundingClientRect();
             const mapBox = mapRef.current.getBoundingClientRect();
 
@@ -133,7 +129,7 @@ function Map({
                 y: box.top - mapBox.top
             });
 
-            dispatch(setSelectedLocation(location));
+            onLocationSelect(location);
 
             setMenuOpen(false);
         }
@@ -150,7 +146,7 @@ function Map({
             );
         };
 
-    }, [mapLoaded, locations, dispatch, setMenuOpen]);
+    }, [mapLoaded, locations, onLocationSelect, setMenuOpen]);
 
 
     // Highlight selected building

@@ -541,7 +541,8 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    column-gap: 0;
+    row-gap: 8px;
     flex-wrap: wrap;
     overflow: visible;
 }
@@ -554,9 +555,34 @@ nav > * {
     flex: 0 0 auto;
 }
 
-#search-wrapper {
-    flex: 1 1 240px;
+#search-nav-group {
+    flex: 1 1 650px;
     min-width: 0;
+    display: flex;
+    align-items: center;
+    transition: flex-basis 0.3s ease;
+}
+
+#search-wrapper {
+    flex: 0 0 55px;
+    min-width: 0;
+    width: 55px;
+    max-width: 55px;
+    overflow: hidden;
+    transition: flex-basis 0.3s ease, width 0.3s ease, max-width 0.3s ease;
+}
+
+#search-wrapper.search-open {
+    flex: 0 0 300px;
+    width: 300px;
+    max-width: 300px;
+    overflow: visible;
+}
+
+#search-wrapper.search-closed {
+    flex: 0 0 44px;
+    width: 44px;
+    max-width: 44px;
 }
 
 #search-wrapper input {
@@ -564,8 +590,41 @@ nav > * {
     min-width: 0;
 }
 
-#menu-btn {
+#admin-dashboard-btn {
     flex: 0 0 auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+#campus-nav-links {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0px;
+    margin: 15px;
+    overflow: visible;
+    transition: flex 0.3s ease;
+}
+
+#campus-nav-links button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.1;
+    white-space: normal;
+    transition: font-size 0.3s ease, padding 0.3s ease;
+}
+
+#campus-nav-links.searching button {
+    padding: 3px;
+    font-size: 0.9rem;
 }
 
 
@@ -574,12 +633,13 @@ nav > * {
         opacity 0.35s ease,
         fill 0.35s ease,
         stroke 0.5s ease,
-        filter 0.35s ease;
+        filter 0.35s ease,
+        transform 0.25s ease;
 }
 
 .location:hover {
     cursor: pointer;
-    stroke-width: 5px;
+    stroke-width: 4px;
     fill: var(--academic);
     stroke: var(--academic_stroke);
 }
@@ -629,17 +689,33 @@ nav > * {
 .location.highlight {
     fill: var(--highlight-stroke);
     stroke: var(--highlight-fill);
-    stroke-width: 7px;
-    filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.3));
+    stroke-width: 4px;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
 }
 
 .location.selected-building {
     fill: var(--selected-fill);
     opacity: 0.8;
     stroke: var(--selected-stroke);
-    stroke-width: 5px;
+    stroke-width: 4px;
     filter:
-        drop-shadow(0 0 1px var(--selected-stroke)) drop-shadow(0 0 1px var(--selected-stroke)) drop-shadow(0 0 1px var(--selected-stroke));
+        drop-shadow(0 0 1px var(--selected-stroke)) drop-shadow(0 0 1px var(--selected-stroke));
+}
+
+#library,
+#chai-vyanjan {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.5);
+}
+
+#ATM,
+#salon,
+#dohful,
+#amul {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(1.6, 1);
 }
 
 

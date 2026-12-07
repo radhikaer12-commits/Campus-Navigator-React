@@ -1,172 +1,167 @@
-import { useSelector } from "react-redux";
-import { foodOutlets } from "../data/FoodOutlets";
-import { useState } from "react";
-import SearchFilters from "./SearchFilters";
+import { useState } from 'react';
+import { useSelector } from 'react-redux';
+import { foodOutlets } from '../data/FoodOutlets';
+import SearchFilters from './SearchFilters';
 
-function SearchBar({ search, setSearch, setSelectedLocation, setIsInfoOpen, isFood, setOnFood, setToastActive, setToastContent, isSearchBar,
+function SearchBar({
+    search,
+    setSearch,
+    setSelectedLocation,
+    setIsInfoOpen,
+    isFood,
+    setOnFood,
+    setToastActive,
+    setToastContent,
+    isSearchBar,
     setSearchBar
 }) {
-    const locations = useSelector(state => state.locations.items);
-    const query = search.trim().toLowerCase();
-    let matches = [];
+    const { items: locations, loading, error } = useSelector(state => state.locations);
     const [recentSearches, setRecentSearches] = useState([]);
     const [showRecentSearches, setShowRecentSearches] = useState(false);
-    if (isFood) {
-        matches = foodOutlets.filter(foodOutlet =>
-            foodOutlet.menu.some(item =>
-                item.name.toLowerCase().includes(query)
-            ) ||
-            foodOutlet.name.toLowerCase().includes(query)
-        )
-    } else {
-        matches = locations.filter(location =>
-            location.name.toLowerCase().includes(query) ||
-            location.description.toLowerCase().includes(query) ||
-            location.category.toLowerCase().includes(query) ||
-            location.facilities.some(facility =>
-                facility.toLowerCase().includes(query)
-            )
-        )
-    }
-    function findFoodLocation(foodOutlet) {
-        return locations.find(loc =>
-            loc.id === foodOutlet.id
-        )
-    }
-    const saveSearch = (location) => {
-        if (!location) return;
+    const [showResults, setShowResults] = useState(false);
+    const query = search.trim().toLowerCase();
 
-        const history = JSON.parse(
-            localStorage.getItem("search-history") || "[]"
-        );
+    const matches = query
+        ? isFood
+            ? foodOutlets.filter(foodOutlet => {
+                const outletLocation = locations.find(location =>
+                    location.id === (foodOutlet.locationId || foodOutlet.id)
+                );
+                const outletName = outletLocation?.name || foodOutlet.name;
+                return outletName.toLowerCase().includes(query) ||
+                    foodOutlet.menu.some(item => item.name.toLowerCase().includes(query));
+            })
+            : locations.filter(location => {
+                const searchableText = [
+                    location.name,
+                    location.description,
+                    location.category,
+                    ...(location.facilities || [])
+                ].filter(Boolean).join(' ').toLowerCase();
 
+                return searchableText.includes(query);
+            })
+        : [];
+
+    function loadRecentSearches() {
+        const history = JSON.parse(localStorage.getItem('search-history') || '[]');
+        setRecentSearches(history);
+        setShowRecentSearches(true);
+    }
+
+    function saveSearch(location) {
+        const history = JSON.parse(localStorage.getItem('search-history') || '[]');
         const newSearch = {
             id: location.id,
             name: location.name,
-            category: location.category || "food",
-            dateTime: new Date().toLocaleString("en-IN")
+            category: location.category || 'food',
+            dateTime: new Date().toLocaleString('en-IN')
         };
-
         const updatedHistory = [
             newSearch,
             ...history.filter(item => item.id !== newSearch.id)
         ].slice(0, 20);
 
-        localStorage.setItem(
-            "search-history",
-            JSON.stringify(updatedHistory)
-        );
-    };
+        localStorage.setItem('search-history', JSON.stringify(updatedHistory));
+    }
+
     function handleResultClick(result) {
         const location = isFood
-            ? findFoodLocation(result)
+            ? locations.find(item => item.id === (result.locationId || result.id))
             : result;
+
+        if (!location) return;
+
         setSelectedLocation(location);
         setIsInfoOpen(true);
         setSearch(location.name);
-        document.querySelector('#search-results')?.classList.add('hidden');
+        setShowResults(false);
+        setShowRecentSearches(false);
         saveSearch(location);
     }
-    function loadRecentSearches() {
-        const history = JSON.parse(
-            localStorage.getItem("search-history") || "[]"
-        );
 
-        setRecentSearches(history);
-        setShowRecentSearches(true);
+    function handleToggleSearch() {
+        const opening = !isSearchBar;
+        setSearchBar(opening);
+        setShowResults(opening && Boolean(query));
+        setShowRecentSearches(false);
     }
+
     return (
         <div className="search-container">
-            <button id="search-toggle-btn" onClick={() => {
-                setSearchBar(prev => !prev);
-                document.querySelector("#search-results").classList.toggle("hidden");
-            }}>
+            <button id="search-toggle-btn" type="button" aria-label="Toggle search"
+                aria-expanded={isSearchBar} onClick={handleToggleSearch}>
                 <i className="fa-solid fa-magnifying-glass search-icon"></i>
             </button>
-            {isSearchBar &&
+
+            {isSearchBar && (
                 <div className="search-bar">
-                    <input type="search" id="search" placeholder={isFood ? "Search food..." : "Search buildings, labs, offices..."}
+                    <input
+                        type="search"
+                        id="search"
+                        autoFocus
+                        aria-label="Search campus locations"
+                        placeholder={isFood ? 'Search food...' : 'Search campus locations...'}
                         value={search}
                         onFocus={loadRecentSearches}
-                        onBlur={() => {
+                        onChange={event => {
+                            setSearch(event.target.value);
                             setShowRecentSearches(false);
+                            setShowResults(Boolean(event.target.value.trim()));
                         }}
-                        onChange={(event) => {
-                            setSearch(event.target.value)
-                            if (event.target.value.trim() == '') {
-                                loadRecentSearches();
-                            } else {
-                                setShowRecentSearches(false);
-                            }
-                        }}
-
                     />
-                    <SearchFilters setOnFood={setOnFood} setToastContent={setToastContent} setToastActive={setToastActive}
-                        isFood={isFood} />
+                    <SearchFilters
+                        setOnFood={setOnFood}
+                        setToastContent={setToastContent}
+                        setToastActive={setToastActive}
+                        isFood={isFood}
+                    />
                 </div>
-            }
-            {showRecentSearches && !search.trim() && recentSearches.length > 0 && (
+            )}
+
+            {showRecentSearches && !query && recentSearches.length > 0 && isSearchBar && (
                 <div className="recent-searches">
                     <div className="recent-searches-header">
                         <h4>Recent Searches</h4>
-
-                        <button
-                            type="button"
-                            onClick={() => {
-                                localStorage.removeItem("search-history");
-                                setRecentSearches([]);
-                            }}
-                        >
-                            Clear
-                        </button>
+                        <button type="button" onClick={() => {
+                            localStorage.removeItem('search-history');
+                            setRecentSearches([]);
+                        }}>Clear</button>
                     </div>
-
-                    {recentSearches.filter((item) =>
-                        isFood ? item.category === 'food'
-                            : item.category !== 'food'
-                    ).map((item) => (
-                        <div
-                            key={item.id}
-                            className="recent-searches-item"
-                            onMouseDown={(event) => event.preventDefault()}
+                    {recentSearches.filter(item => isFood
+                        ? item.category === 'food'
+                        : item.category !== 'food'
+                    ).map(item => (
+                        <button key={item.id} type="button" className="recent-searches-item"
                             onClick={() => {
-                                const location = locations.find(
-                                    (loc) => loc.id === item.id
-                                );
-
-                                if (location) {
-                                    setSelectedLocation(location);
-                                    setIsInfoOpen(true);
-                                    setSearch(location.name);
-                                    setShowRecentSearches(false);
-                                }
-                            }}
-                        >
+                                const location = locations.find(place => place.id === item.id);
+                                if (location) handleResultClick(location);
+                            }}>
                             <i className="fa-solid fa-clock-rotate-left"></i>
-                            <span> {item.name}</span>
-                        </div>
+                            <span>{item.name}</span>
+                        </button>
                     ))}
                 </div>
             )}
-            {query &&
-                <div id="search-results">
-                    {
 
-                        matches.map(location => (
-                            <div
-                                key={location.id}
-                                onClick={() => handleResultClick(location)}
-
-                            >
-                                {location.name}
-                            </div>
-
-                        ))
-                    }
-
+            {isSearchBar && showResults && query && (
+                <div id="search-results" role="listbox">
+                    {loading && <div className="search-message">Loading locations...</div>}
+                    {!loading && error && <div className="search-message">Could not load locations.</div>}
+                    {!loading && !error && matches.map(result => (
+                        <button key={result.id} type="button" role="option"
+                            onClick={() => handleResultClick(result)}>
+                            {result.name}
+                            {isFood && <small> — Food outlet</small>}
+                        </button>
+                    ))}
+                    {!loading && !error && matches.length === 0 && (
+                        <div className="search-message">No matching locations found.</div>
+                    )}
                 </div>
-            }
+            )}
         </div>
     );
 }
+
 export default SearchBar;

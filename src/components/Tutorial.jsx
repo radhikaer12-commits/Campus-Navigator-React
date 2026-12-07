@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import "./Tutorial.css";
-function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen, setToastContent, setToastActive, setSearchBar,
+function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setToastContent, setToastActive, setSearchBar,
     setSelectedLocation
 }) {
     const [step, setStep] = useState(0);
     const [highlight, setHighlight] = useState(null);
+    const locations = useSelector(state => state.locations.items);
 
     const steps = [
         {
@@ -23,7 +25,10 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
             selector: "#edison-block",
             title: "Explore the map",
             text: "Tap a building or location on the map to explore it and view more information.",
-            action: () => setSelectedLocation(locations.find(loc => loc.id === 'edison-block'))
+            action: () => {
+                const location = locations.find(item => item.id === 'edison-block');
+                if (location) setSelectedLocation(location);
+            }
         },
         {
             selector: "#info-content",
@@ -48,8 +53,7 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
         {
             selector: "#recent-locations-btn",
             title: "Recent locations",
-            text: "Access locations you have recently viewed so you can quickly find them again.",
-            action: () => setMenuOpen(true)
+            text: "Open Recent Locations from the campus navbar to quickly find places you viewed earlier."
         }
     ];
 
@@ -58,8 +62,6 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
             setFiltersOpen(false);
         } else if (currentStep === 3) {
             setIsInfoOpen(false);
-        } else if (currentStep === 6) {
-            setMenuOpen(false);
         }
     };
     useEffect(() => {
@@ -81,14 +83,20 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
 
         let scrollTimeout;
         let highlightTimeout;
+        let retryTimeout;
+        let firstFrame;
+        let secondFrame;
 
-        const updateHighlight = () => {
+        const updateHighlight = (retryCount = 0) => {
             const element = document.querySelector(
                 currentStep.selector
             );
 
             if (!element) {
                 setHighlight(null);
+                if (retryCount < 10) {
+                    retryTimeout = setTimeout(() => updateHighlight(retryCount + 1), 100);
+                }
                 return;
             }
 
@@ -102,9 +110,7 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
             });
         };
 
-        if (currentStep.action) {
-            currentStep.action();
-        }
+        currentStep.action?.();
 
         if (currentStep.selector === "#navigation-btn") {
             scrollTimeout = setTimeout(() => {
@@ -134,12 +140,17 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
                 }
             }, 300);
         } else {
-            updateHighlight();
+            firstFrame = requestAnimationFrame(() => {
+                secondFrame = requestAnimationFrame(updateHighlight);
+            });
         }
 
         return () => {
             clearTimeout(scrollTimeout);
             clearTimeout(highlightTimeout);
+            clearTimeout(retryTimeout);
+            cancelAnimationFrame(firstFrame);
+            cancelAnimationFrame(secondFrame);
         };
     }, [active, step]);
 
@@ -157,6 +168,9 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setMenuOpen,
 
     const handleFinish = () => {
         closeStepAction(step);
+        setFiltersOpen(false);
+        setSearchBar(false);
+        setIsInfoOpen(false);
         setToastContent("tutorial-end");
         setToastActive(true);
         setSelectedLocation(null);

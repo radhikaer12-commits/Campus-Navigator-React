@@ -1,12 +1,24 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useAuth } from '../Context/AuthContext'
 import './admin.css'
 
 export default function Admin() {
+    const { setUser } = useAuth();
+    const navigate = useNavigate();
+
+    function handleLogout() {
+        setUser(null);
+        navigate('/campus-navigator');
+    }
+
     return (
         <div className="admin-layout">
             <header className="admin-header">
                 <h3>Welcome Admin - Dashboard</h3>
-                <button className="admin-logout-btn">Log Out</button>
+                <button className="admin-logout-btn" onClick={() => navigate('/campus-navigator')}>
+                    Back to Campus
+                </button>
+                <button className="admin-logout-btn" onClick={handleLogout}>Log Out</button>
             </header>
             <main className="admin-main">
                 <aside className="admin-sidebar">
@@ -20,6 +32,12 @@ export default function Admin() {
                         <div className="admin-nav-item">
                             <button type="button"><i className="fa-solid fa-pen-to-square"></i></button>
                             <p>Edit Map<span></span></p>
+                        </div>
+                    </NavLink>
+                    <NavLink to='/admin/graphs'>
+                        <div className="admin-nav-item">
+                            <button type="button"><i className="fa-solid fa-chart-column"></i></button>
+                            <p>Graphs<span></span></p>
                         </div>
                     </NavLink>
                 </aside>

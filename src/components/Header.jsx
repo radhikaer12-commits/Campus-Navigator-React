@@ -1,5 +1,4 @@
 import { useState } from "react";
-import MobileMenu from "./MobileMenu";
 import SearchBar from "./SearchBar";
 import SearchFilters from "./SearchFilters";
 import MapThemePalette from "./MapThemePalette";
@@ -10,16 +9,13 @@ import { useAuth } from "../Context/AuthContext";
 
 function Header({
     search, setSearch, setSelectedLocation, onTheme, setIsInfoOpen, darkMode, onHowToUse,
-    menuOpen, setMenuOpen, onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
+    setMenuOpen, onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
     setSearchBar, isSearchBar
 }) {
     const { User, setUser } = useAuth();
     const [isFood, setOnFood] = useState(false);
     const {visitorsMode, setVisitorsMode} = useAuth();
     const navigate = useNavigate();
-    function toggleMenu() {
-        setMenuOpen(!menuOpen);
-    }
     function handleHowToUse() {
         setMenuOpen(false);
         onHowToUse();
@@ -34,19 +30,30 @@ function Header({
                     <button id="logo">Explore <span>U.</span></button>
 
                 </div>
-                <div id='search-wrapper'>
-                    <SearchBar
-                        search={search}
-                        setSearch={setSearch}
-                        setSelectedLocation={setSelectedLocation}
-                        setIsInfoOpen={setIsInfoOpen}
-                        isFood={isFood}
-                        setOnFood={setOnFood}
-                        setToastActive={setToastActive}
-                        setToastContent={setToastContent}
-                        isSearchBar={isSearchBar}
-                        setSearchBar={setSearchBar}
-                    />
+                <div id="search-nav-group" className={isSearchBar ? 'search-open' : 'search-closed'}>
+                    <div id='search-wrapper' className={isSearchBar ? 'search-open' : 'search-closed'}>
+                        <SearchBar
+                            search={search}
+                            setSearch={setSearch}
+                            setSelectedLocation={setSelectedLocation}
+                            setIsInfoOpen={setIsInfoOpen}
+                            isFood={isFood}
+                            setOnFood={setOnFood}
+                            setToastActive={setToastActive}
+                            setToastContent={setToastContent}
+                            isSearchBar={isSearchBar}
+                            setSearchBar={setSearchBar}
+                        />
+                    </div>
+                    <div id="campus-nav-links" className={isSearchBar ? 'searching' : ''}>
+                        <button onClick={() => navigate('/')}>Home</button>
+                        <button onClick={handleHowToUse}>How to Use</button>
+                        <button id="recent-locations-btn" onClick={onRecent}>Recent Locations</button>
+                        <button onClick={onLegend}>Campus Legend</button>
+                        <button onClick={onTheme}>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>
+                        <button onClick={onAbout}>About</button>
+                        <button onClick={() => navigate('/feedback-form')}>Feedback</button>
+                    </div>
                 </div>
                 {visitorsMode ? (
                     <>
@@ -62,32 +69,23 @@ function Header({
                             if (!User) {
                                 navigate("/users/")
                             } else {
-                                navigate("/users/profile")
+                                navigate(`/users/${User.id}`)
                             }
                         }}><i class="fa-solid fa-circle-user"></i></button>
                 )
 
                 }
+                {User?.role === 'admin' && (
+                    <button
+                        id="admin-dashboard-btn"
+                        onClick={() => navigate('/admin/userfeedback')}
+                    >
+                        <i className="fa-solid fa-chart-line"></i> Admin Dashboard
+                    </button>
+                )}
                 <MyLocation currentLocation={currentLocation} setSelectedLocation={setSelectedLocation}
                     setIsInfoOpen={setIsInfoOpen} />
-
-                <button id="menu-btn" aria-label="Open menu" aria-expanded={menuOpen}
-                    onClick={toggleMenu}
-                > <i className={menuOpen
-                    ? "fa-solid fa-xmark"
-                    : "fa-solid fa-bars"
-                }></i></button>
-
             </nav>
-            <MobileMenu menuOpen={menuOpen}
-                onTheme={onTheme}
-                darkMode={darkMode}
-                onHowToUse={handleHowToUse}
-                onAbout={onAbout}
-                onLegend={onLegend}
-                onRecent={onRecent}
-
-            />
         </header>
     );
 }

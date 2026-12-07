@@ -1,31 +1,40 @@
-import React, { useEffect } from 'react'
 import { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../Context/AuthContext';
 export default function Profile() {
     const navigate = useNavigate();
     const [isloggingin, setloggingin] = useState(true);
     const [loginId, setLoginId] = useState("");
-    const { User, setUser } = useAuth();
+    const { setUser } = useAuth();
     const { visitorsMode, setVisitorsMode } = useAuth();
+    const [authError, setAuthError] = useState('');
 
-    const handleLogin = () => {
-        const existingUsers = JSON.parse(
-            localStorage.getItem("users") || "[]"
-        );
+    const handleLogin = async (event) => {
+        event.preventDefault();
+        setAuthError('');
 
-        const loggedInUser = existingUsers.find(
-            (user) =>
-                user.id === loginId &&
+        try {
+            const response = await fetch('http://localhost:3000/users');
+            if (!response.ok) throw new Error();
+
+            const users = await response.json();
+            const loggedInUser = users.find((user) =>
+                String(user.universityId || user.id) === loginId.trim() &&
+                user.email.toLowerCase() === email.trim().toLowerCase() &&
                 user.password === password
-        );
+            );
 
-        if (loggedInUser) {
+            if (!loggedInUser) {
+                setAuthError('Email, University ID, or password is incorrect.');
+                return;
+            }
+
             setUser(loggedInUser);
-            alert("Login Successfull!");
-            navigate(`/campus-navigator`);
-        } else {
-            alert("Invalid University ID or Password!");
+            navigate(loggedInUser.role === 'admin'
+                ? '/admin/userfeedback'
+                : '/campus-navigator');
+        } catch {
+            setAuthError('Could not connect to the account database. Start the JSON server and try again.');
         }
     };
     const [universityId, setUniversityId] = useState('');
@@ -36,35 +45,50 @@ export default function Profile() {
     const [gender, setGender] = useState('');
     const [profileImage, setProfileImage] = useState(null);
 
-    const handleSignUp = () => {
-        const existingUsers = JSON.parse(
-            localStorage.getItem("users") || "[]"
-        );
+    const handleSignUp = async (event) => {
+        event.preventDefault();
+        setAuthError('');
 
-        const existingUser = existingUsers.find(
-            (user) => user.id === universityId || user.email === email
-        );
+        try {
+            const usersResponse = await fetch('http://localhost:3000/users');
+            if (!usersResponse.ok) throw new Error();
+            const users = await usersResponse.json();
+            const newId = universityId.trim();
+            const newEmail = email.trim().toLowerCase();
 
-        if (existingUser) {
-            alert("Seems like we already have a user with this email or id.. Signup Failed");
-            return;
+            const existingUser = users.find((user) =>
+                String(user.universityId || user.id) === newId ||
+                user.email.toLowerCase() === newEmail
+            );
+
+            if (existingUser) {
+                setAuthError('An account already uses this University ID or email.');
+                return;
+            }
+
+            const newUser = {
+                universityId: newId,
+                email: newEmail,
+                password,
+                label,
+                shift,
+                gender,
+                profileImage,
+                joinedOn: new Date().toISOString()
+            };
+            const response = await fetch('http://localhost:3000/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newUser)
+            });
+            if (!response.ok) throw new Error();
+
+            const savedUser = await response.json();
+            setUser(savedUser);
+            navigate(`/users/${savedUser.id}`);
+        } catch {
+            setAuthError('Could not connect to the account database. Start the JSON server and try again.');
         }
-        const user = {
-            id: universityId,
-            email: email,
-            password: password,
-            label: label,
-            shift: shift,
-            gender: gender,
-            profileImage: profileImage,
-            joinedOn: new Date().toISOString()
-
-        }
-        const updatedUsers = [...existingUsers, user];
-        localStorage.setItem('users', JSON.stringify(updatedUsers));
-        setUser(user);
-        alert('Account created successfully!');
-        navigate(`/users/${user.id}`);
     }
     return (
         <div id='main-container'>
@@ -76,22 +100,23 @@ export default function Profile() {
                     <div id='login-container'>
                         <h2>Welcome Back!</h2>
                         <h3>Log in to your account to continue Explore U. services. <i className="fa-regular fa-face-smile"></i></h3>
-                        <form action="submit">
-                            <input type="email" placeholder='Enter your valid email'
+                        <form onSubmit={handleLogin}>
+                            <input type="email" placeholder='Enter your valid email' required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)} />
 
-                            <input type="tel" placeholder='Enter your University ID' val={loginId}
+                            <input type="tel" placeholder='University ID (demo admin uses: admin)' value={loginId}
                                 onChange={(e) => setLoginId(e.target.value)} required />
                             <input type="password" placeholder='Enter the previously set password' required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
+                            {authError && <p className="auth-error">{authError}</p>}
+                            <button type="submit">Login</button>
                         </form>
                         <p>New User? <button onClick={() => {
                             setloggingin(false);
                         }}>Sign - In Now!</button></p>
-                        <button type='Submit' onClick={() => handleLogin()}>Login</button>
 
                     </div>
                 )
@@ -101,7 +126,7 @@ export default function Profile() {
                     <div id='signup-container'>
                         <h2>Welcome to Explore U.</h2>
                         <h3>Create an account now to unlock access to new Explore U. features!</h3>
-                        <form action="submit">
+                        <form onSubmit={handleSignUp}>
                             <div className="profile-image-upload">
                                 <label htmlFor="profileImage">Upload Profile Picture</label>
 
@@ -132,13 +157,13 @@ export default function Profile() {
                                     />
                                 )}
                             </div>
-                            <input type="number" placeholder='Enter your valid University ID'
+                            <input type="number" placeholder='Enter your valid University ID' required
                                 value={universityId}
                                 onChange={(e) => setUniversityId(e.target.value)} />
-                            <input type="email" placeholder='Enter your valid email'
+                            <input type="email" placeholder='Enter your valid email' required
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)} />
-                            <input type="password" placeholder='Enter your password'
+                            <input type="password" placeholder='Enter your password' required
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
@@ -202,13 +227,12 @@ export default function Profile() {
                                     </label>
                                 ))}
                             </div>
-
-
+                            {authError && <p className="auth-error">{authError}</p>}
+                            <button type="submit">Sign-Up</button>
                         </form>
                         <p>Already have an account ? <button onClick={() => {
                             setloggingin(true);
                         }}>Login Now!</button></p>
-                        <button type='Submit' onClick={() => handleSignUp()}>Sign-Up</button>
                         <div id='visitors-mode-container'>
                             <p>OR</p>
                             <h4>Don't want to Sign - Up? - Enable <strong>Visitor's Mode</strong> to temporarily access all the Explore U. features.</h4>

@@ -129,9 +129,9 @@ export const foodOutlets = [
     },
 
     {
-        id: "doful",
+        id: "dohful",
         name: "Doful",
-        locationId: "doful",
+        locationId: "dohful",
         ucampusUrl: "",
         menu: [
             { name: "Tea", price: 20 },
