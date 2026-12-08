@@ -1,36 +1,38 @@
+/* Campus Legend (Mobile-First) */
+
 .campus-legend {
     width: 100%;
     max-width: 900px;
-    max-height: 85vh;
+    max-height: 85dvh;
     margin: 0 auto;
-    padding: 24px;
+    padding: 16px;
     box-sizing: border-box;
     overflow-y: auto;
     color: var(--text-primary);
 }
 
 .legend-header {
-    margin: 0 0 24px;
+    margin: 0 0 20px;
 }
 
 .legend-header h2 {
     margin: 0 0 8px;
-    font-size: 24px;
-    line-height: 1.4;
+    font-size: 1.35rem;
+    line-height: 1.35;
     color: var(--heading);
 }
 
 .legend-header p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-muted);
 }
 
 .legend-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 10px;
     width: 100%;
 }
 
@@ -38,51 +40,54 @@
     display: block;
     width: 100%;
     min-width: 0;
-    padding: 18px;
+    padding: 15px;
     box-sizing: border-box;
     text-align: left;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--surface);
     color: var(--text-primary);
     font-family: inherit;
     cursor: pointer;
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .legend-item:hover {
-    border-color: var(--text-muted);
+    border-color: var(--text-accent);
+    background: var(--surface-hover);
 }
 
 .legend-item h3 {
-    margin: 0 0 8px;
-    font-size: 16px;
+    margin: 0 0 6px;
+    font-size: 1rem;
     font-weight: 600;
+    color: var(--heading);
 }
 
 .legend-item p {
     margin: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--text-muted);
 }
 
 .legend-details {
-    margin-top: 18px;
-    padding: 18px;
+    margin-top: 16px;
+    padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--surface);
 }
 
 .legend-details h3 {
     margin: 0 0 10px;
-    font-size: 17px;
+    font-size: 1.0625rem;
+    color: var(--heading);
 }
 
 .legend-details p {
     margin: 0 0 16px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-muted);
 }
@@ -90,28 +95,34 @@
 .legend-back-btn {
     padding: 10px 14px;
     border: 1px solid var(--border);
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     background-color: var(--map-surface);
     color: var(--text-primary);
     font-family: inherit;
+    font-weight: 500;
     cursor: pointer;
 }
 
+.legend-back-btn:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--text-accent);
+}
+
 .legend-feedback {
-    margin-top: 28px;
-    padding-top: 24px;
+    margin-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid var(--border);
 }
 
 .legend-feedback h3 {
     margin: 0 0 8px;
-    font-size: 19px;
+    font-size: 1.15rem;
     color: var(--heading);
 }
 
-.legend-feedback>p {
-    margin: 0 0 20px;
-    font-size: 14px;
+.legend-feedback > p {
+    margin: 0 0 16px;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text-muted);
 }
@@ -119,12 +130,12 @@
 .legend-feedback form {
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 10px;
 }
 
 .legend-feedback label {
-    margin-top: 5px;
-    font-size: 14px;
+    margin-top: 4px;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--text-primary);
 }
@@ -134,15 +145,15 @@
     display: block;
     width: 100%;
     min-width: 0;
-    margin: 0 0 5px;
+    margin: 0 0 4px;
     padding: 12px 14px;
     box-sizing: border-box;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--map-surface);
     color: var(--text-primary);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .legend-feedback input {
@@ -157,8 +168,9 @@
 
 .legend-feedback input:focus,
 .legend-feedback textarea:focus {
-    outline: 2px solid var(--text-muted);
-    outline-offset: 1px;
+    border-color: var(--text-accent);
+    outline: none;
+    box-shadow: var(--focus-ring);
 }
 
 /* Submit Feedback button */
@@ -169,33 +181,24 @@
     margin-top: 8px;
     padding: 12px 16px;
     box-sizing: border-box;
-
-    border: 1px solid var(--heading, #333333);
-    border-radius: 8px;
-
-    /* Fallback colors ensure visibility in light mode */
-    background-color: var(--heading, #333333);
-    color: var(--text-on-dark, #ffffff);
-
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 0.9rem;
     font-weight: 600;
     text-align: center;
     cursor: pointer;
-    opacity: 1;
-
-    transition: opacity 0.2s ease,
-        background-color 0.2s ease,
-        color 0.2s ease;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .legend-feedback .feedback-submit:hover {
-    opacity: 0.85;
+    background-color: var(--btn-primary-hover);
 }
 
 .legend-feedback .feedback-submit:focus-visible {
-    outline: 2px solid var(--text-muted, #666666);
-    outline-offset: 3px;
+    box-shadow: var(--focus-ring);
 }
 
 .legend-feedback .feedback-submit:disabled {
@@ -203,55 +206,53 @@
     cursor: not-allowed;
 }
 
-.legend-feedback .feedback-success {
-    margin: 8px 0 0;
-    color: #16803d;
-    font-size: 14px;
+.legend-feedback .feedback-success,
+.feedback-success {
+    margin-top: 10px;
+    color: var(--success);
+    font-size: 0.875rem;
+}
+
+.feedback-error {
+    color: var(--danger);
+    font-size: 0.875rem;
+    margin: 8px 0;
 }
 
 /* Feedback section highlight */
 .feedback-highlight {
-    border: 2px solid #4f46e5;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    border: 2px solid var(--text-accent);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    box-shadow: var(--focus-ring);
     transition: all 0.3s ease;
     scroll-margin-top: 24px;
 }
 
-/* Mobile responsive layout */
-@media (max-width: 600px) {
+/* Tablet & Desktop */
+@media (min-width: 601px) {
     .campus-legend {
-        max-height: 85vh;
-        padding: 16px;
+        padding: 24px;
     }
 
-    .legend-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
-
-    .legend-item {
-        padding: 15px;
+    .legend-header {
+        margin: 0 0 24px;
     }
 
     .legend-header h2 {
-        font-size: 21px;
+        font-size: 1.5rem;
+    }
+
+    .legend-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .legend-item {
+        padding: 18px;
     }
 
     .feedback-highlight {
-        padding: 14px;
+        padding: 20px;
     }
-}
-
-.feedback-error {
-    color: #dc2626;
-    font-size: 14px;
-    margin: 8px 0;
-}
-
-.feedback-success {
-    color: #16a34a;
-    font-size: 14px;
-    margin-top: 10px;
 }

@@ -1,10 +1,11 @@
-
+/* Map Theme Palette (Mobile-First) */
 
 #map-theme-btn:hover,
 #map-theme-btn.active {
-    background: var(--heading);
-    color: var(--text-on-dark);
-    box-shadow: 0 6px 16px rgba(38, 50, 56, 0.24);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-bg);
+    box-shadow: var(--shadow-sm);
 }
 
 /* Campus — natural greens */
@@ -43,18 +44,26 @@
 }
 
 .theme-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 12px;
     border: 1px solid transparent;
-    border-radius: 20px;
-    transition: all 0.5s ease;
+    border-radius: var(--radius-full);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .theme-option:hover,
 .theme-option.active {
-    box-shadow: 0 0 0 2px var(--surface);
+    box-shadow: 0 0 0 2px var(--surface-elevated);
     outline: 2px solid currentColor;
     outline-offset: 1px;
     font-weight: 700;
-    transform: translateX(-5px);
+    transform: translateX(2px);
 }
 
 .check {
@@ -67,34 +76,34 @@
 
 #map-theme-menu {
     position: absolute;
-    z-index: 100000;
-    left: 60px;
+    top: 0;
+    left: calc(100% + 10px);
+    z-index: 1001;
     display: flex;
     flex-direction: column;
-    margin-top: 50px;
-    animation: mapMenuFadein 0.2s ease forwards;
-    width: 200px;
+    width: min(210px, calc(100vw - 96px));
     padding: 12px;
-    gap: 12px;
-    background: var(--surface);
+    gap: 10px;
+    background: var(--surface-elevated);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(38, 50, 56, 0.15);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    animation: mapMenuFadein 0.2s ease forwards;
 }
 
 @keyframes mapMenuFadein {
     0% {
-        transform: translateY(-20px);
+        transform: translateY(-10px);
         opacity: 0;
     }
-
-    50% {
-        transform: translateY(-10px);
-        opacity: 0.5;
-    }
-
     100% {
         transform: translateY(0);
         opacity: 1;
+    }
+}
+
+@media (min-width: 601px) {
+    #map-theme-menu {
+        width: 210px;
     }
 }

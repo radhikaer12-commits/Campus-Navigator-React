@@ -4,13 +4,14 @@
 
 #main-container {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 56px 16px 24px;
-    background-color: var(--surface, #F5F7F4);
-    color: #1f2937;
+    padding: 64px 16px 24px;
+    background-color: var(--surface);
+    color: var(--text-primary);
     position: relative;
 }
 
@@ -18,29 +19,32 @@
     position: absolute;
     top: 16px;
     left: 16px;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #ffffff;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 8px;
-    color: #1f2937;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
     cursor: pointer;
 }
 
 #back-btn:hover {
-    background-color: var(--surface, #F5F7F4);
+    background-color: var(--surface-hover);
+    border-color: var(--text-accent);
 }
 
 #login-container,
 #signup-container {
     width: 100%;
     max-width: 440px;
-    background-color: #ffffff;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 10px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -50,15 +54,16 @@
 #login-container h2,
 #signup-container h2 {
     font-size: 1.35rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--heading);
 }
 
 #login-container h3,
 #signup-container h3 {
     font-size: 0.9rem;
     font-weight: 400;
-    color: #4b5563;
-    line-height: 1.4;
+    color: var(--text-secondary);
+    line-height: 1.45;
 }
 
 #login-container form,
@@ -71,15 +76,30 @@
 #login-container form input[type="email"],
 #login-container form input[type="tel"],
 #login-container form input[type="password"],
+#login-container form input[type="text"],
 #signup-container form input[type="number"],
 #signup-container form input[type="email"],
-#signup-container form input[type="password"] {
+#signup-container form input[type="password"],
+#signup-container form input[type="text"] {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
     font-size: 0.95rem;
-    background-color: #ffffff;
+    background-color: var(--surface);
+    color: var(--text-primary);
+}
+
+#login-container form input::placeholder,
+#signup-container form input::placeholder {
+    color: var(--text-muted);
+}
+
+#login-container form input:focus,
+#signup-container form input:focus {
+    outline: none;
+    border-color: var(--text-accent);
+    box-shadow: var(--focus-ring);
 }
 
 .profile-image-upload {
@@ -87,14 +107,16 @@
     flex-direction: column;
     gap: 8px;
     padding: 10px 12px;
-    border: 1px dashed var(--border, #C8D1CB);
-    border-radius: 6px;
-    background-color: var(--surface, #F5F7F4);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-secondary);
     font-size: 0.875rem;
 }
 
 .profile-image-upload label {
     font-weight: 500;
+    color: var(--text-primary);
 }
 
 .profile-image-upload img {
@@ -102,7 +124,7 @@
     height: 72px;
     object-fit: cover;
     border-radius: 50%;
-    border: 1px solid var(--border, #C8D1CB);
+    border: 1px solid var(--border);
 }
 
 .gender-options,
@@ -113,6 +135,7 @@
     gap: 10px 14px;
     padding: 8px 0;
     font-size: 0.9rem;
+    color: var(--text-primary);
 }
 
 .gender-options p,
@@ -120,7 +143,7 @@
     width: 100%;
     font-weight: 600;
     font-size: 0.85rem;
-    color: #374151;
+    color: var(--text-secondary);
 }
 
 .gender-options label,
@@ -134,36 +157,47 @@
 #login-container > p,
 #signup-container > p {
     font-size: 0.875rem;
-    color: #4b5563;
+    color: var(--text-secondary);
 }
 
 #login-container > p button,
 #signup-container > p button {
     background: none;
     border: none;
-    color: #2d6a4f;
+    color: var(--text-accent);
     font-weight: 600;
     cursor: pointer;
     padding: 0 4px;
     text-decoration: underline;
 }
 
+<<<<<<< Updated upstream
 #login-container form button[type="submit"],
 #signup-container form button[type="submit"] {
+=======
+#login-container > button[type="submit" i],
+#signup-container > button[type="submit" i] {
+>>>>>>> Stashed changes
     width: 100%;
-    padding: 10px 16px;
+    padding: 11px 16px;
     border: none;
-    border-radius: 6px;
-    background-color: #2d6a4f;
-    color: #ffffff;
+    border-radius: var(--radius-sm);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
     font-size: 0.95rem;
     font-weight: 600;
     cursor: pointer;
 }
 
+<<<<<<< Updated upstream
 #login-container form button[type="submit"]:hover,
 #signup-container form button[type="submit"]:hover {
     background-color: #245740;
+=======
+#login-container > button[type="submit" i]:hover,
+#signup-container > button[type="submit" i]:hover {
+    background-color: var(--btn-primary-hover);
+>>>>>>> Stashed changes
 }
 
 .auth-error {
@@ -174,7 +208,7 @@
 #visitors-mode-container {
     margin-top: 4px;
     padding-top: 14px;
-    border-top: 1px solid var(--border, #C8D1CB);
+    border-top: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -184,30 +218,31 @@
 
 #visitors-mode-container p {
     font-size: 0.8rem;
-    color: #6b7280;
+    color: var(--text-muted);
 }
 
 #visitors-mode-container h4 {
     font-size: 0.85rem;
     font-weight: 400;
-    color: #4b5563;
+    color: var(--text-secondary);
     line-height: 1.4;
 }
 
 #visitors-mode-container button {
     width: 100%;
-    padding: 9px 14px;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 6px;
-    background-color: var(--surface, #F5F7F4);
-    color: #1f2937;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-primary);
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
 }
 
 #visitors-mode-container button:hover {
-    background-color: #e5ebe6;
+    background-color: var(--surface-hover);
+    border-color: var(--text-accent);
 }
 
 /* =========================================
@@ -216,9 +251,10 @@
 
 .user-profile-page {
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 16px;
-    background-color: var(--surface, #F5F7F4);
-    color: #1f2937;
+    background-color: var(--surface);
+    color: var(--text-primary);
     display: flex;
     justify-content: center;
     align-items: flex-start;
@@ -227,9 +263,10 @@
 .user-profile-card {
     width: 100%;
     max-width: 600px;
-    background-color: #ffffff;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 10px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
     padding: 20px;
     display: flex;
     flex-direction: column;
@@ -241,12 +278,13 @@
     flex-direction: column;
     gap: 12px;
     padding-bottom: 14px;
-    border-bottom: 1px solid var(--border, #C8D1CB);
+    border-bottom: 1px solid var(--border);
 }
 
 .user-profile-header h2 {
     font-size: 1.25rem;
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--heading);
 }
 
 .user-profile-actions {
@@ -256,44 +294,56 @@
 }
 
 .user-profile-btn {
+<<<<<<< Updated upstream
     padding: 7px 14px;
     border: 1px solid var(--border, #C8D1CB);
     border-radius: 6px;
     background-color: #ffffff;
     color: #1f2937;
     font-size: 1rem;
+=======
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+>>>>>>> Stashed changes
     font-weight: 500;
     cursor: pointer;
 }
 
 .user-profile-btn:hover {
-    background-color: var(--surface, #F5F7F4);
+    background-color: var(--surface-hover);
+    border-color: var(--text-accent);
 }
 
 .user-profile-btn.danger {
-    border-color: #e5b8b8;
-    color: #991b1b;
+    border-color: var(--danger-border);
+    color: var(--danger);
+    background-color: transparent;
 }
 
 .user-profile-btn.danger:hover {
-    background-color: #fef2f2;
+    background-color: var(--danger-bg);
 }
 
 .user-profile-btn.primary {
-    border-color: #2d6a4f;
-    background-color: #2d6a4f;
-    color: #ffffff;
+    border-color: transparent;
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
 }
 
 .user-profile-btn.primary:hover {
-    background-color: #245740;
+    background-color: var(--btn-primary-hover);
 }
 
 .user-profile-warning {
     padding: 12px 14px;
-    border: 1px solid #f3c6c6;
-    border-radius: 8px;
-    background-color: #fef2f2;
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--danger-bg);
+    color: var(--danger);
     font-size: 0.875rem;
     display: flex;
     flex-direction: column;
@@ -316,6 +366,7 @@
 .user-profile-details-header h3 {
     font-size: 1.05rem;
     font-weight: 600;
+    color: var(--heading);
 }
 
 .user-profile-edit-form {
@@ -323,17 +374,18 @@
     flex-direction: column;
     gap: 10px;
     padding: 12px;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 8px;
-    background-color: var(--surface, #F5F7F4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
 }
 
 .user-profile-edit-form input {
     width: 100%;
     padding: 9px 12px;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 6px;
-    background-color: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
     font-size: 0.9rem;
 }
 
@@ -353,8 +405,8 @@
     height: 88px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid var(--border, #C8D1CB);
-    background-color: var(--surface, #F5F7F4);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
 }
 
 .user-profile-avatar-fallback {
@@ -379,14 +431,16 @@
 }
 
 .user-profile-fields p {
-    padding: 8px 10px;
-    border-radius: 6px;
-    background-color: var(--surface, #F5F7F4);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-secondary);
     word-break: break-word;
 }
 
 .user-profile-fields span {
     font-weight: 600;
+    color: var(--text-primary);
 }
 
 /* =========================================

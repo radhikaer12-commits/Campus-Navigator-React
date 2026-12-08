@@ -1,13 +1,29 @@
+/* My Location (Mobile-First) */
+
 #current-location-container {
     display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
     border: 1px solid var(--border);
-    max-width: 120px;
-    overflow-x:scroll;
+    border-radius: var(--radius-sm);
+    max-width: 140px;
+    overflow-x: auto;
+    white-space: nowrap;
 }
 
 #current-location-btn {
     text-decoration: underline;
     max-width: 130px;
+    padding: 4px 6px;
+    color: var(--text-accent);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 #current-location-container h5 {
@@ -15,11 +31,19 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
 }
 
-@media (min-width: 767px) {
-    #current-location-container{
+@media (min-width: 768px) {
+    #current-location-container {
         max-width: fit-content;
-        overflow: hidden;
+        overflow: visible;
+        padding: 4px 10px;
+    }
+
+    #current-location-btn {
+        max-width: 200px;
+        font-size: 0.875rem;
     }
 }

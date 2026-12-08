@@ -1,80 +1,96 @@
-
-/* MODAL */
+/* MODAL (Mobile-First) */
 
 .modal-overlay {
     position: fixed;
     inset: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    padding: 24px;
+    padding: 12px;
     z-index: 2000000;
-    animation: modal-overlay-fade 0.5s ease-out forwards;
+    animation: modal-overlay-fade 0.3s ease-out forwards;
 }
 
 .modal {
-    background-color: var(--surface);
+    background-color: var(--surface-elevated);
     color: var(--text-primary);
     border: 1px solid var(--border);
-
-    padding: 24px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 16px;
     gap: 12px;
-    min-height: 300px;
-    min-width: 100%;
-
-    animation: modalFadein 0.5s linear;
+    width: 100%;
+    max-width: 720px;
+    min-height: 220px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    animation: modalFadein 0.25s ease-out;
 }
 
 .modal-title {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    color: var(--text-primary);
+    gap: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--heading);
 }
 
 .modal-close-btn {
-    border: none;
-    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
     background: var(--surface);
     color: var(--text-secondary);
+    flex-shrink: 0;
 }
 
 .modal-close-btn:hover {
-    background: var(--map-surface);
+    background: var(--surface-hover);
     color: var(--text-primary);
+    border-color: var(--text-accent);
 }
 
 @keyframes modalFadein {
-    0% {
-        transform: translateY(150px);
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
-
-    50% {
-        transform: translateY(50px);
-    }
-
-    100% {
-        transform: translateY(0px);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 
 @keyframes modal-overlay-fade {
-    0% {
+    from {
         background: rgba(15, 30, 25, 0);
         backdrop-filter: blur(0px);
         -webkit-backdrop-filter: blur(0px);
     }
+    to {
+        background: var(--overlay-backdrop);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}
 
-    50% {
-        background: rgba(15, 30, 25, 0.25);
-        backdrop-filter: blur(5px);
-        -webkit-backdrop-filter: blur(5px);
+/* Tablet & Desktop */
+@media (min-width: 601px) {
+    .modal-overlay {
+        padding: 24px;
     }
 
-    100% {
-        background: rgba(15, 30, 25, 0.55);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+    .modal {
+        padding: 24px;
+        min-height: 280px;
     }
 }

@@ -1,24 +1,36 @@
+/* Recent Locations (Mobile-First) */
 
 .recent-locations {
     display: flex;
     flex-direction: column;
-    background: var(--surface);
+    background: var(--surface-elevated);
     color: var(--text-primary);
     border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
 }
 
 .recent-locations button {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    background: var(--surface);
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--surface-elevated);
     color: var(--text-secondary);
     border-bottom: 1px solid var(--border);
-    transition: none;
+    font-size: 0.9375rem;
+    text-align: left;
     transform: none;
 }
 
+.recent-locations button:last-child {
+    border-bottom: none;
+}
+
 .recent-locations button:hover {
-    background: var(--map-surface);
+    background: var(--surface-hover);
     color: var(--text-primary);
     transform: none;
 }

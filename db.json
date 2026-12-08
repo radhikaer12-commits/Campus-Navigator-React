@@ -1919,24 +1919,34 @@
       ],
       "subOutlets": [
         {
-          "0": [
+          "floor": 0,
+          "outlets": [
             "dominos",
-            "Keventers",
-            "Speedy Chow"
+            "keventers",
+            "speedy-chow"
           ]
         },
         {
-          "1": [
-            "laPinozz Pizza",
-            "Momos Hunter x The Bun Story",
-            "Chai Nagri"
+          "floor": 1,
+          "outlets": [
+            "venkys",
+            "lapinoz-pizza",
+            "biryani",
+            "healthy-wave",
+            "chai-nagri"
           ]
         },
         {
-          "2": [
-            "Panjaab 13",
-            "The South Circle",
-            "Paratha Corner"
+          "floor": 2,
+          "outlets": [
+            "sip-stop",
+            "cakier",
+            "panjaab-13",
+            "south-circle",
+            "house-of-kulcha",
+            "chaap-grill",
+            "indian-chaat-bhandaar",
+            "paratha-corner"
           ]
         }
       ],
@@ -2313,6 +2323,11 @@
         "Cricket",
         "Athletics",
         "Outdoor Events"
+      ],
+      "subOutlets": [
+        "cremeo",
+        "basil",
+        "golzaa"
       ]
     },
     {
@@ -2465,6 +2480,7 @@
         "Outdoor Events"
       ]
     }
+<<<<<<< Updated upstream
   ],
   "users": [
     {
@@ -2488,4 +2504,7 @@
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
+=======
+  ]
+>>>>>>> Stashed changes
 }

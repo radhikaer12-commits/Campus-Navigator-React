@@ -1,6 +1,5 @@
-
 /* ========================================
-   TUTORIAL OVERLAY
+   TUTORIAL OVERLAY (Mobile-First)
 ======================================== */
 
 #tutorial-overlay {
@@ -9,13 +8,12 @@
     width: 100%;
     height: 100%;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.55);
+    background: var(--overlay-backdrop);
 }
 
 #tutorial-overlay ~ * {
     pointer-events: none;
 }
-
 
 /* ========================================
    HIGHLIGHT
@@ -23,13 +21,14 @@
 
 .tutorial-highlight {
     position: fixed;
-    border: 2px solid var(--border);
+    border: 2px solid var(--text-accent);
+    border-radius: var(--radius-sm);
     background: transparent;
 
     box-shadow:
         0 0 0 3px var(--map-surface),
-        0 0 12px var(--text-on-dark),
-        0 0 25px var(--border);
+        0 0 12px rgba(255, 255, 255, 0.35),
+        0 0 24px var(--border);
 
     pointer-events: none;
     z-index: 10000;
@@ -45,7 +44,6 @@
     background: var(--surface);
 }
 
-
 /* ========================================
    TOOLTIP
 ======================================== */
@@ -53,48 +51,33 @@
 .tutorial-tooltip {
     position: fixed;
     z-index: 10001;
-    width: min(360px, calc(100vw - 30px));
-    padding: 18px;
+    width: min(360px, calc(100vw - 24px));
+    padding: 16px;
 
-    background: var(--surface);
+    background: var(--surface-elevated);
     color: var(--text-primary);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
 
     line-height: 1.5;
     text-align: left;
 
-    box-shadow:
-        0 3px 10px rgba(0, 0, 0, 0.2),
-        0 6px 20px rgba(0, 0, 0, 0.15);
-
-    /* Enable interaction with the tooltip and its buttons */
     pointer-events: auto;
 
     left: 50%;
-    bottom: 30px;
+    bottom: 20px;
     transform: translateX(-50%);
 
-    animation: tutorialTooltipIn 0.3s ease;
+    animation: tutorialTooltipIn 0.25s ease;
 }
-
-
-/* ========================================
-   STEP COUNT
-======================================== */
 
 .tutorial-step-count {
     margin-bottom: 6px;
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--text-muted);
-    opacity: 0.8;
 }
-
-
-/* ========================================
-   TITLE
-======================================== */
 
 .tutorial-tooltip h3 {
     margin: 0 0 8px;
@@ -103,22 +86,12 @@
     color: var(--heading);
 }
 
-
-/* ========================================
-   DESCRIPTION
-======================================== */
-
 .tutorial-tooltip p {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     line-height: 1.5;
     color: var(--text-secondary);
 }
-
-
-/* ========================================
-   CONTROLS
-======================================== */
 
 .tutorial-controls {
     display: flex;
@@ -128,31 +101,19 @@
     margin-top: 16px;
 }
 
-
-/* ========================================
-   BUTTONS
-======================================== */
-
 .tutorial-controls button {
     padding: 8px 16px;
     border: 1px solid var(--border);
-    border-radius: 8px;
-
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
-
-    transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
+    transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
 }
 
 .tutorial-controls button:hover {
     transform: translateY(-1px);
 }
-
-
-/* BACK */
 
 .tutorial-back-btn {
     background: var(--map-surface);
@@ -160,59 +121,49 @@
 }
 
 .tutorial-back-btn:hover {
-    background: var(--border);
+    background: var(--surface-hover);
 }
 
-
-/* NEXT */
-
 .tutorial-next-btn {
-    background: var(--text-accent);
-    color: var(--text-on-dark);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: transparent;
 }
 
 .tutorial-next-btn:hover {
-    opacity: 0.9;
+    background: var(--btn-primary-hover);
 }
 
-
-/* FINISH */
-
 .tutorial-finish-btn {
-    background: var(--heading);
-    color: var(--text-on-dark);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: transparent;
 }
 
 .tutorial-finish-btn:hover {
-    opacity: 0.9;
+    background: var(--btn-primary-hover);
 }
-
-
-/* ========================================
-   ANIMATION
-======================================== */
 
 @keyframes tutorialTooltipIn {
     from {
         opacity: 0;
         transform: translate(-50%, 10px);
     }
-
     to {
         opacity: 1;
         transform: translate(-50%, 0);
     }
 }
 
-
 /* ========================================
-   TABLET
+   TABLET & DESKTOP
 ======================================== */
 
 @media (min-width: 601px) {
     .tutorial-tooltip {
         width: min(400px, calc(100vw - 40px));
         padding: 20px;
+        bottom: 30px;
     }
 
     .tutorial-tooltip h3 {
@@ -224,11 +175,6 @@
     }
 }
 
-
-/* ========================================
-   DESKTOP
-======================================== */
-
 @media (min-width: 1024px) {
     .tutorial-tooltip {
         width: 400px;
@@ -237,9 +183,5 @@
 
     .tutorial-tooltip h3 {
         font-size: 1.15rem;
-    }
-
-    .tutorial-tooltip p {
-        font-size: 0.9rem;
     }
 }

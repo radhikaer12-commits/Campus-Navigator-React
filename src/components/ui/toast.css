@@ -1,5 +1,5 @@
+/* Toast (Mobile-First) */
 
-/* Toast */
 .toast-overlay {
     position: fixed;
     inset: 0;
@@ -9,22 +9,21 @@
 
 .toast {
     position: absolute;
-    top: 0;
-    left: 0;
-    margin-bottom: 8px;
-    max-width: 300px;
-    padding: 16px;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: calc(100vw - 32px);
+    padding: 14px 16px;
 
-    background: var(--surface);
+    background: var(--surface-elevated);
     color: var(--text-primary);
     border: 1px solid var(--border);
-
-    box-shadow:
-        0 8px 25px rgba(0, 0, 0, 0.15),
-        0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
 
     pointer-events: auto;
-    animation: toastSlideIn 0.4s ease-out;
+    animation: toastSlideIn 0.3s ease-out;
 }
 
 .toast-title {
@@ -36,37 +35,30 @@
 
 .toast-title h2 {
     margin: 0;
-    font-size: 17px;
+    font-size: 1rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: var(--heading);
 }
 
 .toast-title button {
     width: 28px;
     height: 28px;
-
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-
     border: none;
-    border-radius: 50%;
-
+    border-radius: var(--radius-full);
     background: transparent;
     color: var(--text-primary);
-
-    font-size: 20px;
+    font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
-
-    transition:
-        background 0.2s ease,
-        transform 0.2s ease;
 }
 
 .toast-title button:hover {
-    background: var(--map-surface);
-    transform: scale(1.08);
+    background: var(--surface-hover);
+    transform: scale(1.06);
 }
 
 .toast-title button:active {
@@ -74,12 +66,12 @@
 }
 
 .toast-content {
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
 .toast-content p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.85rem;
     line-height: 1.5;
     color: var(--text-secondary);
 }
@@ -88,29 +80,29 @@
 @keyframes toastSlideIn {
     0% {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(-16px);
     }
-
     100% {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Mobile */
-@media (max-width: 600px) {
+/* Tablet & Desktop */
+@media (min-width: 601px) {
     .toast {
-        top: 15px;
-        right: 15px;
-        width: calc(100vw - 30px);
-        padding: 14px 16px;
+        top: 20px;
+        left: 20px;
+        right: auto;
+        width: 320px;
+        padding: 16px;
     }
 
     .toast-title h2 {
-        font-size: 16px;
+        font-size: 1.0625rem;
     }
 
     .toast-content p {
-        font-size: 13px;
+        font-size: 0.875rem;
     }
 }

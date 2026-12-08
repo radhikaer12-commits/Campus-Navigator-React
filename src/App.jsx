@@ -23,9 +23,14 @@ import Profile from "./components/Profile";
 import UserProfile from "./components/UserProfile";
 import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
+<<<<<<< Updated upstream
 import AdminGraphs from "./components/AdminGraphs";
 import "./components/responsive.css";
 
+=======
+import FoodOutletBrowser from "./components/FoodOutletBrowser";
+import Events from "./components/Events";
+>>>>>>> Stashed changes
 
 
 function App() {
@@ -34,6 +39,11 @@ function App() {
     <Routes>
       <Route path='/' element={<LandingPage />}></Route>
       <Route path='/campus-navigator' element={<CampusNavigator />}></Route>
+      <Route
+        path="/food-outlet/:outletId"
+        element={<FoodOutletBrowser />}
+      />
+      <Route path="/events" element={<Events />} />
 
       <Route
         path="/campuslegend"

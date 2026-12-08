@@ -1,9 +1,12 @@
+/* Navigation UI (Mobile-First) */
 
 .navigationUI {
-    background: var(--surface);
+    background: var(--surface-elevated);
     color: var(--text-primary);
-    border: 1px solid var(--border);
-    box-shadow: 0 8px 24px rgba(38, 50, 56, 0.16);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 10px 12px;
+    width: 100%;
 }
 
 /* Current location */
@@ -11,6 +14,14 @@
     color: var(--text-secondary);
     background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 0.875rem;
+    flex: 1 1 110px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Destination */
@@ -18,7 +29,15 @@
     color: var(--heading);
     background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px;
+    font-size: 0.875rem;
     font-weight: 600;
+    flex: 1 1 110px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Route indicator between locations */
@@ -31,20 +50,28 @@
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    padding: 0 12px;
-    font-size: 24px;
+    padding: 0 6px;
+    font-size: 1.1rem;
     line-height: 1;
 }
 
 /* Bottom content area */
 #navigation-content {
-    background: var(--surface);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 8px;
+    background: transparent;
     border-top: 1px solid var(--border);
 }
 
 /* Estimated walking time */
 #navigation-estimated-time {
     color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
 }
 
 #navigation-estimated-time span {
@@ -54,17 +81,43 @@
 
 /* Exit button */
 #navigation-exit-btn {
-    background: var(--heading);
-    color: var(--text-on-dark);
-    border: 1px solid var(--border);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 8px 16px;
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
 #navigation-exit-btn:hover {
-    background: var(--text-accent);
-    color: var(--text-on-dark);
+    background: var(--btn-primary-hover);
+    color: var(--btn-primary-text);
 }
 
 #navigation-exit-btn:focus-visible {
-    outline: 2px solid var(--text-accent);
-    outline-offset: 3px;
+    box-shadow: var(--focus-ring);
+}
+
+/* Tablet & Desktop */
+@media (min-width: 768px) {
+    .navigationUI {
+        padding: 12px 20px;
+        flex-wrap: nowrap;
+    }
+
+    #navigation-current-loc,
+    #navigation-destination-loc {
+        flex: 0 1 auto;
+        max-width: 260px;
+        font-size: 0.9375rem;
+    }
+
+    #navigation-content {
+        width: auto;
+        padding-top: 0;
+        border-top: none;
+        margin-left: auto;
+        gap: 16px;
+    }
 }

@@ -1,29 +1,40 @@
+/* Notifications & Left Panel Controls (Mobile-First) */
 
 #notification-container {
     position: absolute;
+    top: 0;
+    left: calc(100% + 10px);
+    z-index: 1001;
     display: flex;
     flex-direction: column;
-    left: 100px;
-    backdrop-filter: blur(12px);
-    height: 500px;
-    width: 320px;
-    /* max-height: 100%; */
+    gap: 10px;
+    width: min(320px, calc(100vw - 96px));
+    max-height: 60dvh;
     padding: 12px;
-    background-color: var(--surface);
+    background-color: var(--surface-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
     color: var(--text-primary);
+    animation: mapMenuFadein 0.2s ease forwards;
 }
 
 #notification-header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    font-size: clamp(8px,1.5vw,12px);
-    background-color: var(--surface);
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+    font-weight: 600;
     color: var(--heading);
 }
 
 #notification-content {
-    overflow-y: scroll;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -35,12 +46,12 @@
 
 #notification-content::-webkit-scrollbar-track {
     background: transparent;
-    border-radius: 10px;
+    border-radius: var(--radius-full);
 }
 
 #notification-content::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius-full);
 }
 
 #notification-content::-webkit-scrollbar-thumb:hover {
@@ -49,27 +60,33 @@
 
 #notification-content div {
     display: flex;
-    padding: clamp(8px,1.5vw,12px);
+    padding: 10px 12px;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 6px;
     background-color: var(--map-surface);
     color: var(--text-primary);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
     cursor: pointer;
 }
 
 #notification-header button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     background-color: var(--surface);
     color: var(--text-secondary);
     border: 1px solid var(--border);
-    border-radius: 50%;
+    border-radius: var(--radius-full);
 }
 
-
-
 #notification-header button:hover:not(:disabled) {
-    background-color: var(--map-surface);
+    background-color: var(--surface-hover);
     color: var(--text-primary);
     border-color: var(--text-accent);
 }
@@ -78,24 +95,61 @@
 #left-panel-container #filters-toggle-btn,
 #notifications-toggle-btn {
     box-sizing: border-box;
-    width: 78px;
-    height: 52px;
-    min-width: 78px;
+    width: 48px;
+    height: 44px;
+    min-width: 48px;
     padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     position: relative;
-    flex: 0 0 52px;
+    flex: 0 0 auto;
     background-color: var(--surface);
     color: var(--text-secondary);
     border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
 }
 
 #map-theme-btn:hover,
 #left-panel-container #filters-toggle-btn:hover,
 #notifications-toggle-btn:hover {
-    background-color: var(--map-surface);
+    background-color: var(--surface-hover);
     color: var(--text-primary);
     border-color: var(--text-accent);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-full);
+    background-color: var(--danger);
+    color: var(--text-on-dark);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Tablet & Desktop */
+@media (min-width: 601px) {
+    #notification-container {
+        width: 340px;
+        max-height: 480px;
+    }
+
+    #map-theme-btn,
+    #left-panel-container #filters-toggle-btn,
+    #notifications-toggle-btn {
+        width: 56px;
+        min-width: 56px;
+        height: 48px;
+        font-size: 1.1rem;
+    }
 }
