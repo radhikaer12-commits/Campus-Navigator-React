@@ -1,0 +1,89 @@
+.admin-graphs {
+    color: var(--text-primary);
+}
+
+.admin-graphs > h2 {
+    color: var(--heading);
+}
+
+.admin-graphs-intro {
+    margin: 6px 0 16px;
+    color: var(--text-secondary);
+}
+
+.admin-graphs-error {
+    padding: 12px;
+    color: var(--text-primary);
+    background: var(--map-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.admin-graph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+}
+
+.admin-graph-card {
+    min-width: 0;
+    padding: 16px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.admin-graph-card-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-graph-card-heading h3 {
+    color: var(--heading);
+    font-size: 1.05rem;
+}
+
+.admin-graph-card-heading p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.admin-graph-total {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 4px;
+    color: var(--text-primary);
+    background: var(--map-surface);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+.admin-chart-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-peak-summary {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .admin-graph-card {
+        padding: 12px;
+    }
+
+    .admin-graph-card-heading {
+        gap: 8px;
+    }
+
+}

@@ -109,22 +109,13 @@
 .admin-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 12px;
     padding: 10px 16px;
     background-color: var(--surface);
     border-top: 1px solid var(--border, #C8D1CB);
     font-size: 0.85rem;
     color: var(--text-secondary);
-}
-
-.admin-footer button {
-    background: none;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 4px;
-    padding: 2px 8px;
-    cursor: pointer;
-    color: inherit;
 }
 
 #admin-content input,

@@ -24,17 +24,33 @@ export function saveNotification(message, user) {
     const storageKey = getProfileStorageKey("campus-notifications", user);
     const notifications = getNotifications(user);
 
-    notifications.unshift({
+    const notification = {
         id: `${Date.now()}-${Math.random()}`,
         message,
         dateTime: getCurrentDateTime(),
         read: false
-    });
+    };
+
+    notifications.unshift(notification);
 
     localStorage.setItem(
         storageKey,
         JSON.stringify(notifications.slice(0, 50))
     );
+
+    fetch("http://localhost:3000/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            ...notification,
+            sourceId: notification.id,
+            userId: user?.id || user?.email || "guest",
+            userRole: user?.role || "guest"
+        })
+    }).catch(() => {
+        // The notification remains available in localStorage if the server is offline.
+    });
+
     notifyChanged();
 }
 

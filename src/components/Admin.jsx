@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 import './admin.css'
@@ -7,6 +7,7 @@ export default function Admin() {
 
     const { setUser } = useAuth();
     const navigate = useNavigate();
+    const [userCount, setUserCount] = useState(0);
     const [theme] = useState(() => {
         try {
             const savedTheme = JSON.parse(localStorage.getItem('map-theme'));
@@ -17,6 +18,22 @@ export default function Admin() {
             return 'campus';
         }
     });
+
+    useEffect(() => {
+        fetch("http://localhost:3000/users")
+            .then((response) => {
+                if (!response.ok) throw new Error("Could not load users");
+                return response.json();
+            })
+            .then((users) => {
+                setUserCount(
+                    Array.isArray(users)
+                        ? users.filter((user) => user.role !== "admin").length
+                        : 0
+                );
+            })
+            .catch(() => setUserCount(0));
+    }, []);
 
     function handleLogout() {
         setUser(null);
@@ -72,7 +89,7 @@ export default function Admin() {
                             <button type="button">
                                 <i className="fa-solid fa-chart-column"></i>
                             </button>
-                            <p>Graphs<span></span></p>
+                            <p>Analytics<span></span></p>
                         </div>
                     </NavLink>
 
@@ -87,11 +104,7 @@ export default function Admin() {
             </main>
 
             <footer className="admin-footer">
-                <button type="button">x</button>
-
-                <div>
-                    <p>Total Users</p>
-                </div>
+                <p>Total Users: <strong>{userCount}</strong></p>
             </footer>
 
         </div>

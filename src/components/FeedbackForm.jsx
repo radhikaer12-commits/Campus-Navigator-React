@@ -13,7 +13,7 @@ function FeedbackForm() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         setError("");
@@ -57,6 +57,16 @@ function FeedbackForm() {
         };
 
         try {
+            const response = await fetch("http://localhost:3000/feedbacks", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(feedback)
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not save feedback to the database.");
+            }
+
             const savedFeedback = JSON.parse(
                 localStorage.getItem("user-feedbacks") || "[]"
             );

@@ -5,17 +5,21 @@ import "./userfeedback.css";
 function Userfeedback() {
     const [feedbacks, setFeedbacks] = useState([]);
 
-    function loadFeedbacks() {
+    async function loadFeedbacks() {
         try {
-            const savedFeedbacks = JSON.parse(
-                localStorage.getItem("user-feedbacks") || "[]"
-            );
-
-            setFeedbacks(
-                Array.isArray(savedFeedbacks) ? savedFeedbacks : []
-            );
+            const response = await fetch("http://localhost:3000/feedbacks");
+            if (!response.ok) throw new Error("Feedback request failed");
+            const savedFeedbacks = await response.json();
+            setFeedbacks(Array.isArray(savedFeedbacks) ? savedFeedbacks : []);
         } catch (error) {
-            setFeedbacks([]);
+            try {
+                const savedFeedbacks = JSON.parse(
+                    localStorage.getItem("user-feedbacks") || "[]"
+                );
+                setFeedbacks(Array.isArray(savedFeedbacks) ? savedFeedbacks : []);
+            } catch {
+                setFeedbacks([]);
+            }
         }
     }
 
@@ -34,7 +38,17 @@ function Userfeedback() {
         };
     }, []);
 
-    function handleDelete(id) {
+    async function handleDelete(id) {
+        try {
+            const response = await fetch(
+                `http://localhost:3000/feedbacks/${encodeURIComponent(id)}`,
+                { method: "DELETE" }
+            );
+            if (!response.ok) throw new Error("Could not delete feedback");
+        } catch {
+            return;
+        }
+
         const updatedFeedbacks = feedbacks.filter(
             (feedback) => feedback.id !== id
         );

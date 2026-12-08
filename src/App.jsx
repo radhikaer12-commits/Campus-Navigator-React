@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
 import { Routes, Route } from "react-router-dom"
@@ -23,9 +24,9 @@ import Profile from "./components/Profile";
 import UserProfile from "./components/UserProfile";
 import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
-import AdminGraphs from "./components/AdminGraphs";
 import "./components/responsive.css";
 
+const AdminGraphs = lazy(() => import("./components/AdminGraphs"));
 
 
 function App() {
@@ -51,7 +52,14 @@ function App() {
       <Route path='/admin' element={<Admin />}>
         <Route path='userfeedback' element={<Userfeedback />}></Route>
         <Route path='editing-map-locations' element={<MapInformation />}></Route>
-        <Route path='graphs' element={<AdminGraphs />}></Route>
+        <Route
+          path='graphs'
+          element={
+            <Suspense fallback={<p>Loading graphs...</p>}>
+              <AdminGraphs />
+            </Suspense>
+          }
+        />
       </Route>
       <Route path='/feedback-form' element={<FeedbackForm />}></Route>
 
