@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Map from "./Map";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
+import { useAuth } from "../Context/AuthContext";
+import { getProfileStorageKey } from "../utils/profileStorage";
 
 const CATEGORIES = [
     "academic",
@@ -17,6 +19,9 @@ const CATEGORIES = [
 
 export default function MapInformation() {
     const dispatch = useDispatch();
+    const { User } = useAuth();
+    const currentLocationKey = getProfileStorageKey("currentLocation", User);
+    const recentLocationsKey = getProfileStorageKey("recentLocations", User);
 
     const selectedLocation = useSelector(
         (state) => state.location.selectedLocation
@@ -41,6 +46,12 @@ export default function MapInformation() {
     const editMode = Boolean(
         selectedLocation && editingId === selectedLocation.id
     );
+
+    const handleMapLocationSelect = (location) => {
+        dispatch(setSelectedLocation(location));
+        setEditingId(null);
+        setStatusMsg(null);
+    };
 
     useEffect(() => {
         if (!locations || locations.length === 0) {
@@ -75,24 +86,24 @@ export default function MapInformation() {
     const syncLocalStorage = (updatedLoc) => {
         try {
             const recent = JSON.parse(
-                localStorage.getItem("recentLocations") || "[]"
+                localStorage.getItem(recentLocationsKey) || "[]"
             );
             if (Array.isArray(recent) && recent.length > 0) {
                 const updatedRecent = recent.map((item) =>
                     String(item.id) === String(updatedLoc.id) ? updatedLoc : item
                 );
                 localStorage.setItem(
-                    "recentLocations",
+                    recentLocationsKey,
                     JSON.stringify(updatedRecent)
                 );
             }
 
-            const currentRaw = localStorage.getItem("currentLocation");
+            const currentRaw = localStorage.getItem(currentLocationKey);
             if (currentRaw) {
                 const current = JSON.parse(currentRaw);
                 if (current && String(current.id) === String(updatedLoc.id)) {
                     localStorage.setItem(
-                        "currentLocation",
+                        currentLocationKey,
                         JSON.stringify(updatedLoc)
                     );
                 }
@@ -279,9 +290,9 @@ export default function MapInformation() {
     };
 
     return (
-        <div style={styles.container}>
+        <div className="admin-map-editor" style={styles.container}>
             <div style={styles.mapWrapper}>
-                <Map />
+                <Map onLocationSelect={handleMapLocationSelect} />
             </div>
 
             <div style={styles.infoWrapper}>

@@ -1,44 +1,44 @@
 
-const STORAGE_KEY = "campus-notifications";
+import { getCurrentDateTime } from "./dateTime";
+import { getProfileStorageKey } from "./profileStorage";
 
-export function getNotifications() {
+function notifyChanged() {
+    window.dispatchEvent(new Event("campus-notifications-updated"));
+}
+
+export function getNotifications(user) {
     return JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "[]"
+        localStorage.getItem(getProfileStorageKey("campus-notifications", user)) || "[]"
     );
 }
 
-export function getNotificationCount() {
-    return getNotifications().filter(
+export function getNotificationCount(user) {
+    return getNotifications(user).filter(
         notification => !notification.read
     ).length;
 }
 
-export function saveNotification(message) {
+export function saveNotification(message, user) {
     if (!message) return;
 
-    const notifications = getNotifications();
+    const storageKey = getProfileStorageKey("campus-notifications", user);
+    const notifications = getNotifications(user);
 
     notifications.unshift({
         id: `${Date.now()}-${Math.random()}`,
         message,
-        dateTime: new Date().toLocaleString("en-IN"),
+        dateTime: getCurrentDateTime(),
         read: false
     });
 
     localStorage.setItem(
-        STORAGE_KEY,
+        storageKey,
         JSON.stringify(notifications.slice(0, 50))
     );
-
-    window.dispatchEvent(
-        new Event("campus-notifications-updated")
-    );
+    notifyChanged();
 }
 
-export function clearNotifications() {
-    localStorage.removeItem(STORAGE_KEY);
-
-    window.dispatchEvent(
-        new Event("campus-notifications-updated")
-    );
+export function clearNotifications(user) {
+    localStorage.removeItem(getProfileStorageKey("campus-notifications", user));
+    notifyChanged();
 }

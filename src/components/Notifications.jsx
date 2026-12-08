@@ -4,16 +4,17 @@ import {
     getNotifications,
     clearNotifications} from "../utils/getNotifications";
 
-export default function Notifications() {
+export default function Notifications({ User }) {
     const [notifications, setNotifications] = useState(
-        () => getNotifications()
+        () => getNotifications(User)
     );
 
     useEffect(() => {
         const updateNotifications = () => {
-            setNotifications(getNotifications());
+            setNotifications(getNotifications(User));
         };
 
+        updateNotifications();
         window.addEventListener(
             "campus-notifications-updated",
             updateNotifications
@@ -25,10 +26,10 @@ export default function Notifications() {
                 updateNotifications
             );
         };
-    }, []);
+    }, [User]);
 
     const handleClear = () => {
-        clearNotifications();
+        clearNotifications(User);
         setNotifications([]);
     };
 

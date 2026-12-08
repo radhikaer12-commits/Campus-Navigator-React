@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { foodOutlets } from '../data/FoodOutlets';
 import SearchFilters from './SearchFilters';
+import { useAuth } from '../Context/AuthContext';
+import { getProfileStorageKey } from '../utils/profileStorage';
 
 function SearchBar({
     search,
@@ -15,11 +17,22 @@ function SearchBar({
     isSearchBar,
     setSearchBar
 }) {
+    const { User } = useAuth();
+    const searchHistoryKey = getProfileStorageKey('search-history', User);
     const { items: locations, loading, error } = useSelector(state => state.locations);
     const [recentSearches, setRecentSearches] = useState([]);
     const [showRecentSearches, setShowRecentSearches] = useState(false);
     const [showResults, setShowResults] = useState(false);
     const query = search.trim().toLowerCase();
+
+    useEffect(() => {
+        try {
+            setRecentSearches(JSON.parse(localStorage.getItem(searchHistoryKey) || '[]'));
+        } catch {
+            setRecentSearches([]);
+        }
+        setShowRecentSearches(false);
+    }, [searchHistoryKey]);
 
     const matches = query
         ? isFood
@@ -44,13 +57,13 @@ function SearchBar({
         : [];
 
     function loadRecentSearches() {
-        const history = JSON.parse(localStorage.getItem('search-history') || '[]');
+        const history = JSON.parse(localStorage.getItem(searchHistoryKey) || '[]');
         setRecentSearches(history);
         setShowRecentSearches(true);
     }
 
     function saveSearch(location) {
-        const history = JSON.parse(localStorage.getItem('search-history') || '[]');
+        const history = JSON.parse(localStorage.getItem(searchHistoryKey) || '[]');
         const newSearch = {
             id: location.id,
             name: location.name,
@@ -62,7 +75,7 @@ function SearchBar({
             ...history.filter(item => item.id !== newSearch.id)
         ].slice(0, 20);
 
-        localStorage.setItem('search-history', JSON.stringify(updatedHistory));
+        localStorage.setItem(searchHistoryKey, JSON.stringify(updatedHistory));
     }
 
     function handleResultClick(result) {
@@ -78,6 +91,8 @@ function SearchBar({
         setShowResults(false);
         setShowRecentSearches(false);
         saveSearch(location);
+        setToastContent(`Search selected: ${location.name}.`);
+        setToastActive(true);
     }
 
     function handleToggleSearch() {
@@ -124,7 +139,7 @@ function SearchBar({
                     <div className="recent-searches-header">
                         <h4>Recent Searches</h4>
                         <button type="button" onClick={() => {
-                            localStorage.removeItem('search-history');
+                            localStorage.removeItem(searchHistoryKey);
                             setRecentSearches([]);
                         }}>Clear</button>
                     </div>

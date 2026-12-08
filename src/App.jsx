@@ -24,6 +24,7 @@ import UserProfile from "./components/UserProfile";
 import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
 import AdminGraphs from "./components/AdminGraphs";
+import "./components/responsive.css";
 
 
 

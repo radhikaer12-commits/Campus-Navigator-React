@@ -592,6 +592,7 @@ nav > * {
 
 #admin-dashboard-btn {
     flex: 0 0 auto;
+    margin-right: 8px;
     border: 1px solid var(--border);
     border-radius: 6px;
     font-size: 0.875rem;

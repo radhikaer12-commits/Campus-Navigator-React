@@ -1,4 +1,4 @@
-import { dateTime } from "../utils/dateTime";
+import { getCurrentDateTime } from "../utils/dateTime";
 
 export default function MapThemePalette({setToastActive,mapTheme,setMapTheme,setToastContent}) {
     const handleThemeChange = (theme) => {
@@ -7,7 +7,7 @@ export default function MapThemePalette({setToastActive,mapTheme,setMapTheme,set
         setToastActive(true);
         localStorage.setItem("map-theme",JSON.stringify({
             "theme":theme,
-            "Date":dateTime
+            "Date":getCurrentDateTime()
         }));
     };
   return (

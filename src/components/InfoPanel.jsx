@@ -1,13 +1,12 @@
 import { getCurrentStatus } from "../utils/status";
 import { useSelector } from "react-redux";
 
-function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent }) {
+function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent, currentLocationKey = "currentLocation" }) {
 
     const selectedLocation = useSelector(
         state => state.location.selectedLocation
     );
 
-    if (!selectedLocation) return null;
     const status = selectedLocation
         ? getCurrentStatus(selectedLocation)
         : null;
@@ -17,6 +16,7 @@ function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigat
 
             <button
                 id="info-toggle-btn"
+                aria-label={isInfoOpen ? "Close location details" : "Open location details"}
                 onClick={() => setIsInfoOpen(prev => !prev)}
             >
                 <i
@@ -91,7 +91,7 @@ function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigat
                             setCurrentLocation(selectedLocation);
                             setToastActive(true);
                             setToastContent("currentlocation");
-                            localStorage.setItem("currentLocation",JSON.stringify(selectedLocation));
+                            localStorage.setItem(currentLocationKey,JSON.stringify(selectedLocation));
     
                         } 
                         }  id="current-location-set-btn">Set as Current Location</button>

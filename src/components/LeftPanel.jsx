@@ -5,21 +5,22 @@ import Notifications from "./Notifications";
 import { getNotificationCount } from "../utils/getNotifications";
 
 export default function LeftPanel({ selectedCategory, setSelectedCategory, filtersOpen, setFiltersOpen,
-    setMapTheme, setToastActive, setToastContent, mapTheme
+    setMapTheme, setToastActive, setToastContent, mapTheme, User
 }) {
     const [mapThemeMenu, openMapThemeMenu] = useState(false);
     const [openNotifications, setNotificationsOpen] = useState(false);
     const panelRef = useRef(null);
 
     const [notificationCount, setNotificationCount] = useState(
-        () => getNotificationCount()
+        () => getNotificationCount(User)
     );
 
     useEffect(() => {
         const updateCount = () => {
-            setNotificationCount(getNotificationCount());
+            setNotificationCount(getNotificationCount(User));
         };
 
+        updateCount();
         window.addEventListener(
             "campus-notifications-updated",
             updateCount
@@ -31,7 +32,7 @@ export default function LeftPanel({ selectedCategory, setSelectedCategory, filte
                 updateCount
             );
         };
-    }, []);
+    }, [User]);
 
     useEffect(() => {
         const closePanelsOutside = event => {
@@ -93,7 +94,7 @@ export default function LeftPanel({ selectedCategory, setSelectedCategory, filte
                 )}
             </button>
             {openNotifications &&
-                <Notifications />}
+                <Notifications User={User} />}
         </div>
     )
 }

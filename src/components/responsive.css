@@ -1,0 +1,625 @@
+/* Shared sizing rules for narrow and medium screens. */
+img,
+video,
+canvas {
+    max-width: 100%;
+}
+
+.modal {
+    width: min(760px, calc(100vw - 32px));
+    min-width: 0;
+    min-height: 0;
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+.modal-body {
+    min-width: 0;
+}
+
+@media (max-width: 1023px) {
+    header {
+        position: relative;
+        z-index: 1000;
+    }
+
+    header > nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #nav-title {
+        order: 0;
+    }
+
+    #profile-btn,
+    #visitors-mode-btn {
+        order: 1;
+        margin-left: auto;
+        flex: 0 0 42px;
+        min-width: 42px;
+        min-height: 42px;
+    }
+
+    #admin-dashboard-btn {
+        order: 2;
+        max-width: min(48vw, 190px);
+        min-height: 42px;
+        white-space: normal;
+        margin: 0;
+    }
+
+    #current-location-container {
+        order: 3;
+        max-width: min(48vw, 190px);
+        min-height: 42px;
+        overflow-x: auto;
+    }
+
+    #search-nav-group {
+        order: 4;
+        display: flex;
+        flex: 1 0 100%;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 4px;
+        width: 100%;
+    }
+
+    #search-wrapper,
+    #search-wrapper.search-closed {
+        flex: 0 0 44px;
+        width: 44px;
+        max-width: 44px;
+    }
+
+    #search-wrapper.search-open {
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #campus-nav-links {
+        flex: 1 1 220px;
+        min-width: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+        margin: 0;
+    }
+
+    #campus-nav-links button,
+    #campus-nav-links.searching button {
+        flex: 1 1 92px;
+        min-height: 40px;
+        padding: 6px 5px;
+        font-size: 0.84rem;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    #search-wrapper.search-open .search-container {
+        width: 100%;
+    }
+
+    #search-wrapper.search-open .search-bar {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    #search-wrapper.search-open #search {
+        width: 100%;
+    }
+
+    .campus-map-layout {
+        width: 100%;
+        height: clamp(300px, 58dvh, 720px);
+        min-height: 300px;
+        flex: 0 0 auto;
+        overflow: visible;
+    }
+
+    .campus-map-layout > .react-transform-wrapper,
+    .campus-map-layout > .react-transform-wrapper > .react-transform-component {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 0;
+    }
+
+    #left-panel-container {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        z-index: 30;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px;
+        max-width: calc(100vw - 16px);
+        padding: 0;
+        background: transparent;
+    }
+
+    #map-theme-btn,
+    #left-panel-container #filters-toggle-btn,
+    #notifications-toggle-btn {
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+        flex: 0 0 44px;
+        border-radius: 8px;
+    }
+
+    #filters-container {
+        position: static;
+        width: auto;
+    }
+
+    #filters {
+        top: 50px;
+        left: 0;
+        right: auto;
+        width: min(320px, calc(100vw - 16px));
+        max-height: min(55dvh, 420px);
+        overflow-y: auto;
+    }
+
+    #map-theme-menu {
+        top: 48px;
+        left: 0;
+        width: min(260px, calc(100vw - 16px));
+        max-height: min(55dvh, 420px);
+        overflow-y: auto;
+        margin-top: 0;
+    }
+
+    #notification-container {
+        position: absolute;
+        top: 50px;
+        left: 0;
+        right: auto;
+        width: min(360px, calc(100vw - 16px));
+        height: min(52dvh, 420px);
+        max-height: calc(100dvh - 160px);
+        z-index: 1000001;
+    }
+
+    #info-panel {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-height: 44px;
+        max-height: 82dvh;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 12px 12px 0 0;
+        background: var(--surface);
+        z-index: 1000002;
+        pointer-events: none;
+    }
+
+    #info-content.open {
+        max-height: calc(82dvh - 44px);
+        overflow-y: auto;
+    }
+
+    #info-toggle-btn {
+        position: relative;
+        top: 0;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        min-width: 44px;
+        width: 100%;
+        min-height: 44px;
+        padding: 0;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 12px 12px 0 0;
+        background: var(--surface);
+        z-index: 2;
+        color: var(--text-primary);
+        visibility: visible;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    #info-toggle-btn i {
+        display: block;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    #location-image {
+        display: block;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        max-height: 42dvh;
+        object-fit: contain;
+        background-color: var(--map-surface);
+    }
+
+    .navigationUI.active {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        z-index: 200;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .navigationUI.active > p {
+        flex: 1 1 100px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    #navigation-content {
+        flex: 1 1 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    .modal-overlay {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 12px;
+    }
+
+    .modal {
+        width: 100%;
+        min-width: 0;
+        max-width: 760px;
+        min-height: 0;
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 16px;
+    }
+
+    .modal-body {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-main {
+        min-width: 0;
+    }
+
+    .admin-content-wrap,
+    #admin-content {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #admin-content {
+        overflow-x: auto;
+    }
+
+    #admin-content table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .admin-map-editor {
+        flex-direction: column !important;
+        gap: 12px !important;
+        padding: 10px !important;
+    }
+
+    .admin-map-editor > div {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .admin-map-editor .map-wrapper,
+    .admin-map-editor > div:first-child {
+        min-height: 300px;
+        height: clamp(280px, 45dvh, 480px) !important;
+    }
+
+    .admin-map-editor input,
+    .admin-map-editor select,
+    .admin-map-editor textarea {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    .campus-map-layout {
+        height: clamp(300px, calc(100dvh - 280px), 720px);
+    }
+
+    #current-location-container {
+        flex: 1 0 100%;
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    #current-location-container h5 {
+        flex: 0 0 auto;
+    }
+
+    #current-location-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto;
+        max-width: none;
+        overflow: visible;
+        text-overflow: clip;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-header {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .admin-header h3 {
+        grid-column: 1 / -1;
+        font-size: 1rem;
+        overflow-wrap: anywhere;
+    }
+
+    .admin-logout-btn {
+        min-width: 0;
+        min-height: 42px;
+        padding: 8px;
+        white-space: normal;
+    }
+
+    .admin-sidebar {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .admin-sidebar a {
+        flex: 0 0 auto;
+    }
+
+    .admin-nav-item {
+        min-height: 42px;
+        padding: 7px 9px;
+    }
+
+    .admin-nav-item p {
+        font-size: 0.8rem;
+    }
+
+    .admin-footer {
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    #main-container {
+        justify-content: flex-start;
+        min-height: 100dvh;
+        padding: 64px 12px 20px;
+    }
+
+    #login-container,
+    #signup-container {
+        max-width: 520px;
+        padding: 16px;
+    }
+
+    .user-profile-page {
+        min-height: 100dvh;
+        padding: 12px;
+    }
+
+    .user-profile-card {
+        padding: 16px;
+    }
+
+    .user-profile-header,
+    .user-profile-details-header {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .user-profile-actions {
+        width: 100%;
+    }
+
+    .user-profile-btn {
+        min-height: 42px;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .user-profile-warning .user-profile-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .campus-legend {
+        padding: 12px;
+    }
+
+    .legend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .legend-item,
+    .legend-details {
+        padding: 12px;
+    }
+
+    .toast {
+        top: 10px;
+        left: auto;
+        right: 10px;
+        width: calc(100vw - 20px);
+        max-width: 420px;
+    }
+
+    #current-location-btn {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .modal-title {
+        align-items: center;
+        gap: 10px;
+    }
+
+    .modal-title h2 {
+        min-width: 0;
+        font-size: clamp(1.1rem, 5vw, 1.5rem);
+        overflow-wrap: anywhere;
+    }
+
+    #login-container form input,
+    #signup-container form input,
+    #signup-container form select,
+    #signup-container form textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    #mobile-menu {
+        top: 72px;
+        right: 8px;
+        width: min(320px, calc(100vw - 16px));
+    }
+
+    #mobile-menu.open {
+        height: calc(100dvh - 80px);
+        max-height: calc(100dvh - 80px);
+    }
+
+    .feedback-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+        gap: 10px;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .feedback-card {
+        min-width: 0;
+        padding: 12px;
+        overflow-wrap: anywhere;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+    }
+
+    .feedback-card p + p {
+        margin-top: 6px;
+    }
+
+    .feedback-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+    }
+
+    .feedback-page > header {
+        padding: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .feedback-content {
+        width: 100%;
+        min-width: 0;
+        padding: 12px;
+    }
+
+    .feedback-page form,
+    .feedback-page textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .feedback-page textarea {
+        resize: vertical;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .campus-map-layout {
+        height: clamp(300px, calc(100dvh - 140px), 720px);
+    }
+}
+
+@media (max-width: 420px) {
+    .welcome-text h1,
+    .landing-final h2 {
+        max-width: calc(100vw - 24px);
+        font-size: clamp(2rem, 9vw, 2.6rem);
+        letter-spacing: -1px;
+        overflow-wrap: anywhere;
+    }
+
+    #landing-tagline {
+        max-width: calc(100vw - 32px);
+        letter-spacing: 1.5px;
+    }
+
+    #campus-nav-links button,
+    #campus-nav-links.searching button {
+        flex-basis: calc(50% - 4px);
+        font-size: 0.78rem;
+    }
+
+    #admin-dashboard-btn {
+        max-width: 46vw;
+        font-size: 0.78rem;
+        padding: 6px;
+    }
+
+    #current-location-container {
+        max-width: 100%;
+    }
+
+    .navigation-route-arrow {
+        padding: 0 4px;
+        font-size: 18px;
+    }
+
+    .user-profile-warning .user-profile-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (hover: none) {
+    button:hover {
+        transform: none;
+    }
+}

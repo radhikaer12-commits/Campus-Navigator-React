@@ -16,6 +16,7 @@ import Toast from "./ui/Toast";
 import LeftPanel from "./LeftPanel";
 import { saveNotification } from "../utils/getNotifications";
 import { findShortestRoute } from "../utils/findShortestRoute";
+import { getProfileStorageKey } from "../utils/profileStorage";
 import { useAuth } from "../Context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
@@ -26,6 +27,8 @@ import { clearSelectedLocation, fetchLocations, setSelectedLocation } from "../r
 function CampusNavigator() {
     const [menuOpen, setMenuOpen] = useState(false);
     const { User, setUser } = useAuth();
+    const currentLocationKey = getProfileStorageKey("currentLocation", User);
+    const recentLocationsKey = getProfileStorageKey("recentLocations", User);
     const { visitorsMode, setVisitorsMode } = useAuth();
     const navigate = useNavigate();
     const dispatch = useDispatch();
@@ -38,16 +41,6 @@ function CampusNavigator() {
     const selectedLocation = useSelector(
         state => state.location.selectedLocation
     );
-    useEffect(() => {
-        const recent = JSON.parse(
-            localStorage.getItem("recentLocations") || "[]"
-        );
-
-        if (recent.length > 0) {
-            dispatch(setSelectedLocation(recent[0]));
-        }
-    }, [dispatch]);
-
     const [search, setSearch] = useState("");
     const [isSearchBar, setSearchBar] = useState(false);
 
@@ -121,7 +114,7 @@ function CampusNavigator() {
         }
 
         if (message) {
-            saveNotification(message);
+            saveNotification(message, User);
         }
     }, [toastActive, toastContent]);
 
@@ -140,19 +133,45 @@ function CampusNavigator() {
 
 
     const [recentLocations, setRecentLocations] = useState(() => {
-        return JSON.parse(
-            localStorage.getItem("recentLocations")
-        ) || [];
+        try {
+            return JSON.parse(localStorage.getItem(recentLocationsKey) || "[]");
+        } catch {
+            return [];
+        }
     });
     const [currentLocation, setCurrentLocation] = useState(() => {
         try {
             return JSON.parse(
-                localStorage.getItem("currentLocation")
+                localStorage.getItem(currentLocationKey)
             );
         } catch {
             return null;
         }
     });
+    useEffect(() => {
+        try {
+            setRecentLocations(JSON.parse(localStorage.getItem(recentLocationsKey) || "[]"));
+            setCurrentLocation(JSON.parse(localStorage.getItem(currentLocationKey) || "null"));
+        } catch {
+            setRecentLocations([]);
+            setCurrentLocation(null);
+        }
+    }, [currentLocationKey, recentLocationsKey]);
+
+    useEffect(() => {
+        if (!currentLocation) return;
+
+        setRecentLocations(prev => {
+            const recentLocation = { ...currentLocation, visitedAt: Date.now() };
+            const updated = [
+                recentLocation,
+                ...prev.filter(location => location.id !== currentLocation.id)
+            ].slice(0, 5);
+            localStorage.setItem(recentLocationsKey, JSON.stringify(updated));
+            return updated;
+        });
+    }, [currentLocation, recentLocationsKey]);
+
     const [route, setRoute] = useState([]);
     const [walkTime, setWalkTime] = useState(0);
 
@@ -195,6 +214,8 @@ function CampusNavigator() {
             alert("No route found between these locations.");
             return;
         }
+        setToastContent(`Navigation started to ${selectedLocation.name} from ${currentLocation.name}.`);
+        setToastActive(true);
         setRoute(path);
         setWalkTime(Math.round((path.weight ?? 0) * 0.1));
         document.querySelector(".navigationUI").classList.add("active");
@@ -213,29 +234,6 @@ function CampusNavigator() {
 
         setIsInfoOpen(true);
 
-        setRecentLocations(prev => {
-
-            const recentLocation = {
-                ...location,
-                visitedAt: Date.now()
-            };
-
-            const filtered = prev.filter(
-                loc => loc.id !== location.id
-            );
-
-            const updated = [
-                recentLocation,
-                ...filtered
-            ].slice(0, 5);
-
-            localStorage.setItem(
-                "recentLocations",
-                JSON.stringify(updated)
-            );
-
-            return updated;
-        });
     }
 
 
@@ -289,8 +287,9 @@ function CampusNavigator() {
             </div>
 
 
-            <main>
+            <main className="campus-map-layout">
                 <LeftPanel
+                    User={User}
                     selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory}
                     filtersOpen={filtersOpen} setFiltersOpen={setFiltersOpen}
                     setMapTheme={setMapTheme} setToastActive={setToastActive} setToastContent={setToastContent}
@@ -346,6 +345,7 @@ function CampusNavigator() {
                     handleNavigationUI={handleNavigationUI}
                     setToastActive={setToastActive}
                     setToastContent={setToastContent}
+                    currentLocationKey={currentLocationKey}
                 />
                 {
                     modalOpen && (
@@ -412,6 +412,10 @@ function CampusNavigator() {
                             }
                             {toastContent === mapTheme &&
                                 <p>Map Theme changed to {mapTheme}</p>}
+                            {typeof toastContent === "string" &&
+                                !["currentlocation", "tutorial-end", "food-search", "food-search-exit"].includes(toastContent) &&
+                                toastContent !== mapTheme &&
+                                <p>{toastContent}</p>}
                         </Toast>
                     )
                 }

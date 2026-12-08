@@ -23,10 +23,10 @@ export default function FeedbackForm() {
         alert("Thankyou for the feedback! Your Feedback has been submitted successfully :)");
     }
     return (
-        <div>
+        <div className="feedback-page">
             <header><span>Campus Feedback - </span> Your feedback helps us improve !</header>
             {User ? (
-                <main>
+                <main className="feedback-content">
                     <form>
                         <div><p>Rate your experience with Explore U.</p>
                             {
@@ -46,7 +46,7 @@ export default function FeedbackForm() {
                 </main>
             ) :
                 (
-                    <main>
+                    <main className="feedback-content">
                         <button><i class="fa-solid fa-arrow-left"></i></button>
                         <div><i class="fa-solid fa-face-frown"></i></div>
                         <h3>Seems like you are not logged in.</h3>
