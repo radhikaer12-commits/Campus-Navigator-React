@@ -1,21 +1,12 @@
 :root,
 [data-theme="campus"] {
-
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-
+    /* BACKGROUND / SURFACES */
     --surface: #F5F7F4;
     --border: #C8D1CB;
     --map-surface: #DDE5DE;
 
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
-
+    /* CATEGORY COLORS */
     --all: #D5DED8;
-
     --ground: #A8D5B5;
     --academic: #A9CFF0;
     --food: #F3B98F;
@@ -26,22 +17,13 @@
     --parks: #9FD0A9;
     --miscellaneous: rgb(183, 92, 27);
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
+    /* MAP ELEMENTS */
     --background: #9DBE8E;
     --paths: #8A8F8B;
     --NH: #89939F;
 
-
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
-
+    /* CATEGORY STROKES */
     --all_stroke: #52665D;
-
     --ground_stroke: #5E9A6D;
     --academic_stroke: #5C8DB8;
     --food_stroke: #C47D4D;
@@ -52,47 +34,28 @@
     --parks_stroke: #5E9A6D;
     --miscellaneous_stroke: #67420c;
 
-
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
-
+    /* OTHER MAP STROKES */
     --background_stroke: #638554;
     --paths_stroke: #626866;
     --NH_stroke: #59636F;
 
-
-    /* =========================
-       TEXT
-       ========================= */
-
+    /* TEXT */
     --text-primary: #263238;
     --text-secondary: #4E5D55;
     --text-muted: #68756E;
-
     --heading: #193A3A;
     --text-accent: #315B51;
     --text-on-dark: #FFFFFF;
 }
 
-
 [data-theme="dark"] {
-
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-
+    /* BACKGROUND / SURFACES */
     --surface: #171C19;
     --border: #39453F;
     --map-surface: #202823;
 
-
-    /* =========================
-       MAP CATEGORY COLORS
-       ========================= */
-
+    /* CATEGORY COLORS */
     --all: #34423A;
-
     --ground: #477B55;
     --academic: #3F6687;
     --food: #9A6040;
@@ -103,22 +66,13 @@
     --parks: #477B55;
     --miscellaneous: #824f0e;
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
+    /* MAP ELEMENTS */
     --background: #304B2C;
     --paths: #555C58;
     --NH: #4D5661;
 
-
-    /* =========================
-       STROKES
-       ========================= */
-
+    /* STROKES */
     --all_stroke: #81988B;
-
     --ground_stroke: #73B982;
     --academic_stroke: #72A9D2;
     --food_stroke: #D18A60;
@@ -133,38 +87,55 @@
     --paths_stroke: #7B817D;
     --NH_stroke: #737E8B;
 
-
-    /* =========================
-       TEXT
-       ========================= */
-
+    /* TEXT */
     --text-primary: #E8EFEB;
     --text-secondary: #C5D2CB;
     --text-muted: #AABAB1;
-
     --heading: #D5E8DC;
     --text-accent: #A8D5B5;
     --text-on-dark: #FFFFFF;
-
     --btn-on-dark: #1D3928;
 }
-[data-theme="midnight"] {
 
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
+/* =================================
+   INDEPENDENT MAP PALETTES
+   These variables affect only the map.
+================================= */
 
-    --surface: #111827;
-    --border: #374151;
-    --map-surface: #1F2937;
+[data-map-theme="campus"] {
+    --all: #D5DED8;
+    --ground: #A8D5B5;
+    --academic: #A9CFF0;
+    --food: #F3B98F;
+    --administration: #C7C7C7;
+    --hostel: #C8A9E8;
+    --health: #F0A7A7;
+    --parking: #F1D36A;
+    --parks: #9FD0A9;
+    --miscellaneous: rgb(183, 92, 27);
 
+    --background: #9DBE8E;
+    --paths: #8A8F8B;
+    --NH: #89939F;
 
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+    --all_stroke: #52665D;
+    --ground_stroke: #5E9A6D;
+    --academic_stroke: #5C8DB8;
+    --food_stroke: #C47D4D;
+    --administration_stroke: #777777;
+    --hostel_stroke: #8E69B2;
+    --health_stroke: #B86666;
+    --parking_stroke: #B89B32;
+    --parks_stroke: #5E9A6D;
+    --miscellaneous_stroke: #67420c;
 
+    --background_stroke: #638554;
+    --paths_stroke: #626866;
+    --NH_stroke: #59636F;
+}
+
+[data-map-theme="midnight"] {
     --all: #374151;
-
     --ground: #24513A;
     --academic: #24496B;
     --food: #70452D;
@@ -175,22 +146,11 @@
     --parks: #285238;
     --miscellaneous: #66491a;
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
     --background: #263A2B;
     --paths: #59616A;
     --NH: #68727E;
 
-
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
-
     --all_stroke: #9CA3AF;
-
     --ground_stroke: #4ADE80;
     --academic_stroke: #60A5FA;
     --food_stroke: #FB923C;
@@ -201,45 +161,13 @@
     --parks_stroke: #4ADE80;
     --miscellaneous_stroke: #D49A72;
 
-
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
-
     --background_stroke: #41634A;
     --paths_stroke: #737B84;
     --NH_stroke: #9CA3AF;
-
-
-    /* =========================
-       TEXT
-       ========================= */
-
-    --text-primary: #F9FAFB;
-    --text-secondary: #D1D5DB;
-    --text-muted: #9CA3AF;
-
-    --heading: #F3F4F6;
-    --text-accent: #6EE7B7;
-    --text-on-dark: #FFFFFF;
 }
-[data-theme="cartographic"] {
 
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-
-    --surface: #F6F0DF;
-    --border: #CFC2A3;
-    --map-surface: #E8DFC8;
-
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
-
+[data-map-theme="cartographic"] {
     --all: #D8CFB8;
-
     --ground: #B8C99B;
     --academic: #AFC5D8;
     --food: #D9A276;
@@ -250,22 +178,11 @@
     --parks: #A9C39A;
     --miscellaneous: #A8754F;
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
     --background: #B7C79E;
     --paths: #A4977D;
     --NH: #837A6B;
 
-
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
-
     --all_stroke: #756D5E;
-
     --ground_stroke: #627B50;
     --academic_stroke: #526F87;
     --food_stroke: #9D6540;
@@ -276,46 +193,13 @@
     --parks_stroke: #58754A;
     --miscellaneous_stroke: #66452F;
 
-
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
-
     --background_stroke: #71815D;
     --paths_stroke: #706957;
     --NH_stroke: #5E574D;
-
-
-    /* =========================
-       TEXT
-       ========================= */
-
-    --text-primary: #3E3A32;
-    --text-secondary: #625C50;
-    --text-muted: #807869;
-
-    --heading: #343D32;
-    --text-accent: #5B6F52;
-    --text-on-dark: #FFFFFF;
 }
 
-[data-theme="blueprint"] {
-
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-
-    --surface: #0F2A43;
-    --border: #315B7D;
-    --map-surface: #123653;
-
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
-
+[data-map-theme="blueprint"] {
     --all: #315B7D;
-
     --ground: #245C55;
     --academic: #24517A;
     --food: #76542D;
@@ -326,22 +210,11 @@
     --parks: #275A47;
     --miscellaneous: #7e5611;
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
     --background: #174A42;
     --paths: #4B6F87;
     --NH: #6688A0;
 
-
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
-
     --all_stroke: #9CC2D8;
-
     --ground_stroke: #55C7A1;
     --academic_stroke: #63B3ED;
     --food_stroke: #F6AD55;
@@ -352,46 +225,13 @@
     --parks_stroke: #68D391;
     --miscellaneous_stroke: #80580c;
 
-
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
-
     --background_stroke: #398078;
     --paths_stroke: #739AB2;
     --NH_stroke: #A7C4D8;
-
-
-    /* =========================
-       TEXT
-       ========================= */
-
-    --text-primary: #E6F1F7;
-    --text-secondary: #B9CBD8;
-    --text-muted: #86A2B5;
-
-    --heading: #F0F7FA;
-    --text-accent: #67E8F9;
-    --text-on-dark: #FFFFFF;
 }
 
-[data-theme="monochrome"] {
-
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-
-    --surface: #F5F5F5;
-    --border: #C7C7C7;
-    --map-surface: #E5E5E5;
-
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
-
+[data-map-theme="monochrome"] {
     --all: #D4D4D4;
-
     --ground: #C8C8C8;
     --academic: #D2D2D2;
     --food: #BDBDBD;
@@ -402,22 +242,11 @@
     --parks: #C1C1C1;
     --miscellaneous: #B0B0B0;
 
-
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
-
     --background: #D0D0D0;
     --paths: #999999;
     --NH: #707070;
 
-
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
-
     --all_stroke: #555555;
-
     --ground_stroke: #666666;
     --academic_stroke: #555555;
     --food_stroke: #555555;
@@ -428,28 +257,14 @@
     --parks_stroke: #555555;
     --miscellaneous_stroke: #555555;
 
-
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
-
     --background_stroke: #777777;
     --paths_stroke: #666666;
     --NH_stroke: #444444;
-
-
-    /* =========================
-       TEXT
-       ========================= */
-
-    --text-primary: #222222;
-    --text-secondary: #4A4A4A;
-    --text-muted: #707070;
-
-    --heading: #171717;
-    --text-accent: #333333;
-    --text-on-dark: #FFFFFF;
 }
+
+/* =================================
+   GLOBAL STYLES
+================================= */
 
 body,
 header,
@@ -490,8 +305,6 @@ body {
     overflow-y: auto;
 }
 
-
-
 button {
     padding: clamp(6px, 1.5vw, 12px);
     cursor: pointer;
@@ -502,11 +315,9 @@ button {
 
 button:hover {
     transform: scale(1.1);
-
 }
 
-
-    /* Body */
+/* Body */
 body {
     background-color: var(--surface);
     color: var(--text-primary);
@@ -530,8 +341,9 @@ nav button:hover {
     background-color: var(--map-surface);
 }
 
-/* Campus navigatorr.. */
-
+/* =================================
+   NAVBAR LAYOUT
+================================= */
 
 nav {
     width: 100%;
@@ -570,7 +382,10 @@ nav > * {
     width: 55px;
     max-width: 55px;
     overflow: hidden;
-    transition: flex-basis 0.3s ease, width 0.3s ease, max-width 0.3s ease;
+    transition:
+        flex-basis 0.3s ease,
+        width 0.3s ease,
+        max-width 0.3s ease;
 }
 
 #search-wrapper.search-open {
@@ -629,6 +444,9 @@ nav > * {
     font-size: 0.9rem;
 }
 
+/* =================================
+   MAP LOCATIONS
+================================= */
 
 .location {
     transition:
@@ -645,7 +463,6 @@ nav > * {
     fill: var(--academic);
     stroke: var(--academic_stroke);
 }
-
 
 .location.academic:hover {
     fill: var(--academic);
@@ -701,7 +518,8 @@ nav > * {
     stroke: var(--selected-stroke);
     stroke-width: 4px;
     filter:
-        drop-shadow(0 0 1px var(--selected-stroke)) drop-shadow(0 0 1px var(--selected-stroke));
+        drop-shadow(0 0 1px var(--selected-stroke))
+        drop-shadow(0 0 1px var(--selected-stroke));
 }
 
 #library,
@@ -720,8 +538,9 @@ nav > * {
     transform: scale(1.6, 1);
 }
 
-
-/* Logo boxx.. */
+/* =================================
+   LOGO AND LEFT PANEL
+================================= */
 
 #logo {
     font-size: clamp(12px, 1.5vw, 30px);
@@ -740,7 +559,7 @@ nav > * {
     font-weight: 800;
 }
 
-#left-panel-container{
+#left-panel-container {
     position: fixed;
     z-index: 1000000;
     display: flex;
@@ -748,11 +567,13 @@ nav > * {
     align-items: stretch;
     gap: 12px;
     background: var(--surface);
-    padding: clamp(8px,1.5vw,12px);
+    padding: clamp(8px, 1.5vw, 12px);
     border-radius: 5px;
 }
 
-
+/* =================================
+   MAIN / MAP LAYOUT
+================================= */
 
 main {
     position: relative;
@@ -808,10 +629,9 @@ main {
     min-height: 0;
 }
 
-
-
+/* Route highlight */
 .road.route-highlight,
-.road-segment.route-highlight{
+.road-segment.route-highlight {
     stroke: #FF8A00 !important;
     stroke-width: 10px !important;
     stroke-opacity: 1 !important;
@@ -820,8 +640,7 @@ main {
     filter: drop-shadow(0 0 4px rgba(255, 138, 0, 0.8));
 }
 
-
-
+/* My location */
 .my-location {
     position: relative;
     z-index: 10;
@@ -849,36 +668,22 @@ main {
     margin: 0;
     font-size: 13px;
 }
-/* Tooltip  on map..*/
-/* .map-tooltip{
-    display: none;
-}
-.map-tooltip.active {
-    display: block;
-    position: fixed;
-    transform: translate(-50%, -110%);
-    background: #222;
-    color: white;
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 14px;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 100;
-} */
 
 /* Navigation UI */
-.navigationUI{
+.navigationUI {
     display: none;
 }
-.navigationUI.active{
+
+.navigationUI.active {
     display: flex;
     justify-content: space-evenly;
 }
 
+/* =================================
+   RESPONSIVE
+================================= */
 
-
-@media (min-width:768px) {
+@media (min-width: 768px) {
     #filters-container {
         position: static;
     }

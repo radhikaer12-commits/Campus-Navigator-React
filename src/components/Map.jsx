@@ -1,21 +1,17 @@
-
 import { useEffect, useRef, useState } from "react";
-
 import { useSelector } from "react-redux";
 
 function Map({
     selectedCategory = "all",
     setMenuOpen = () => {},
     onLocationSelect,
-    route = []
+    route = [],
+    mapTheme = "campus"
 }) {
-
-    // Get selected location from Redux
     const selectedLocation = useSelector(
         state => state.location.selectedLocation
     );
 
-    // Get all locations fetched from JSON Server
     const locations = useSelector(
         state => state.location.items
     );
@@ -25,16 +21,12 @@ function Map({
     const [tooltip, setTooltip] = useState({});
     const [mapLoaded, setMapLoaded] = useState(false);
 
-
     // Load SVG map
     useEffect(() => {
-
         let cancelled = false;
 
         async function loadMap() {
-
             try {
-
                 const response = await fetch("/campusMap.svg");
 
                 if (!response.ok) {
@@ -58,11 +50,8 @@ function Map({
                 }
 
                 setMapLoaded(true);
-
             } catch (error) {
-
                 console.error("Failed to load campus map:", error);
-
             }
         }
 
@@ -71,13 +60,10 @@ function Map({
         return () => {
             cancelled = true;
         };
-
     }, []);
-
 
     // Handle building clicks
     useEffect(() => {
-
         if (!mapLoaded || !mapRef.current) {
             return;
         }
@@ -89,9 +75,7 @@ function Map({
         }
 
         function handleMapClick(event) {
-
             const target = event.target;
-
             const building = target.closest(".location");
 
             if (!building) {
@@ -130,52 +114,36 @@ function Map({
             });
 
             onLocationSelect(location);
-
             setMenuOpen(false);
         }
 
-        svgElement.addEventListener(
-            "click",
-            handleMapClick
-        );
+        svgElement.addEventListener("click", handleMapClick);
 
         return () => {
-            svgElement.removeEventListener(
-                "click",
-                handleMapClick
-            );
+            svgElement.removeEventListener("click", handleMapClick);
         };
-
     }, [mapLoaded, locations, onLocationSelect, setMenuOpen]);
-
 
     // Highlight selected building
     useEffect(() => {
-
         if (!mapRef.current || !mapLoaded) {
             return;
         }
 
-        const buildings = mapRef.current.querySelectorAll(
-            ".location"
-        );
+        const buildings = mapRef.current.querySelectorAll(".location");
 
         buildings.forEach(building => {
-
             building.classList.remove("selected-building");
 
             building.style.removeProperty("--selected-fill");
             building.style.removeProperty("--selected-stroke");
-
         });
 
         if (!selectedLocation) {
             return;
         }
 
-        const selectedBuilding = [
-            ...buildings
-        ].find(
+        const selectedBuilding = [...buildings].find(
             building =>
                 String(building.id) === String(selectedLocation.id)
         );
@@ -195,13 +163,10 @@ function Map({
             "--selected-stroke",
             `var(--${selectedLocation.category}_stroke)`
         );
-
     }, [selectedLocation, mapLoaded]);
-
 
     // Draw shortest route
     useEffect(() => {
-
         if (!mapRef.current || !mapLoaded) {
             return;
         }
@@ -229,9 +194,7 @@ function Map({
 
         overlay.id = "navigation-route-overlay";
 
-
-        const drawRouteSegment = (d) => {
-
+        const drawRouteSegment = d => {
             const line = document.createElementNS(
                 "http://www.w3.org/2000/svg",
                 "path"
@@ -242,41 +205,27 @@ function Map({
             line.setAttribute("fill", "none");
 
             overlay.appendChild(line);
-
         };
 
-
         if (route.partialSegments?.length) {
-
             route.partialSegments.forEach(({ start, end }) => {
-
                 drawRouteSegment(
                     `M${start.x} ${start.y}L${end.x} ${end.y}`
                 );
-
             });
-
         } else {
-
             route.forEach(roadId => {
-
                 const road = mapRef.current.querySelector(
                     `.road-segment[data-route-segment="${roadId}"]`
                 );
 
                 if (road) {
-                    drawRouteSegment(
-                        road.getAttribute("d")
-                    );
+                    drawRouteSegment(road.getAttribute("d"));
                 }
-
             });
-
         }
 
-
         route.connectors?.forEach(({ start, end }) => {
-
             const line = document.createElementNS(
                 "http://www.w3.org/2000/svg",
                 "path"
@@ -292,30 +241,22 @@ function Map({
             line.setAttribute("fill", "none");
 
             overlay.appendChild(line);
-
         });
-
 
         if (overlay.childNodes.length) {
             svg.appendChild(overlay);
         }
-
     }, [route, mapLoaded]);
-
 
     // Category filtering
     useEffect(() => {
-
         if (!mapRef.current || !mapLoaded) {
             return;
         }
 
-        const buildings = mapRef.current.querySelectorAll(
-            ".location"
-        );
+        const buildings = mapRef.current.querySelectorAll(".location");
 
         buildings.forEach(building => {
-
             const location = locations.find(
                 loc => String(loc.id) === String(building.id)
             );
@@ -329,12 +270,10 @@ function Map({
             building.style.removeProperty("--highlight-fill");
             building.style.removeProperty("--highlight-stroke");
 
-
             if (
                 selectedCategory === "all" ||
                 location.category === selectedCategory
             ) {
-
                 building.classList.add("highlight");
 
                 building.style.setProperty(
@@ -346,27 +285,21 @@ function Map({
                     "--highlight-stroke",
                     `var(--${location.category}_stroke)`
                 );
-
             }
-
         });
-
     }, [selectedCategory, locations, mapLoaded]);
 
-
     return (
-
-        <section className="map-section">
-
+        <section
+            className="map-section"
+            data-map-theme={mapTheme}
+        >
             <div
                 id="map-container"
                 ref={mapRef}
             />
-
         </section>
-
     );
-
 }
 
 export default Map;
