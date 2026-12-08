@@ -228,7 +228,7 @@ export default function MapInformation() {
             textTransform: "capitalize",
             backgroundColor: selectedLocation?.category
                 ? `var(--${selectedLocation.category}, #D5DED8)`
-                : "#D5DED8",
+                : "var(--map-surface)",
             border: `1px solid ${
                 selectedLocation?.category
                     ? `var(--${selectedLocation.category}_stroke, #52665D)`
@@ -246,7 +246,7 @@ export default function MapInformation() {
             fontSize: "0.8rem",
             padding: "3px 8px",
             borderRadius: "6px",
-            backgroundColor: "#E4EAE5",
+            backgroundColor: "var(--map-surface)",
             border: "1px solid var(--border, #C8D1CB)",
         },
         fieldGroup: {
@@ -264,6 +264,8 @@ export default function MapInformation() {
             border: "1px solid var(--border, #C8D1CB)",
             fontSize: "0.95rem",
             width: "100%",
+            backgroundColor: "var(--surface)",
+            color: "var(--text-primary)",
         },
         buttonRow: {
             display: "flex",
@@ -274,8 +276,8 @@ export default function MapInformation() {
             padding: "8px 16px",
             borderRadius: "6px",
             border: "none",
-            backgroundColor: "#2d6a4f",
-            color: "#fff",
+            backgroundColor: "var(--text-accent)",
+            color: "var(--surface)",
             fontWeight: 600,
             cursor: "pointer",
         },
@@ -283,7 +285,8 @@ export default function MapInformation() {
             padding: "8px 16px",
             borderRadius: "6px",
             border: "1px solid var(--border, #C8D1CB)",
-            backgroundColor: "#fff",
+            backgroundColor: "var(--surface)",
+            color: "var(--text-primary)",
             fontWeight: 600,
             cursor: "pointer",
         },
@@ -302,14 +305,9 @@ export default function MapInformation() {
                             padding: "8px 12px",
                             borderRadius: "6px",
                             fontSize: "0.88rem",
-                            backgroundColor:
-                                statusMsg.type === "success"
-                                    ? "#d8f3dc"
-                                    : "#ffe5e5",
-                            color:
-                                statusMsg.type === "success"
-                                    ? "#1b4332"
-                                    : "#8b0000",
+                            backgroundColor: "var(--map-surface)",
+                            color: "var(--text-primary)",
+                            border: "1px solid var(--border)",
                         }}
                     >
                         {statusMsg.text}
@@ -317,7 +315,7 @@ export default function MapInformation() {
                 )}
 
                 {!selectedLocation && (
-                    <p style={{ color: "#4a5568", lineHeight: 1.5 }}>
+                    <p style={{ color: "var(--text-secondary)", lineHeight: 1.5 }}>
                         Click on any location on the map to view and edit its
                         information.
                     </p>

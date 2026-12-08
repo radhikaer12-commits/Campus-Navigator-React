@@ -1,4 +1,5 @@
-:root {
+:root,
+[data-theme="campus"] {
 
     /* =========================
        BACKGROUND / SURFACES

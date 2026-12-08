@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../Context/AuthContext'
 import './admin.css'
@@ -5,6 +6,16 @@ import './admin.css'
 export default function Admin() {
     const { setUser } = useAuth();
     const navigate = useNavigate();
+    const [theme] = useState(() => {
+        try {
+            const savedTheme = JSON.parse(localStorage.getItem('map-theme'));
+            const selectedTheme = savedTheme?.theme || savedTheme;
+            const availableThemes = ['campus', 'midnight', 'cartographic', 'blueprint', 'monochrome'];
+            return availableThemes.includes(selectedTheme) ? selectedTheme : 'campus';
+        } catch {
+            return 'campus';
+        }
+    });
 
     function handleLogout() {
         setUser(null);
@@ -12,7 +23,7 @@ export default function Admin() {
     }
 
     return (
-        <div className="admin-layout">
+        <div className="admin-layout" data-theme={theme}>
             <header className="admin-header">
                 <h3>Welcome Admin - Dashboard</h3>
                 <button className="admin-logout-btn" onClick={() => navigate('/campus-navigator')}>
