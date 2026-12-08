@@ -8,7 +8,7 @@ export default function Admin() {
     const { setUser } = useAuth();
     const navigate = useNavigate();
     const [userCount, setUserCount] = useState(0);
-    const [theme] = useState(() => {
+    const [theme, setTheme] = useState(() => {
         try {
             const savedTheme = JSON.parse(localStorage.getItem('map-theme'));
             const selectedTheme = savedTheme?.theme || savedTheme;
@@ -18,6 +18,32 @@ export default function Admin() {
             return 'campus';
         }
     });
+    const [darkMode, setDarkMode] = useState(
+        () => localStorage.getItem("darkMode") === "true"
+    );
+
+    useEffect(() => {
+        function updateTheme() {
+            try {
+                const savedTheme = JSON.parse(localStorage.getItem('map-theme'));
+                const selectedTheme = savedTheme?.theme || savedTheme;
+                const availableThemes = ['campus', 'midnight', 'cartographic', 'blueprint', 'monochrome'];
+                setTheme(availableThemes.includes(selectedTheme) ? selectedTheme : 'campus');
+            } catch {
+                setTheme('campus');
+            }
+            setDarkMode(localStorage.getItem("darkMode") === "true");
+        }
+
+        window.addEventListener("storage", updateTheme);
+        window.addEventListener("campus-theme-updated", updateTheme);
+        window.addEventListener("campus-dark-mode-updated", updateTheme);
+        return () => {
+            window.removeEventListener("storage", updateTheme);
+            window.removeEventListener("campus-theme-updated", updateTheme);
+            window.removeEventListener("campus-dark-mode-updated", updateTheme);
+        };
+    }, []);
 
     useEffect(() => {
         fetch("http://localhost:3000/users")
@@ -41,7 +67,11 @@ export default function Admin() {
     }
 
     return (
-        <div className="admin-layout" data-theme={theme}>
+        <div
+            className="admin-layout"
+            data-theme={darkMode ? "dark" : "campus"}
+            data-map-theme={theme}
+        >
             <header className="admin-header">
 
                 <h3>Welcome Admin - Dashboard</h3>
@@ -97,7 +127,7 @@ export default function Admin() {
 
                 <div className="admin-content-wrap">
                     <div id="admin-content">
-                        <Outlet />
+                        <Outlet context={{ mapTheme: theme }} />
                     </div>
                 </div>
 

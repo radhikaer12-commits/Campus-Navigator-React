@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useOutletContext } from "react-router-dom";
 import Map from "./Map";
 import { useSelector, useDispatch } from "react-redux";
 import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
@@ -18,6 +19,8 @@ const CATEGORIES = [
 ];
 
 export default function MapInformation() {
+    const outletContext = useOutletContext();
+    const mapTheme = outletContext?.mapTheme || "campus";
     const dispatch = useDispatch();
     const { User } = useAuth();
     const currentLocationKey = getProfileStorageKey("currentLocation", User);
@@ -196,18 +199,18 @@ export default function MapInformation() {
         mapWrapper: {
             flex: "2 1 520px",
             minWidth: "300px",
-            border: "1px solid var(--border, #C8D1CB)",
+            border: "1px solid var(--admin-border)",
             borderRadius: "10px",
-            backgroundColor: "var(--map-surface, #DDE5DE)",
+            backgroundColor: "var(--admin-selected)",
             overflow: "hidden",
         },
         infoWrapper: {
             flex: "1 1 320px",
             minWidth: "280px",
             maxWidth: "460px",
-            border: "1px solid var(--border, #C8D1CB)",
+            border: "1px solid var(--admin-border)",
             borderRadius: "10px",
-            backgroundColor: "var(--surface, #F5F7F4)",
+            backgroundColor: "var(--admin-surface)",
             padding: "20px",
             display: "flex",
             flexDirection: "column",
@@ -227,12 +230,15 @@ export default function MapInformation() {
             fontWeight: 600,
             textTransform: "capitalize",
             backgroundColor: selectedLocation?.category
-                ? `var(--${selectedLocation.category}, #D5DED8)`
-                : "var(--map-surface)",
+                ? `var(--${selectedLocation.category}, var(--all))`
+                : "var(--all)",
+            color: selectedLocation?.category
+                ? `var(--${selectedLocation.category}_stroke, var(--all_stroke))`
+                : "var(--all_stroke)",
             border: `1px solid ${
                 selectedLocation?.category
-                    ? `var(--${selectedLocation.category}_stroke, #52665D)`
-                    : "#52665D"
+                    ? `var(--${selectedLocation.category}_stroke, var(--all_stroke))`
+                    : "var(--all_stroke)"
             }`,
             alignSelf: "flex-start",
         },
@@ -246,8 +252,9 @@ export default function MapInformation() {
             fontSize: "0.8rem",
             padding: "3px 8px",
             borderRadius: "6px",
-            backgroundColor: "var(--map-surface)",
-            border: "1px solid var(--border, #C8D1CB)",
+            backgroundColor: "var(--admin-selected)",
+            color: "var(--admin-selected-text)",
+            border: "1px solid var(--admin-border)",
         },
         fieldGroup: {
             display: "flex",
@@ -261,10 +268,10 @@ export default function MapInformation() {
         input: {
             padding: "8px 10px",
             borderRadius: "6px",
-            border: "1px solid var(--border, #C8D1CB)",
+            border: "1px solid var(--admin-border)",
             fontSize: "0.95rem",
             width: "100%",
-            backgroundColor: "var(--surface)",
+            backgroundColor: "var(--admin-surface)",
             color: "var(--text-primary)",
         },
         buttonRow: {
@@ -276,7 +283,7 @@ export default function MapInformation() {
             padding: "8px 16px",
             borderRadius: "6px",
             border: "none",
-            backgroundColor: "var(--text-accent)",
+            backgroundColor: "var(--admin-accent)",
             color: "var(--surface)",
             fontWeight: 600,
             cursor: "pointer",
@@ -284,8 +291,8 @@ export default function MapInformation() {
         secondaryBtn: {
             padding: "8px 16px",
             borderRadius: "6px",
-            border: "1px solid var(--border, #C8D1CB)",
-            backgroundColor: "var(--surface)",
+            border: "1px solid var(--admin-border)",
+            backgroundColor: "var(--admin-surface)",
             color: "var(--text-primary)",
             fontWeight: 600,
             cursor: "pointer",
@@ -295,7 +302,7 @@ export default function MapInformation() {
     return (
         <div className="admin-map-editor" style={styles.container}>
             <div style={styles.mapWrapper}>
-                <Map onLocationSelect={handleMapLocationSelect} />
+                <Map mapTheme={mapTheme} onLocationSelect={handleMapLocationSelect} />
             </div>
 
             <div style={styles.infoWrapper}>
@@ -305,9 +312,9 @@ export default function MapInformation() {
                             padding: "8px 12px",
                             borderRadius: "6px",
                             fontSize: "0.88rem",
-                            backgroundColor: "var(--map-surface)",
+                            backgroundColor: "var(--admin-selected)",
                             color: "var(--text-primary)",
-                            border: "1px solid var(--border)",
+                            border: "1px solid var(--admin-border)",
                         }}
                     >
                         {statusMsg.text}

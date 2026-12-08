@@ -1,8 +1,13 @@
 .admin-layout {
+    --admin-surface: var(--surface);
+    --admin-border: var(--border);
+    --admin-selected: var(--map-surface);
+    --admin-selected-text: var(--text-primary);
+    --admin-accent: var(--text-accent);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--surface, #F5F7F4);
+    background-color: var(--admin-surface);
     color: var(--text-primary);
 }
 
@@ -12,20 +17,21 @@
     justify-content: space-between;
     gap: 12px;
     padding: 12px 16px;
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border, #C8D1CB);
+    background-color: var(--admin-surface);
+    border-bottom: 1px solid var(--admin-border);
 }
 
 .admin-header h3 {
+    color: var(--heading);
     font-size: 1rem;
     font-weight: 600;
 }
 
 .admin-logout-btn {
     padding: 6px 12px;
-    border: 1px solid var(--border, #C8D1CB);
+    border: 1px solid var(--admin-border);
     border-radius: 6px;
-    background-color: var(--surface);
+    background-color: var(--admin-surface);
     color: var(--text-primary);
     font-size: 0.875rem;
     font-weight: 500;
@@ -33,7 +39,8 @@
 }
 
 .admin-logout-btn:hover {
-    background-color: var(--surface, #F5F7F4);
+    background-color: var(--admin-selected);
+    color: var(--admin-selected-text);
 }
 
 .admin-main {
@@ -47,8 +54,8 @@
     flex-direction: row;
     gap: 8px;
     padding: 10px 16px;
-    background-color: var(--surface);
-    border-bottom: 1px solid var(--border, #C8D1CB);
+    background-color: var(--admin-surface);
+    border-bottom: 1px solid var(--admin-border);
     overflow-x: auto;
 }
 
@@ -68,12 +75,14 @@
 }
 
 .admin-nav-item:hover {
-    background-color: var(--map-surface);
+    background-color: var(--admin-selected);
+    color: var(--admin-selected-text);
 }
 
 .admin-sidebar a.active .admin-nav-item {
-    background-color: var(--map-surface);
-    border: 1px solid var(--border, #C8D1CB);
+    background-color: var(--admin-selected);
+    border: 1px solid var(--admin-border);
+    color: var(--admin-selected-text);
     font-weight: 600;
 }
 
@@ -99,8 +108,8 @@
 }
 
 #admin-content {
-    background-color: var(--surface);
-    border: 1px solid var(--border, #C8D1CB);
+    background-color: var(--admin-surface);
+    border: 1px solid var(--admin-border);
     border-radius: 8px;
     padding: 12px;
     min-height: 100%;
@@ -112,8 +121,8 @@
     justify-content: flex-end;
     gap: 12px;
     padding: 10px 16px;
-    background-color: var(--surface);
-    border-top: 1px solid var(--border, #C8D1CB);
+    background-color: var(--admin-surface);
+    border-top: 1px solid var(--admin-border);
     font-size: 0.85rem;
     color: var(--text-secondary);
 }
@@ -121,13 +130,48 @@
 #admin-content input,
 #admin-content select,
 #admin-content textarea {
-    background-color: var(--surface);
+    background-color: var(--admin-surface);
     color: var(--text-primary);
+    border-color: var(--admin-border);
+    color-scheme: light;
+    caret-color: var(--text-primary);
+    accent-color: var(--admin-accent);
+}
+
+.admin-layout[data-theme="dark"] #admin-content input,
+.admin-layout[data-theme="dark"] #admin-content select,
+.admin-layout[data-theme="dark"] #admin-content textarea {
+    color-scheme: dark;
+}
+
+#admin-content select option {
+    background-color: var(--admin-surface);
+    color: var(--text-primary);
+}
+
+#admin-content select option:checked {
+    background-color: var(--admin-selected);
+    color: var(--text-primary);
+}
+
+#admin-content input:focus,
+#admin-content select:focus,
+#admin-content textarea:focus {
+    border-color: var(--admin-accent);
+    outline: 2px solid var(--admin-accent);
+    outline-offset: 1px;
 }
 
 #admin-content input::placeholder,
 #admin-content textarea::placeholder {
     color: var(--text-muted);
+}
+
+#admin-content input:-webkit-autofill,
+#admin-content input:-webkit-autofill:hover,
+#admin-content input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    box-shadow: 0 0 0 1000px var(--admin-surface) inset;
 }
 
 @media (min-width: 768px) {
@@ -149,7 +193,7 @@
         flex-shrink: 0;
         padding: 16px 12px;
         border-bottom: none;
-        border-right: 1px solid var(--border, #C8D1CB);
+        border-right: 1px solid var(--admin-border);
     }
 
     .admin-sidebar a {

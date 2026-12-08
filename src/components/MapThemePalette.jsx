@@ -9,6 +9,7 @@ export default function MapThemePalette({setToastActive,mapTheme,setMapTheme,set
             "theme":theme,
             "Date":getCurrentDateTime()
         }));
+        window.dispatchEvent(new Event("campus-theme-updated"));
     };
   return (
     <div id="map-theme-menu">
