@@ -1153,7 +1153,7 @@
     },
     {
       "id": "pi-hostel",
-      "name": "Pi Hostel",
+      "name": "Pie Hostel",
       "category": "hostel",
       "type": "building",
       "image": "/images/pie-hostel.jpg",
@@ -2485,6 +2485,17 @@
       "profileImage": null,
       "joinedOn": "2026-12-07T18:03:00.492Z",
       "id": "qEeyy7dhR7Y"
+    },
+    {
+      "universityId": "2689",
+      "email": "sneha@gmail.com",
+      "password": "admin123",
+      "label": "Student",
+      "shift": "Morning",
+      "gender": "Female",
+      "profileImage": null,
+      "joinedOn": "2026-12-08T12:23:36.636Z",
+      "id": "YHBEQxRzS8g"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,58 +1,90 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { useAuth } from '../Context/AuthContext'
-import './admin.css'
+
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "../Context/AuthContext";
+import "./admin.css";
 
 export default function Admin() {
+
     const { setUser } = useAuth();
     const navigate = useNavigate();
 
     function handleLogout() {
         setUser(null);
-        navigate('/campus-navigator');
+        navigate("/campus-navigator");
     }
 
     return (
         <div className="admin-layout">
+
             <header className="admin-header">
+
                 <h3>Welcome Admin - Dashboard</h3>
-                <button className="admin-logout-btn" onClick={() => navigate('/campus-navigator')}>
+
+                <button
+                    className="admin-logout-btn"
+                    onClick={() => navigate("/campus-navigator")}
+                >
                     Back to Campus
                 </button>
-                <button className="admin-logout-btn" onClick={handleLogout}>Log Out</button>
+
+                <button
+                    className="admin-logout-btn"
+                    onClick={handleLogout}
+                >
+                    Log Out
+                </button>
+
             </header>
+
             <main className="admin-main">
+
                 <aside className="admin-sidebar">
-                    <NavLink to='/admin/Userfeedback'>
+
+                    <NavLink to="/admin/userfeedback">
                         <div className="admin-nav-item">
-                            <button type="button"><i className="fa-solid fa-comment-dots"></i></button>
+                            <button type="button">
+                                <i className="fa-solid fa-comment-dots"></i>
+                            </button>
                             <p>User Feedbacks <span></span></p>
                         </div>
                     </NavLink>
-                    <NavLink to='/admin/editing-map-locations'>
+
+                    <NavLink to="/admin/editing-map-locations">
                         <div className="admin-nav-item">
-                            <button type="button"><i className="fa-solid fa-pen-to-square"></i></button>
+                            <button type="button">
+                                <i className="fa-solid fa-pen-to-square"></i>
+                            </button>
                             <p>Edit Map<span></span></p>
                         </div>
                     </NavLink>
-                    <NavLink to='/admin/graphs'>
+
+                    <NavLink to="/admin/graphs">
                         <div className="admin-nav-item">
-                            <button type="button"><i className="fa-solid fa-chart-column"></i></button>
+                            <button type="button">
+                                <i className="fa-solid fa-chart-column"></i>
+                            </button>
                             <p>Graphs<span></span></p>
                         </div>
                     </NavLink>
+
                 </aside>
+
                 <div className="admin-content-wrap">
-                    <div id='admin-content'>
+                    <div id="admin-content">
                         <Outlet />
                     </div>
                 </div>
+
             </main>
+
             <footer className="admin-footer">
                 <button type="button">x</button>
+
                 <div>
                     <p>Total Users</p>
                 </div>
             </footer>
+
         </div>
-    )
+    );
 }

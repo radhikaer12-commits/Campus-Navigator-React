@@ -39,11 +39,6 @@ function App() {
         path="/campuslegend"
         element={<CampusLegend />}
       />
-
-      <Route
-        path="/campuslegend/feedback"
-        element={<CampusLegend />}
-      />
       <Route
         path="/users/"
         element={<Profile />}>
