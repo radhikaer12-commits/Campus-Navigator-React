@@ -1153,7 +1153,7 @@
     },
     {
       "id": "pi-hostel",
-      "name": "Pi Hostel",
+      "name": "Pie Hostel",
       "category": "hostel",
       "type": "building",
       "image": "/images/pie-hostel.jpg",
@@ -2480,7 +2480,6 @@
         "Outdoor Events"
       ]
     }
-<<<<<<< Updated upstream
   ],
   "users": [
     {
@@ -2501,10 +2500,703 @@
       "profileImage": null,
       "joinedOn": "2026-12-07T18:03:00.492Z",
       "id": "qEeyy7dhR7Y"
+    },
+    {
+      "universityId": "2689",
+      "email": "sneha@gmail.com",
+      "password": "admin123",
+      "label": "Student",
+      "shift": "Morning",
+      "gender": "Female",
+      "profileImage": null,
+      "joinedOn": "2026-12-08T12:23:36.636Z",
+      "id": "YHBEQxRzS8g"
+    },
+    {
+      "universityId": "1234",
+      "email": "user@campus.com",
+      "password": "user 123",
+      "label": "Student",
+      "shift": "Morning",
+      "gender": "Male",
+      "profileImage": null,
+      "joinedOn": "2026-12-08T16:35:51.854Z",
+      "id": "NSLO_u-lUbQ"
+    },
+    {
+      "universityId": "1111",
+      "email": "faculty@campus.com",
+      "password": "1111",
+      "label": "Faculty",
+      "shift": "Morning",
+      "gender": "Male",
+      "profileImage": null,
+      "joinedOn": "2026-12-08T16:41:19.254Z",
+      "id": "4MKxJ5vYujM"
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": "1796747660223",
+      "name": "Mahika Dhull",
+      "email": "mahikadhull03@gmail.com",
+      "category": "Missing Location",
+      "subject": "golzza-cremeo-basil are not shown anywhere",
+      "message": "in the chitkara woods park, there are 3 food outlets, which are missing",
+      "rating": 4,
+      "date": "08/12/2026, 22:04:20"
+    },
+    {
+      "id": "1796747844828",
+      "name": "Neil",
+      "email": "user@campus.com",
+      "category": "Bug Report",
+      "subject": "the image size id small in mobile screen.",
+      "message": "when app used in mobile, the images of locations are small",
+      "rating": 3,
+      "date": "08/12/2026, 22:07:24"
+    },
+    {
+      "id": "1796748179185",
+      "name": "Faculty",
+      "email": "faculty@campus.com",
+      "category": "Suggestion",
+      "subject": "make the layout more eye pleasing.",
+      "message": "ye, the layout and design need some modifications.",
+      "rating": 2,
+      "date": "08/12/2026, 22:12:59"
+    },
+    {
+      "id": "1796748263177",
+      "name": "faculty",
+      "email": "faculty@campus.com",
+      "category": "Complaint",
+      "subject": "missing back buttons.",
+      "message": "some things don't have back buttons.",
+      "rating": 1,
+      "date": "08/12/2026, 22:14:23"
+    },
+    {
+      "id": "MRBAauU60u4",
+      "name": "ok",
+      "email": "mahikadhull03@gmail.com",
+      "category": "Bug Report",
+      "subject": "hello",
+      "message": "sir ok , namaste",
+      "rating": 3,
+      "date": "08/12/2026, 22:40:46"
+    },
+    {
+      "id": "0R81C1x3ILg",
+      "name": "Radhika Gupta",
+      "email": "radhika2913.beai25@chitkara.edu.in",
+      "category": "Complaint",
+      "subject": "Broken css",
+      "message": "The css broke during merge :(",
+      "rating": 3,
+      "date": "12/9/2026, 12:19:07 PM"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "R3sQtMmxApQ",
+      "message": "Navigation started to Turing Block from Pi Hostel.",
+      "dateTime": "08 Dec 2026, 12:21:46 pm",
+      "read": false,
+      "userId": "user-qEeyy7dhR7Y",
+      "userRole": "user"
+    },
+    {
+      "id": "vhQSbv9X1Lc",
+      "message": "Pi Hostel has been set as your current location!",
+      "dateTime": "08 Dec 2026, 11:58:40 am",
+      "read": false,
+      "userId": "user-qEeyy7dhR7Y",
+      "userRole": "user"
+    },
+    {
+      "id": "0Av9tO_GZrE",
+      "message": "Search selected: Alfred Nobel Hostel.",
+      "dateTime": "08 Dec 2026, 11:37:07 am",
+      "read": false,
+      "userId": "user-qEeyy7dhR7Y",
+      "userRole": "user"
+    },
+    {
+      "id": "hf5RTG-wk08",
+      "message": "Search selected: Explore Hub.",
+      "dateTime": "08 Dec 2026, 11:36:52 am",
+      "read": false,
+      "userId": "user-qEeyy7dhR7Y",
+      "userRole": "user"
+    },
+    {
+      "id": "eS3VBzO8juY",
+      "message": "Football Ground has been set as your current location!",
+      "dateTime": "08 Dec 2026, 11:27:56 am",
+      "read": false,
+      "userId": "user-qEeyy7dhR7Y",
+      "userRole": "user"
+    },
+    {
+      "id": "QKrc_9XtgFM",
+      "message": "Navigation started to IBN Hostel from Turing Block.",
+      "dateTime": "08 Dec 2026, 11:44:49 am",
+      "read": false,
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "Fh-jZXJ-Tow",
+      "message": "Turing Block has been set as your current location!",
+      "dateTime": "08 Dec 2026, 11:44:45 am",
+      "read": false,
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "-scZHFBx2JA",
+      "message": "Search selected: Square 1.",
+      "dateTime": "08 Dec 2026, 10:28:50 pm",
+      "read": false,
+      "sourceId": "1796749130846-0.9113604938774487",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "0J2GLohcMdE",
+      "message": "Search selected: Square-2.",
+      "dateTime": "08 Dec 2026, 10:29:15 pm",
+      "read": false,
+      "sourceId": "1796749155108-0.5571943614022693",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "yyiXdBdoLW8",
+      "message": "Search selected: Car Parking.",
+      "dateTime": "08 Dec 2026, 10:30:31 pm",
+      "read": false,
+      "sourceId": "1796749231542-0.5898200670709407",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "BLlEDrU4lpc",
+      "message": "Search selected: Car Parking.",
+      "dateTime": "08 Dec 2026, 10:30:38 pm",
+      "read": false,
+      "sourceId": "1796749238476-0.017467592305426383",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "uKzlfuytCsw",
+      "message": "Search selected: Car Parking.",
+      "dateTime": "08 Dec 2026, 10:30:42 pm",
+      "read": false,
+      "sourceId": "1796749242650-0.09055078148163509",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Rd3G_nUYkfI",
+      "message": "Search selected: Chitkara Happiness Center.",
+      "dateTime": "08 Dec 2026, 10:31:27 pm",
+      "read": false,
+      "sourceId": "1796749287623-0.29414763066479355",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "6RgDmi-m8Wg",
+      "message": "Search selected: Martin Luther Block.",
+      "dateTime": "08 Dec 2026, 10:31:47 pm",
+      "read": false,
+      "sourceId": "1796749307315-0.2291528275003616",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "6l1GTB3uqac",
+      "message": "Search selected: Health Care.",
+      "dateTime": "08 Dec 2026, 10:37:09 pm",
+      "read": false,
+      "sourceId": "1796749629982-0.24343995055170953",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "XPbKrMGBG5k",
+      "message": "Navigation started to Health Care from Pi Hostel.",
+      "dateTime": "08 Dec 2026, 10:37:15 pm",
+      "read": false,
+      "sourceId": "1796749635752-0.25630409610400684",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "IzlzS224tmc",
+      "message": "Football Ground has been set as your current location!",
+      "dateTime": "08 Dec 2026, 10:37:50 pm",
+      "read": false,
+      "sourceId": "1796749670002-0.004700880075324765",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "7r_9GvBqaNE",
+      "message": "Navigation started to Chitkara University from Football Ground.",
+      "dateTime": "08 Dec 2026, 10:37:54 pm",
+      "read": false,
+      "sourceId": "1796749674155-0.15026624102456965",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "qWRu9aO5MBc",
+      "message": "Navigation started to Alpha Zone from Football Ground.",
+      "dateTime": "08 Dec 2026, 10:38:01 pm",
+      "read": false,
+      "sourceId": "1796749681672-0.9935907304758379",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "AfJIoW5ZZIU",
+      "message": "Search selected: CHSF Park.",
+      "dateTime": "08 Dec 2026, 10:42:26 pm",
+      "read": false,
+      "sourceId": "1796749946322-0.165310137736132",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "E85xFI1bLaU",
+      "message": "Search selected: Chitkara University.",
+      "dateTime": "08 Dec 2026, 10:42:39 pm",
+      "read": false,
+      "sourceId": "1796749959846-0.5065836333705716",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "jFXEka-KUY4",
+      "message": "Car Parking has been set as your current location!",
+      "dateTime": "08 Dec 2026, 10:53:50 pm",
+      "read": false,
+      "sourceId": "1796750630184-0.7401999753802955",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "wLw6NuAtAtU",
+      "message": "Navigation started to Square 1 from Pie Hostel.",
+      "dateTime": "08 Dec 2026, 10:53:59 pm",
+      "read": false,
+      "sourceId": "1796750639542-0.7331089946911906",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "I9ot6YlMt_Y",
+      "message": "Navigation started to Sports Arena from Pie Hostel.",
+      "dateTime": "08 Dec 2026, 10:54:17 pm",
+      "read": false,
+      "sourceId": "1796750657959-0.05297354983315894",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "HDJ5hctngnc",
+      "message": "Search selected: Health Care.",
+      "dateTime": "08 Dec 2026, 10:54:59 pm",
+      "read": false,
+      "sourceId": "1796750699403-0.27467716925491414",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "5zR8-U5E3J4",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 10:59:36 pm",
+      "read": false,
+      "sourceId": "1796750976315-0.30746240172286643",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Ku1PT2EE1Ek",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:37 pm",
+      "read": false,
+      "sourceId": "1796750977449-0.5983708370552349",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "ThcVBu1_lag",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "08 Dec 2026, 10:59:39 pm",
+      "read": false,
+      "sourceId": "1796750979048-0.729119020241937",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "wDKAPTQe6bQ",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:40 pm",
+      "read": false,
+      "sourceId": "1796750980056-0.27205002455458194",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "_1xQE_982Eg",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 10:59:41 pm",
+      "read": false,
+      "sourceId": "1796750981116-0.9084922378630093",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "YLKDh5yzxjA",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:46 pm",
+      "read": false,
+      "sourceId": "1796750986787-0.6275678471815165",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Nr-V_FkrXTs",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "08 Dec 2026, 10:59:47 pm",
+      "read": false,
+      "sourceId": "1796750987910-0.9663517159401771",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "nRFWFE08CzM",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:49 pm",
+      "read": false,
+      "sourceId": "1796750989038-0.7369323100899802",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "SsI6_YXVJr8",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 10:59:51 pm",
+      "read": false,
+      "sourceId": "1796750991174-0.567735724314912",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Ac9m1p_VesQ",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:56 pm",
+      "read": false,
+      "sourceId": "1796750996753-0.5633797368841921",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "hlpGdh-9fxk",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:58 pm",
+      "read": false,
+      "sourceId": "1796750998988-0.680133710466207",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "TXUzQG9erWo",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:00:00 pm",
+      "read": false,
+      "sourceId": "1796751000893-0.8489744496466759",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "U2XBCan_Om8",
+      "message": "Search selected: Health Care.",
+      "dateTime": "08 Dec 2026, 11:06:34 pm",
+      "read": false,
+      "sourceId": "1796751394651-0.5206468033917532",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "u1Enn3MU-58",
+      "message": "Search selected: Main Gate Entry Block.",
+      "dateTime": "08 Dec 2026, 11:06:52 pm",
+      "read": false,
+      "sourceId": "1796751412146-0.38511584636285323",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "Di2VbVtwGMA",
+      "message": "Search selected: Main Gate Entry Block.",
+      "dateTime": "08 Dec 2026, 11:07:06 pm",
+      "read": false,
+      "sourceId": "1796751426102-0.9332391118323754",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "wBTSJxvmfgM",
+      "message": "Search selected: Admission Block.",
+      "dateTime": "08 Dec 2026, 11:07:27 pm",
+      "read": false,
+      "sourceId": "1796751447557-0.9686359070060931",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "FhHl2Wr7nzY",
+      "message": "Search selected: Babbage Block.",
+      "dateTime": "08 Dec 2026, 11:07:35 pm",
+      "read": false,
+      "sourceId": "1796751455600-0.8919868266518142",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "sJJuzTqMn74",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:20:08 pm",
+      "read": false,
+      "sourceId": "1796752208362-0.13468602249705142",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "4dyuajVB1tQ",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 11:20:09 pm",
+      "read": false,
+      "sourceId": "1796752209702-0.5322974111976881",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "SKpGzB1dI_M",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "08 Dec 2026, 11:20:25 pm",
+      "read": false,
+      "sourceId": "1796752225502-0.29183231450670455",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "J2K-NVSGVyE",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 11:20:43 pm",
+      "read": false,
+      "sourceId": "1796752243831-0.5067692653157769",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "IJBolwX48a0",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 11:20:54 pm",
+      "read": false,
+      "sourceId": "1796752254679-0.25906568195899693",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "tx0DqVukB_k",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 11:21:03 pm",
+      "read": false,
+      "sourceId": "1796752263957-0.8216444342875033",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "1QdlFLKj8GY",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 11:21:22 pm",
+      "read": false,
+      "sourceId": "1796752282043-0.3160939322748606",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "bAwQuRYCVdk",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:21:28 pm",
+      "read": false,
+      "sourceId": "1796752288753-0.6764482789178136",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "r5n3oejkw6E",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:22:05 pm",
+      "read": false,
+      "sourceId": "1796752325364-0.5281264062489214",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "MS82RT1tkNw",
+      "message": "You are all set to use Campus Navigator!",
+      "dateTime": "09 Dec 2026, 12:17:10 pm",
+      "read": false,
+      "sourceId": "1796798830599-0.6212352759102586",
+      "userId": "admin",
+      "userRole": "admin"
+    }
+  ],
+  "categoryStats": [
+    {
+      "categories": {
+        "academic": 2,
+        "administration": 3,
+        "ground": 5,
+        "hostel": 2,
+        "food": 3,
+        "parking": 3,
+        "health": 2,
+        "parks": 0,
+        "miscellaneous": 2
+      },
+      "searched": {
+        "academic": 1,
+        "administration": 3,
+        "ground": 2,
+        "hostel": 1,
+        "food": 2,
+        "parking": 3,
+        "health": 1,
+        "parks": 0,
+        "miscellaneous": 2
+      },
+      "navigated": {
+        "academic": 1,
+        "administration": 0,
+        "ground": 3,
+        "hostel": 1,
+        "food": 1,
+        "parking": 0,
+        "health": 1,
+        "parks": 0,
+        "miscellaneous": 0
+      },
+      "usageByHour": [
+        {
+          "hour": 0,
+          "uses": 0
+        },
+        {
+          "hour": 1,
+          "uses": 0
+        },
+        {
+          "hour": 2,
+          "uses": 0
+        },
+        {
+          "hour": 3,
+          "uses": 0
+        },
+        {
+          "hour": 4,
+          "uses": 0
+        },
+        {
+          "hour": 5,
+          "uses": 0
+        },
+        {
+          "hour": 6,
+          "uses": 0
+        },
+        {
+          "hour": 7,
+          "uses": 0
+        },
+        {
+          "hour": 8,
+          "uses": 0
+        },
+        {
+          "hour": 9,
+          "uses": 0
+        },
+        {
+          "hour": 10,
+          "uses": 0
+        },
+        {
+          "hour": 11,
+          "uses": 6
+        },
+        {
+          "hour": 12,
+          "uses": 1
+        },
+        {
+          "hour": 13,
+          "uses": 0
+        },
+        {
+          "hour": 14,
+          "uses": 0
+        },
+        {
+          "hour": 15,
+          "uses": 0
+        },
+        {
+          "hour": 16,
+          "uses": 0
+        },
+        {
+          "hour": 17,
+          "uses": 0
+        },
+        {
+          "hour": 18,
+          "uses": 0
+        },
+        {
+          "hour": 19,
+          "uses": 0
+        },
+        {
+          "hour": 20,
+          "uses": 0
+        },
+        {
+          "hour": 21,
+          "uses": 0
+        },
+        {
+          "hour": 22,
+          "uses": 28
+        },
+        {
+          "hour": 23,
+          "uses": 4
+        }
+      ],
+      "peakHour": 22,
+      "updatedAt": "2026-12-09T06:44:31.751Z",
+      "id": "q316VaKFeeE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
-=======
-  ]
->>>>>>> Stashed changes
 }

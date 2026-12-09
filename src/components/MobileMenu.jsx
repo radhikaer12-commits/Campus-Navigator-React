@@ -1,11 +1,25 @@
+
 import { useNavigate } from "react-router-dom";
 
-function MobileMenu({menuOpen,onHowToUse,onTheme,darkMode,onAbout,onRecent,onLegend
+function MobileMenu({
+    menuOpen,
+    onHowToUse,
+    onTheme,
+    darkMode,
+    onAbout,
+    onRecent,
+    onLegend
 }) {
     const navigate = useNavigate();
-    const onHomeClick = ()=> {
+
+    const onHomeClick = () => {
         navigate("/");
-    }
+    };
+
+    const onFeedbackClick = () => {
+        navigate("/feedback-form");
+    };
+
     return (
         <div id="mobile-menu" 
         className={menuOpen ? "open" : ""}>
@@ -16,7 +30,7 @@ function MobileMenu({menuOpen,onHowToUse,onTheme,darkMode,onAbout,onRecent,onLeg
             <button onClick={onTheme}>{darkMode ? "Light Mode" : "Dark Mode"}</button>
             <button onClick={()=>{
                 navigate("/feedback-form");
-            }} id="feedback-btn">Feedback</button>
+            }} id="feedback-btn">Feedbackss</button>
             <button onClick={()=>{
                 navigate('/events')
             }}>Events</button>

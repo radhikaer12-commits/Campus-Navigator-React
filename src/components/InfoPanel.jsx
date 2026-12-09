@@ -4,28 +4,12 @@ import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-<<<<<<< Updated upstream
 function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent, currentLocationKey = "currentLocation" }) {
 
-=======
-function InfoPanel({
-    isInfoOpen,
-    setIsInfoOpen,
-    setCurrentLocation,
-    handleNavigationUI,
-    setToastActive,
-    setToastContent
-}) {
->>>>>>> Stashed changes
     const selectedLocation = useSelector(
         state => state.location.selectedLocation
     );
 
-<<<<<<< Updated upstream
-    const status = selectedLocation
-        ? getCurrentStatus(selectedLocation)
-        : null;
-=======
     const [viewingOutlets, setViewingOutlets] = useState(false);
 
     const navigate = useNavigate();
@@ -70,7 +54,6 @@ function InfoPanel({
     const handleViewOutlet = (outletId) => {
         navigate(`/food-outlet/${outletId}`);
     };
->>>>>>> Stashed changes
 
     return (
         <aside id="info-panel">
@@ -147,19 +130,6 @@ function InfoPanel({
                             </div>
 
                         </section>
-<<<<<<< Updated upstream
-                        <button onClick={()=>{
-                            setCurrentLocation(selectedLocation);
-                            setToastActive(true);
-                            setToastContent("currentlocation");
-                            localStorage.setItem(currentLocationKey,JSON.stringify(selectedLocation));
-    
-                        } 
-                        }  id="current-location-set-btn">Set as Current Location</button>
-                        <button onClick={()=> handleNavigationUI()}
-                            id="navigation-btn">Navigate</button>
-                        
-=======
                         {selectedLocation.category === 'food' && !hasSubOutlets && (
                             <div>
                                 <button
@@ -211,7 +181,6 @@ function InfoPanel({
                             Navigate
                         </button>
 
->>>>>>> Stashed changes
                     </>
 
                 ) : (

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
 import { Routes, Route } from "react-router-dom"
@@ -23,14 +24,11 @@ import Profile from "./components/Profile";
 import UserProfile from "./components/UserProfile";
 import MapInformation from "./components/MapInformation";
 import FeedbackForm from "./components/FeedbackForm";
-<<<<<<< Updated upstream
-import AdminGraphs from "./components/AdminGraphs";
 import "./components/responsive.css";
 
-=======
 import FoodOutletBrowser from "./components/FoodOutletBrowser";
 import Events from "./components/Events";
->>>>>>> Stashed changes
+const AdminGraphs = lazy(() => import("./components/AdminGraphs"));
 
 
 function App() {
@@ -49,11 +47,6 @@ function App() {
         path="/campuslegend"
         element={<CampusLegend />}
       />
-
-      <Route
-        path="/campuslegend/feedback"
-        element={<CampusLegend />}
-      />
       <Route
         path="/users/"
         element={<Profile />}>
@@ -66,7 +59,14 @@ function App() {
       <Route path='/admin' element={<Admin />}>
         <Route path='userfeedback' element={<Userfeedback />}></Route>
         <Route path='editing-map-locations' element={<MapInformation />}></Route>
-        <Route path='graphs' element={<AdminGraphs />}></Route>
+        <Route
+          path='graphs'
+          element={
+            <Suspense fallback={<p>Loading graphs...</p>}>
+              <AdminGraphs />
+            </Suspense>
+          }
+        />
       </Route>
       <Route path='/feedback-form' element={<FeedbackForm />}></Route>
 

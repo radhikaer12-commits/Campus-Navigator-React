@@ -1,0 +1,241 @@
+
+/* Main Page */
+.feedback-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f5f6f8;
+    color: #222;
+    box-sizing: border-box;
+}
+
+/* Form Card */
+.feedback-container {
+    width: 100%;
+    max-width: 600px;
+    padding: 32px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+/* Heading */
+.feedback-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.feedback-heading h2 {
+    font-size: 25px;
+    font-weight: 650;
+    margin: 0 0 10px;
+    color: #222;
+}
+
+.feedback-heading p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #777;
+    margin: 0;
+}
+
+/* Form Layout */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.feedback-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.feedback-field label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input Fields */
+.feedback-field input,
+.feedback-field select,
+.feedback-field textarea {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dcdfe4;
+    border-radius: 7px;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.feedback-field input {
+    height: 44px;
+}
+
+.feedback-field select {
+    height: 44px;
+    cursor: pointer;
+}
+
+.feedback-field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.feedback-field input::placeholder,
+.feedback-field textarea::placeholder {
+    color: #999;
+}
+
+.feedback-field input:focus,
+.feedback-field select:focus,
+.feedback-field textarea:focus {
+    border-color: #ff8c32;
+    box-shadow: 0 0 0 3px rgba(255, 140, 50, 0.12);
+}
+
+/* Star Rating */
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.star {
+    border: none;
+    background: transparent;
+    padding: 0;
+    color: #c5c5c5;
+    font-size: 30px;
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.star.active {
+    color: #ffb400;
+}
+
+.star:hover {
+    transform: scale(1.12);
+}
+
+.rating-text {
+    margin: 0;
+    font-size: 13px;
+    color: #777;
+}
+
+/* Submit Button */
+.feedback-submit {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #ff8c32;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.feedback-submit:hover {
+    background: #ed7920;
+    transform: translateY(-1px);
+}
+
+/* Error and Success */
+.feedback-error {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.feedback-success {
+    margin: 0;
+    padding: 12px;
+    border-radius: 6px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 13px;
+}
+
+/* Dark Theme */
+html[data-theme="dark"] .feedback-page {
+    background: #151817;
+    color: #f5f5f5;
+}
+
+html[data-theme="dark"] .feedback-container {
+    background: #202523;
+    border-color: #353c39;
+}
+
+html[data-theme="dark"] .feedback-heading h2,
+html[data-theme="dark"] .feedback-field label {
+    color: #f5f5f5;
+}
+
+html[data-theme="dark"] .feedback-heading p,
+html[data-theme="dark"] .rating-text {
+    color: #b5bfba;
+}
+
+html[data-theme="dark"] .feedback-field input,
+html[data-theme="dark"] .feedback-field select,
+html[data-theme="dark"] .feedback-field textarea {
+    background: #292f2c;
+    color: #fff;
+    border-color: #454d49;
+}
+
+html[data-theme="dark"] .feedback-field input::placeholder,
+html[data-theme="dark"] .feedback-field textarea::placeholder {
+    color: #a5aaa7;
+}
+
+html[data-theme="dark"] .feedback-field select option {
+    background: #292f2c;
+    color: #fff;
+}
+
+html[data-theme="dark"] .feedback-success {
+    background: #173b29;
+    color: #86efac;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .feedback-page {
+        padding: 20px 12px;
+    }
+
+    .feedback-container {
+        padding: 22px 17px;
+    }
+
+    .feedback-heading h2 {
+        font-size: 22px;
+    }
+
+    .feedback-form {
+        gap: 16px;
+    }
+}

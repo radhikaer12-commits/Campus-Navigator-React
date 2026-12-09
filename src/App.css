@@ -1,16 +1,13 @@
-:root {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
+:root,
+[data-theme="campus"] {
+    /* BACKGROUND / SURFACES */
     --surface: #F5F7F4;
     --surface-elevated: #FFFFFF;
     --surface-hover: #E9EFEA;
     --border: #C8D1CB;
     --map-surface: #DDE5DE;
 
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+    /* CATEGORY COLORS */
     --all: #D5DED8;
     --ground: #A8D5B5;
     --academic: #A9CFF0;
@@ -22,16 +19,12 @@
     --parks: #9FD0A9;
     --miscellaneous: rgb(183, 92, 27);
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
+    /* MAP ELEMENTS */
     --background: #9DBE8E;
     --paths: #8A8F8B;
     --NH: #89939F;
 
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
+    /* CATEGORY STROKES */
     --all_stroke: #52665D;
     --ground_stroke: #5E9A6D;
     --academic_stroke: #5C8DB8;
@@ -43,9 +36,7 @@
     --parks_stroke: #5E9A6D;
     --miscellaneous_stroke: #67420c;
 
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
+    /* OTHER MAP STROKES */
     --background_stroke: #638554;
     --paths_stroke: #626866;
     --NH_stroke: #59636F;
@@ -62,56 +53,24 @@
     /* =========================
        TEXT
        ========================= */
+    /* TEXT */
     --text-primary: #263238;
     --text-secondary: #4E5D55;
     --text-muted: #68756E;
     --heading: #193A3A;
     --text-accent: #315B51;
     --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #193A3A;
-    --btn-primary-hover: #315B51;
-    --btn-primary-text: #FFFFFF;
-    --btn-on-dark: #1D3928;
-
-    --success: #16803D;
-    --success-bg: #ECFDF5;
-    --danger: #DC2626;
-    --danger-bg: #FEF2F2;
-    --danger-border: #F3C6C6;
-
-    /* =========================
-       DESIGN TOKENS
-       ========================= */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-full: 9999px;
-
-    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.08);
-    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.12);
-    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
-
-    --overlay-backdrop: rgba(15, 30, 25, 0.55);
-    --focus-ring: 0 0 0 3px rgba(49, 91, 81, 0.25);
 }
 
 [data-theme="dark"] {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
+    /* BACKGROUND / SURFACES */
     --surface: #171C19;
     --surface-elevated: #1F2722;
     --surface-hover: #28332D;
     --border: #39453F;
     --map-surface: #202823;
 
-    /* =========================
-       MAP CATEGORY COLORS
-       ========================= */
+    /* CATEGORY COLORS */
     --all: #34423A;
     --ground: #477B55;
     --academic: #3F6687;
@@ -123,16 +82,12 @@
     --parks: #477B55;
     --miscellaneous: #824f0e;
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
+    /* MAP ELEMENTS */
     --background: #304B2C;
     --paths: #555C58;
     --NH: #4D5661;
 
-    /* =========================
-       STROKES
-       ========================= */
+    /* STROKES */
     --all_stroke: #81988B;
     --ground_stroke: #73B982;
     --academic_stroke: #72A9D2;
@@ -148,57 +103,54 @@
     --paths_stroke: #7B817D;
     --NH_stroke: #737E8B;
 
-    /* =========================
-       HIGHLIGHT & SELECTION
-       ========================= */
-    --highlight-fill: #FACC15;
-    --highlight-stroke: #FEF08A;
-    --selected-fill: #477B55;
-    --selected-stroke: #60A5FA;
-
-    /* =========================
-       TEXT
-       ========================= */
+    /* TEXT */
     --text-primary: #E8EFEB;
     --text-secondary: #C5D2CB;
     --text-muted: #AABAB1;
     --heading: #D5E8DC;
     --text-accent: #A8D5B5;
     --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #3A8D68;
-    --btn-primary-hover: #47A37A;
-    --btn-primary-text: #FFFFFF;
     --btn-on-dark: #1D3928;
-
-    --success: #4ADE80;
-    --success-bg: rgba(74, 222, 128, 0.12);
-    --danger: #F87171;
-    --danger-bg: rgba(248, 113, 113, 0.14);
-    --danger-border: rgba(248, 113, 113, 0.35);
-
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
-    --focus-ring: 0 0 0 3px rgba(168, 213, 181, 0.28);
 }
 
-[data-theme="midnight"] {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-    --surface: #111827;
-    --surface-elevated: #1B2436;
-    --surface-hover: #253147;
-    --border: #374151;
-    --map-surface: #1F2937;
+/* =================================
+   INDEPENDENT MAP PALETTES
+   These variables affect only the map.
+================================= */
 
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+[data-map-theme="campus"] {
+    --all: #D5DED8;
+    --ground: #A8D5B5;
+    --academic: #A9CFF0;
+    --food: #F3B98F;
+    --administration: #C7C7C7;
+    --hostel: #C8A9E8;
+    --health: #F0A7A7;
+    --parking: #F1D36A;
+    --parks: #9FD0A9;
+    --miscellaneous: rgb(183, 92, 27);
+
+    --background: #9DBE8E;
+    --paths: #8A8F8B;
+    --NH: #89939F;
+
+    --all_stroke: #52665D;
+    --ground_stroke: #5E9A6D;
+    --academic_stroke: #5C8DB8;
+    --food_stroke: #C47D4D;
+    --administration_stroke: #777777;
+    --hostel_stroke: #8E69B2;
+    --health_stroke: #B86666;
+    --parking_stroke: #B89B32;
+    --parks_stroke: #5E9A6D;
+    --miscellaneous_stroke: #67420c;
+
+    --background_stroke: #638554;
+    --paths_stroke: #626866;
+    --NH_stroke: #59636F;
+}
+
+[data-map-theme="midnight"] {
     --all: #374151;
     --ground: #24513A;
     --academic: #24496B;
@@ -210,16 +162,10 @@
     --parks: #285238;
     --miscellaneous: #66491a;
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
     --background: #263A2B;
     --paths: #59616A;
     --NH: #68727E;
 
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
     --all_stroke: #9CA3AF;
     --ground_stroke: #4ADE80;
     --academic_stroke: #60A5FA;
@@ -231,64 +177,12 @@
     --parks_stroke: #4ADE80;
     --miscellaneous_stroke: #D49A72;
 
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
     --background_stroke: #41634A;
     --paths_stroke: #737B84;
     --NH_stroke: #9CA3AF;
-
-    /* =========================
-       HIGHLIGHT & SELECTION
-       ========================= */
-    --highlight-fill: #FACC15;
-    --highlight-stroke: #FEF08A;
-    --selected-fill: #24496B;
-    --selected-stroke: #6EE7B7;
-
-    /* =========================
-       TEXT
-       ========================= */
-    --text-primary: #F9FAFB;
-    --text-secondary: #D1D5DB;
-    --text-muted: #9CA3AF;
-    --heading: #F3F4F6;
-    --text-accent: #6EE7B7;
-    --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #10B981;
-    --btn-primary-hover: #059669;
-    --btn-primary-text: #06281E;
-    --btn-on-dark: #1B2436;
-
-    --success: #4ADE80;
-    --success-bg: rgba(74, 222, 128, 0.14);
-    --danger: #F87171;
-    --danger-bg: rgba(248, 113, 113, 0.14);
-    --danger-border: rgba(248, 113, 113, 0.35);
-
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
-    --focus-ring: 0 0 0 3px rgba(110, 231, 183, 0.28);
 }
 
-[data-theme="cartographic"] {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-    --surface: #F6F0DF;
-    --surface-elevated: #FCF9F0;
-    --surface-hover: #ECE3CC;
-    --border: #CFC2A3;
-    --map-surface: #E8DFC8;
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+[data-map-theme="cartographic"] {
     --all: #D8CFB8;
     --ground: #B8C99B;
     --academic: #AFC5D8;
@@ -300,16 +194,10 @@
     --parks: #A9C39A;
     --miscellaneous: #A8754F;
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
     --background: #B7C79E;
     --paths: #A4977D;
     --NH: #837A6B;
 
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
     --all_stroke: #756D5E;
     --ground_stroke: #627B50;
     --academic_stroke: #526F87;
@@ -321,64 +209,12 @@
     --parks_stroke: #58754A;
     --miscellaneous_stroke: #66452F;
 
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
     --background_stroke: #71815D;
     --paths_stroke: #706957;
     --NH_stroke: #5E574D;
-
-    /* =========================
-       HIGHLIGHT & SELECTION
-       ========================= */
-    --highlight-fill: #EAB308;
-    --highlight-stroke: #854D0E;
-    --selected-fill: #B8C99B;
-    --selected-stroke: #343D32;
-
-    /* =========================
-       TEXT
-       ========================= */
-    --text-primary: #3E3A32;
-    --text-secondary: #625C50;
-    --text-muted: #807869;
-    --heading: #343D32;
-    --text-accent: #5B6F52;
-    --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #343D32;
-    --btn-primary-hover: #5B6F52;
-    --btn-primary-text: #FFFFFF;
-    --btn-on-dark: #343D32;
-
-    --success: #2E6B3E;
-    --success-bg: #EBF5EC;
-    --danger: #B91C1C;
-    --danger-bg: #FDF2F2;
-    --danger-border: #E5B8B8;
-
-    --shadow-sm: 0 2px 8px rgba(62, 58, 50, 0.08);
-    --shadow-md: 0 6px 20px rgba(62, 58, 50, 0.14);
-    --shadow-lg: 0 12px 32px rgba(62, 58, 50, 0.2);
-    --focus-ring: 0 0 0 3px rgba(91, 111, 82, 0.25);
 }
 
-[data-theme="blueprint"] {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-    --surface: #0F2A43;
-    --surface-elevated: #153756;
-    --surface-hover: #1C466C;
-    --border: #315B7D;
-    --map-surface: #123653;
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+[data-map-theme="blueprint"] {
     --all: #315B7D;
     --ground: #245C55;
     --academic: #24517A;
@@ -390,16 +226,10 @@
     --parks: #275A47;
     --miscellaneous: #7e5611;
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
     --background: #174A42;
     --paths: #4B6F87;
     --NH: #6688A0;
 
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
     --all_stroke: #9CC2D8;
     --ground_stroke: #55C7A1;
     --academic_stroke: #63B3ED;
@@ -411,64 +241,12 @@
     --parks_stroke: #68D391;
     --miscellaneous_stroke: #80580c;
 
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
     --background_stroke: #398078;
     --paths_stroke: #739AB2;
     --NH_stroke: #A7C4D8;
-
-    /* =========================
-       HIGHLIGHT & SELECTION
-       ========================= */
-    --highlight-fill: #F6D365;
-    --highlight-stroke: #FEF08A;
-    --selected-fill: #24517A;
-    --selected-stroke: #67E8F9;
-
-    /* =========================
-       TEXT
-       ========================= */
-    --text-primary: #E6F1F7;
-    --text-secondary: #B9CBD8;
-    --text-muted: #86A2B5;
-    --heading: #F0F7FA;
-    --text-accent: #67E8F9;
-    --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #22D3EE;
-    --btn-primary-hover: #06B6D4;
-    --btn-primary-text: #082032;
-    --btn-on-dark: #153756;
-
-    --success: #55C7A1;
-    --success-bg: rgba(85, 199, 161, 0.14);
-    --danger: #F28B9A;
-    --danger-bg: rgba(242, 139, 154, 0.14);
-    --danger-border: rgba(242, 139, 154, 0.35);
-
-    --shadow-sm: 0 2px 8px rgba(4, 15, 28, 0.3);
-    --shadow-md: 0 8px 24px rgba(4, 15, 28, 0.42);
-    --shadow-lg: 0 14px 36px rgba(4, 15, 28, 0.55);
-    --focus-ring: 0 0 0 3px rgba(103, 232, 249, 0.28);
 }
 
-[data-theme="monochrome"] {
-    /* =========================
-       BACKGROUND / SURFACES
-       ========================= */
-    --surface: #F5F5F5;
-    --surface-elevated: #FFFFFF;
-    --surface-hover: #EBEBEB;
-    --border: #C7C7C7;
-    --map-surface: #E5E5E5;
-
-    /* =========================
-       CATEGORY COLORS
-       ========================= */
+[data-map-theme="monochrome"] {
     --all: #D4D4D4;
     --ground: #C8C8C8;
     --academic: #D2D2D2;
@@ -480,16 +258,10 @@
     --parks: #C1C1C1;
     --miscellaneous: #B0B0B0;
 
-    /* =========================
-       MAP ELEMENTS
-       ========================= */
     --background: #D0D0D0;
     --paths: #999999;
     --NH: #707070;
 
-    /* =========================
-       CATEGORY STROKES
-       ========================= */
     --all_stroke: #555555;
     --ground_stroke: #666666;
     --academic_stroke: #555555;
@@ -501,50 +273,14 @@
     --parks_stroke: #555555;
     --miscellaneous_stroke: #555555;
 
-    /* =========================
-       OTHER MAP STROKES
-       ========================= */
     --background_stroke: #777777;
     --paths_stroke: #666666;
     --NH_stroke: #444444;
-
-    /* =========================
-       HIGHLIGHT & SELECTION
-       ========================= */
-    --highlight-fill: #A3A3A3;
-    --highlight-stroke: #171717;
-    --selected-fill: #BDBDBD;
-    --selected-stroke: #171717;
-
-    /* =========================
-       TEXT
-       ========================= */
-    --text-primary: #222222;
-    --text-secondary: #4A4A4A;
-    --text-muted: #707070;
-    --heading: #171717;
-    --text-accent: #333333;
-    --text-on-dark: #FFFFFF;
-
-    /* =========================
-       SEMANTIC & INTERACTIVE
-       ========================= */
-    --btn-primary-bg: #171717;
-    --btn-primary-hover: #333333;
-    --btn-primary-text: #FFFFFF;
-    --btn-on-dark: #222222;
-
-    --success: #2E6B3E;
-    --success-bg: #EBEBEB;
-    --danger: #991B1B;
-    --danger-bg: #F5EBEB;
-    --danger-border: #D4B4B4;
-
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.14);
-    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.2);
-    --focus-ring: 0 0 0 3px rgba(51, 51, 51, 0.2);
 }
+
+/* =================================
+   GLOBAL STYLES
+================================= */
 
 body,
 header,
@@ -590,15 +326,38 @@ button {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-select:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
+button:hover {
+    transform: scale(1.1);
+}
+
+/* Body */
+body {
+    background-color: var(--surface);
+    color: var(--text-primary);
 }
 
 /* Navbar */
+nav {
+    background-color: var(--surface);
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Navbar logo and buttons */
+nav #logo,
+nav button {
+    color: var(--text-primary);
+}
+
+/* Navbar button hover */
+nav button:hover {
+    background-color: var(--map-surface);
+}
+
+/* =================================
+   NAVBAR LAYOUT
+================================= */
+
 nav {
     width: 100%;
     max-width: 100%;
@@ -654,7 +413,10 @@ nav button:hover {
     width: 55px;
     max-width: 55px;
     overflow: hidden;
-    transition: flex-basis 0.3s ease, width 0.3s ease, max-width 0.3s ease;
+    transition:
+        flex-basis 0.3s ease,
+        width 0.3s ease,
+        max-width 0.3s ease;
 }
 
 #search-wrapper.search-open {
@@ -713,39 +475,10 @@ nav button:hover {
     font-size: 0.9rem;
 }
 
-#profile-btn,
-#visitors-mode-btn {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    font-size: 1.15rem;
-    color: var(--text-primary);
-}
+/* =================================
+   MAP LOCATIONS
+================================= */
 
-/* Logo */
-#logo {
-    font-size: clamp(16px, 2.2vw, 24px);
-    white-space: nowrap;
-    min-width: 48px;
-    flex-shrink: 0;
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    color: var(--text-accent);
-    padding: 6px 8px;
-    border-radius: var(--radius-sm);
-}
-
-#logo span {
-    color: var(--text-primary);
-    font-weight: 800;
-}
-
-/* Map locations */
 .location {
     transition:
         opacity 0.35s ease,
@@ -816,8 +549,8 @@ nav button:hover {
     stroke: var(--selected-stroke);
     stroke-width: 4px;
     filter:
-<<<<<<< Updated upstream
-        drop-shadow(0 0 1px var(--selected-stroke)) drop-shadow(0 0 1px var(--selected-stroke));
+        drop-shadow(0 0 1px var(--selected-stroke))
+        drop-shadow(0 0 1px var(--selected-stroke));
 }
 
 #library,
@@ -834,13 +567,29 @@ nav button:hover {
     transform-box: fill-box;
     transform-origin: center;
     transform: scale(1.6, 1);
-=======
-        drop-shadow(0 0 2px var(--selected-stroke))
-        drop-shadow(0 0 2px var(--selected-stroke));
->>>>>>> Stashed changes
 }
 
-/* Floating Left Panel (Mobile-First) */
+/* =================================
+   LOGO AND LEFT PANEL
+================================= */
+
+#logo {
+    font-size: clamp(12px, 1.5vw, 30px);
+    white-space: wrap;
+    min-width: 48px;
+    flex-shrink: 0;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-accent);
+    transform: none;
+}
+
+#logo span {
+    color: var(--text-primary);
+    font-weight: 800;
+}
+
 #left-panel-container {
     position: fixed;
     top: 120px;
@@ -849,13 +598,15 @@ nav button:hover {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
-    background: var(--surface-elevated);
-    padding: 8px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-md);
+    gap: 12px;
+    background: var(--surface);
+    padding: clamp(8px, 1.5vw, 12px);
+    border-radius: 5px;
 }
+
+/* =================================
+   MAIN / MAP LAYOUT
+================================= */
 
 main {
     position: relative;
@@ -905,9 +656,10 @@ main {
     min-height: 0;
 }
 
+/* Route highlight */
 .road.route-highlight,
 .road-segment.route-highlight {
-    stroke: var(--route-highlight) !important;
+    stroke: #FF8A00 !important;
     stroke-width: 10px !important;
     stroke-opacity: 1 !important;
     stroke-linecap: round;
@@ -915,6 +667,7 @@ main {
     filter: drop-shadow(0 0 4px rgba(255, 138, 0, 0.8));
 }
 
+/* My location */
 .my-location {
     position: relative;
     z-index: 10;
@@ -940,8 +693,7 @@ main {
 
 .location-error {
     margin: 0;
-    font-size: 0.8125rem;
-    color: var(--danger);
+    font-size: 13px;
 }
 
 /* Navigation UI */
@@ -951,32 +703,12 @@ main {
 
 .navigationUI.active {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    justify-content: space-evenly;
 }
 
-/* Tablet breakpoint */
-@media (min-width: 601px) {
-    nav {
-        padding: 10px 16px;
-        gap: 12px;
-        flex-wrap: nowrap;
-    }
-
-    #search-wrapper {
-        flex: 1 1 240px;
-        order: 0;
-    }
-
-    #left-panel-container {
-        top: 80px;
-        left: 14px;
-        gap: 10px;
-        padding: 10px;
-    }
-}
+/* =================================
+   RESPONSIVE
+================================= */
 
 @media (min-width: 768px) {
     #filters-container {
@@ -1006,143 +738,5 @@ main {
         height: 100% !important;
         min-width: 0;
         min-height: 0;
-    }
-}
-
-/* Shared responsive and theme-aware defaults */
-:root {
-    color-scheme: light;
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-tap-highlight-color: transparent;
-}
-
-[data-theme="dark"],
-[data-theme="midnight"],
-[data-theme="blueprint"] {
-    color-scheme: dark;
-}
-
-html,
-body,
-#root {
-    width: 100%;
-    min-width: 0;
-}
-
-#root {
-    min-height: 100vh;
-    min-height: 100dvh;
-}
-
-img,
-video,
-canvas,
-svg {
-    max-width: 100%;
-}
-
-input,
-select,
-textarea {
-    max-width: 100%;
-    font: inherit;
-    color: var(--text-primary);
-    background-color: var(--surface-elevated);
-    border-color: var(--border);
-}
-
-select option {
-    color: var(--text-primary);
-    background: var(--surface-elevated);
-}
-
-::selection {
-    color: var(--text-primary);
-    background: var(--selected-fill);
-}
-
-@media (max-width: 767px) {
-    body {
-        font-size: 15px;
-    }
-
-    main {
-        min-height: calc(100dvh - 64px);
-    }
-
-    #left-panel-container {
-        top: 76px;
-        left: 8px;
-        max-width: calc(100vw - 16px);
-        max-height: calc(100dvh - 100px);
-        overflow: auto;
-    }
-
-    #info-panel {
-        max-height: min(85dvh, 720px);
-    }
-
-    #info-content.open {
-        max-height: min(62dvh, 560px);
-        padding: 12px;
-    }
-
-    #location-image {
-        min-height: 120px;
-        max-height: 180px;
-    }
-
-    .admin-header,
-    .admin-footer {
-        flex-wrap: wrap;
-    }
-
-    .admin-sidebar {
-        max-width: 100%;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .admin-content-wrap,
-    #admin-content {
-        min-width: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .user-profile-card,
-    #login-container,
-    #signup-container {
-        padding: 16px;
-    }
-}
-
-@media (max-width: 420px) {
-    nav {
-        padding-inline: 8px;
-    }
-
-    #logo {
-        font-size: 16px;
-        padding-inline: 4px;
-    }
-
-    #search-wrapper {
-        flex-basis: 100%;
-    }
-
-    .user-profile-actions > *,
-    .admin-footer > * {
-        max-width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
     }
 }

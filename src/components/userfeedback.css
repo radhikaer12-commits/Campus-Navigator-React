@@ -1,0 +1,124 @@
+.user-feedback-page {
+    padding: 25px;
+    color: var(--text-primary);
+}
+
+.user-feedback-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.user-feedback-header h2 {
+    margin: 0 0 8px;
+    color: var(--heading);
+}
+
+.user-feedback-header p {
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.feedback-count {
+    padding: 12px 18px;
+    background: var(--academic);
+    color: var(--academic_stroke);
+    border: 1px solid var(--academic_stroke);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.feedback-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.admin-feedback-card {
+    padding: 22px;
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    background: var(--admin-surface);
+    color: var(--text-primary);
+}
+
+.admin-feedback-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.admin-feedback-top h3 {
+    margin: 0 0 10px;
+    color: var(--heading);
+}
+
+.feedback-category {
+    display: inline-block;
+    background: var(--admin-selected);
+    color: var(--admin-selected-text);
+    border: 1px solid var(--admin-border);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.admin-feedback-details {
+    margin-top: 15px;
+    color: var(--text-secondary);
+}
+
+.admin-feedback-details p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-feedback-message {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--admin-selected);
+    color: var(--admin-selected-text);
+    border-radius: 8px;
+}
+
+.admin-feedback-message p {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-rating {
+    color: var(--parking);
+    font-size: 20px;
+}
+
+.delete-feedback-btn {
+    padding: 8px 13px;
+    border: 1px solid var(--admin-border);
+    border-radius: 6px;
+    background: var(--admin-accent);
+    color: var(--surface);
+    cursor: pointer;
+}
+
+.no-feedback {
+    text-align: center;
+    padding: 50px 20px;
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+    .user-feedback-page {
+        padding: 15px;
+    }
+
+    .admin-feedback-card {
+        padding: 15px;
+    }
+}

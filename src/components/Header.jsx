@@ -6,6 +6,7 @@ import Filters from "./Filters";
 import MyLocation from "./MyLocation";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
+import Events from "./Events";
 
 function Header({
     search, setSearch, setSelectedLocation, onTheme, setIsInfoOpen, darkMode, onHowToUse,
@@ -14,11 +15,19 @@ function Header({
 }) {
     const { User, setUser } = useAuth();
     const [isFood, setOnFood] = useState(false);
-    const {visitorsMode, setVisitorsMode} = useAuth();
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
+    const { visitorsMode, setVisitorsMode } = useAuth();
     const navigate = useNavigate();
     function handleHowToUse() {
+        setMobileNavOpen(false);
         setMenuOpen(false);
         onHowToUse();
+    }
+    function handleMobileNavAction(action) {
+        return () => {
+            setMobileNavOpen(false);
+            action();
+        };
     }
     if (document.querySelector(".navigationUI")?.classList.contains("active")) {
         document.querySelector('#search-wrapper')?.classList.add('hidden');
@@ -30,6 +39,15 @@ function Header({
                     <button id="logo">Explore <span>U.</span></button>
 
                 </div>
+                <button
+                    id="mobile-nav-toggle"
+                    type="button"
+                    aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+                    aria-expanded={mobileNavOpen}
+                    onClick={() => setMobileNavOpen(open => !open)}
+                >
+                    <i className={mobileNavOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
+                </button>
                 <div id="search-nav-group" className={isSearchBar ? 'search-open' : 'search-closed'}>
                     <div id='search-wrapper' className={isSearchBar ? 'search-open' : 'search-closed'}>
                         <SearchBar
@@ -45,23 +63,30 @@ function Header({
                             setSearchBar={setSearchBar}
                         />
                     </div>
-                    <div id="campus-nav-links" className={isSearchBar ? 'searching' : ''}>
-                        <button onClick={() => navigate('/')}>Home</button>
+                    <div id="campus-nav-links" className={`${isSearchBar ? 'searching' : ''} ${mobileNavOpen ? 'mobile-open' : ''}`}>
+                        <button onClick={handleMobileNavAction(() => navigate('/'))}>Home</button>
                         <button onClick={handleHowToUse}>How to Use</button>
-                        <button id="recent-locations-btn" onClick={onRecent}>Recent Locations</button>
-                        <button onClick={onLegend}>Campus Legend</button>
-                        <button onClick={onTheme}>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>
-                        <button onClick={onAbout}>About</button>
-                        <button onClick={() => navigate('/feedback-form')}>Feedback</button>
+                        <button id="recent-locations-btn" onClick={handleMobileNavAction(onRecent)}>Recent Locations</button>
+                        <button onClick={handleMobileNavAction(onLegend)}>Campus Legend</button>
+                        <button onClick={handleMobileNavAction(onTheme)}>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>
+                        <button onClick={handleMobileNavAction(onAbout)}>About</button>
+                        {User?.role !== "admin" && (
+                            <button onClick={handleMobileNavAction(() => navigate('/feedback-form'))}>
+                                Feedback
+                            </button>
+                        )}
+                        <button onClick={() => {
+                            navigate('/events')
+                        }}>Events</button>
                     </div>
                 </div>
                 {visitorsMode ? (
                     <>
-                    <button id="visitors-mode-btn" 
-                    onClick={()=>{
-                        alert("You are currently accessing the campus through Visitor's Mode")
-                    }}><i className="fa-solid fa-user-check"></i></button>
-                    <span></span>
+                        <button id="visitors-mode-btn"
+                            onClick={() => {
+                                alert("You are currently accessing the campus through Visitor's Mode")
+                            }}><i className="fa-solid fa-user-check"></i></button>
+                        <span></span>
                     </>
                 ) : (
                     <button id="profile-btn"
