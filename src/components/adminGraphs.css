@@ -13,9 +13,9 @@
 
 .admin-graphs-error {
     padding: 12px;
-    color: var(--text-primary);
-    background: var(--map-surface);
-    border: 1px solid var(--border);
+    color: var(--admin-selected-text);
+    background: var(--admin-selected);
+    border: 1px solid var(--admin-border);
     border-radius: 8px;
 }
 
@@ -29,10 +29,9 @@
     min-width: 0;
     padding: 16px;
     color: var(--text-primary);
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .admin-graph-card-heading {
@@ -60,9 +59,9 @@
     min-width: 40px;
     min-height: 40px;
     padding: 4px;
-    color: var(--text-primary);
-    background: var(--map-surface);
-    border: 1px solid var(--border);
+    color: var(--admin-selected-text);
+    background: var(--admin-selected);
+    border: 1px solid var(--admin-border);
     border-radius: 50%;
 }
 
@@ -85,5 +84,4 @@
     .admin-graph-card-heading {
         gap: 8px;
     }
-
 }

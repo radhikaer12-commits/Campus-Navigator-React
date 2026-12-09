@@ -116,6 +116,7 @@ function CampusNavigator() {
         );
 
         localStorage.setItem("darkMode", darkMode);
+        window.dispatchEvent(new Event("campus-dark-mode-updated"));
     }, [darkMode]);
 
     useEffect(() => {

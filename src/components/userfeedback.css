@@ -1,7 +1,6 @@
-
 .user-feedback-page {
     padding: 25px;
-    color: var(--text-color, #222);
+    color: var(--text-primary);
 }
 
 .user-feedback-header {
@@ -15,17 +14,19 @@
 
 .user-feedback-header h2 {
     margin: 0 0 8px;
+    color: var(--heading);
 }
 
 .user-feedback-header p {
-    color: #888;
+    color: var(--text-secondary);
     margin: 0;
 }
 
 .feedback-count {
     padding: 12px 18px;
-    background: #ff8c32;
-    color: white;
+    background: var(--academic);
+    color: var(--academic_stroke);
+    border: 1px solid var(--academic_stroke);
     border-radius: 8px;
     font-weight: 600;
 }
@@ -38,10 +39,10 @@
 
 .admin-feedback-card {
     padding: 22px;
-    border: 1px solid var(--border-color, #ddd);
+    border: 1px solid var(--admin-border);
     border-radius: 12px;
-    background: var(--card-bg, #fff);
-    color: var(--text-color, #222);
+    background: var(--admin-surface);
+    color: var(--text-primary);
 }
 
 .admin-feedback-top {
@@ -53,12 +54,14 @@
 
 .admin-feedback-top h3 {
     margin: 0 0 10px;
+    color: var(--heading);
 }
 
 .feedback-category {
     display: inline-block;
-    background: #fff0e3;
-    color: #e87519;
+    background: var(--admin-selected);
+    color: var(--admin-selected-text);
+    border: 1px solid var(--admin-border);
     padding: 5px 10px;
     border-radius: 5px;
     font-size: 12px;
@@ -66,6 +69,7 @@
 
 .admin-feedback-details {
     margin-top: 15px;
+    color: var(--text-secondary);
 }
 
 .admin-feedback-details p {
@@ -76,7 +80,8 @@
 .admin-feedback-message {
     margin-top: 15px;
     padding: 15px;
-    background: rgba(128, 128, 128, 0.08);
+    background: var(--admin-selected);
+    color: var(--admin-selected-text);
     border-radius: 8px;
 }
 
@@ -86,40 +91,26 @@
 }
 
 .admin-rating {
-    color: #ffb400;
+    color: var(--parking);
     font-size: 20px;
 }
 
 .delete-feedback-btn {
     padding: 8px 13px;
-    border: none;
+    border: 1px solid var(--admin-border);
     border-radius: 6px;
-    background: #dc2626;
-    color: white;
+    background: var(--admin-accent);
+    color: var(--surface);
     cursor: pointer;
 }
 
 .no-feedback {
     text-align: center;
     padding: 50px 20px;
-    background: var(--card-bg, #fff);
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
     border-radius: 12px;
-}
-
-html[data-theme="dark"] .admin-feedback-card,
-html[data-theme="dark"] .no-feedback {
-    background: #1e1e1e;
-    border-color: #383838;
-    color: #fff;
-}
-
-html[data-theme="dark"] .user-feedback-header p {
-    color: #bbb;
-}
-
-html[data-theme="dark"] .feedback-category {
-    background: #49301e;
-    color: #ffb477;
+    color: var(--text-secondary);
 }
 
 @media (max-width: 600px) {

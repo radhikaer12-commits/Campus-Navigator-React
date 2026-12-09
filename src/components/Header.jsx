@@ -69,7 +69,11 @@ function Header({
                         <button onClick={handleMobileNavAction(onLegend)}>Campus Legend</button>
                         <button onClick={handleMobileNavAction(onTheme)}>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>
                         <button onClick={handleMobileNavAction(onAbout)}>About</button>
-                        <button onClick={handleMobileNavAction(() => navigate('/feedback-form'))}>Feedback</button>
+                        {User?.role !== "admin" && (
+                            <button onClick={handleMobileNavAction(() => navigate('/feedback-form'))}>
+                                Feedback
+                            </button>
+                        )}
                     </div>
                 </div>
                 {visitorsMode ? (

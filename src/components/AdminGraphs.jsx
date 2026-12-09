@@ -309,7 +309,7 @@ export default function AdminGraphs() {
                             <div className="admin-chart-wrap">
                                 <ResponsiveContainer width="100%" height={300}>
                                     <PieChart>
-                                        <Pie data={categoryChartData} dataKey="value" nameKey="name" outerRadius={100} label={{ fill: "var(--text-primary)", fontSize: 11 }}>
+                                        <Pie data={categoryChartData} dataKey="value" nameKey="name" outerRadius={100} label={{ fill: "var(--admin-selected-text)", fontSize: 11 }}>
                                             {categoryChartData.map((item) => (
                                                 <Cell key={item.key} fill={`var(--${item.key})`} />
                                             ))}

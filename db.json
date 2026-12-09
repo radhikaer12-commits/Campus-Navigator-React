@@ -2756,277 +2756,295 @@
       "userRole": "guest"
     },
     {
-      "id": "uPzd97n39I0",
-      "message": "Search selected: Square 1.",
-      "dateTime": "08 Dec 2026, 05:53:51 pm",
+      "id": "jFXEka-KUY4",
+      "message": "Car Parking has been set as your current location!",
+      "dateTime": "08 Dec 2026, 10:53:50 pm",
       "read": false,
-      "userId": "user-YHBEQxRzS8g",
-      "userRole": "user",
-      "sourceId": "1796732631512-0.5131485180531612"
+      "sourceId": "1796750630184-0.7401999753802955",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "vlnqGA6rA0A",
+      "id": "wLw6NuAtAtU",
+      "message": "Navigation started to Square 1 from Pie Hostel.",
+      "dateTime": "08 Dec 2026, 10:53:59 pm",
+      "read": false,
+      "sourceId": "1796750639542-0.7331089946911906",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "I9ot6YlMt_Y",
+      "message": "Navigation started to Sports Arena from Pie Hostel.",
+      "dateTime": "08 Dec 2026, 10:54:17 pm",
+      "read": false,
+      "sourceId": "1796750657959-0.05297354983315894",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "HDJ5hctngnc",
+      "message": "Search selected: Health Care.",
+      "dateTime": "08 Dec 2026, 10:54:59 pm",
+      "read": false,
+      "sourceId": "1796750699403-0.27467716925491414",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "5zR8-U5E3J4",
       "message": "Map theme changed to campus.",
-      "dateTime": "08 Dec 2026, 10:39:13 pm",
+      "dateTime": "08 Dec 2026, 10:59:36 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749753554-0.6836669418674919"
+      "sourceId": "1796750976315-0.30746240172286643",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "3IxOYM6rjwc",
-      "message": "Map theme changed to monochrome.",
-      "dateTime": "08 Dec 2026, 10:39:12 pm",
+      "id": "Ku1PT2EE1Ek",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:37 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749752391-0.7030785663008143"
+      "sourceId": "1796750977449-0.5983708370552349",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "_Qd1O1dxokg",
-      "message": "Map theme changed to blueprint.",
-      "dateTime": "08 Dec 2026, 10:39:11 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749751337-0.6249930285970914"
-    },
-    {
-      "id": "lD2eS6GQeTM",
+      "id": "ThcVBu1_lag",
       "message": "Map theme changed to cartographic.",
-      "dateTime": "08 Dec 2026, 10:39:10 pm",
+      "dateTime": "08 Dec 2026, 10:59:39 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749750112-0.5594198837884933"
+      "sourceId": "1796750979048-0.729119020241937",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "fTqFqPoiyIM",
+      "id": "wDKAPTQe6bQ",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:40 pm",
+      "read": false,
+      "sourceId": "1796750980056-0.27205002455458194",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "_1xQE_982Eg",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 10:59:41 pm",
+      "read": false,
+      "sourceId": "1796750981116-0.9084922378630093",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "YLKDh5yzxjA",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:46 pm",
+      "read": false,
+      "sourceId": "1796750986787-0.6275678471815165",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Nr-V_FkrXTs",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "08 Dec 2026, 10:59:47 pm",
+      "read": false,
+      "sourceId": "1796750987910-0.9663517159401771",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "nRFWFE08CzM",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:49 pm",
+      "read": false,
+      "sourceId": "1796750989038-0.7369323100899802",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "SsI6_YXVJr8",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 10:59:51 pm",
+      "read": false,
+      "sourceId": "1796750991174-0.567735724314912",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "Ac9m1p_VesQ",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 10:59:56 pm",
+      "read": false,
+      "sourceId": "1796750996753-0.5633797368841921",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "hlpGdh-9fxk",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 10:59:58 pm",
+      "read": false,
+      "sourceId": "1796750998988-0.680133710466207",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
+    },
+    {
+      "id": "TXUzQG9erWo",
       "message": "Map theme changed to campus.",
-      "dateTime": "08 Dec 2026, 10:38:57 pm",
+      "dateTime": "08 Dec 2026, 11:00:00 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749737165-0.5650314634735989"
+      "sourceId": "1796751000893-0.8489744496466759",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "ETCzXUt-u8Y",
-      "message": "Map theme changed to midnight.",
-      "dateTime": "08 Dec 2026, 10:38:14 pm",
+      "id": "U2XBCan_Om8",
+      "message": "Search selected: Health Care.",
+      "dateTime": "08 Dec 2026, 11:06:34 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796749694240-0.6641323814169783"
+      "sourceId": "1796751394651-0.5206468033917532",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "DBGWsFjG5N4",
-      "message": "Map theme changed to monochrome.",
-      "dateTime": "08 Dec 2026, 10:22:34 pm",
+      "id": "u1Enn3MU-58",
+      "message": "Search selected: Main Gate Entry Block.",
+      "dateTime": "08 Dec 2026, 11:06:52 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748754916-0.1981718069382128"
+      "sourceId": "1796751412146-0.38511584636285323",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "Y_5h0aMqrB0",
-      "message": "Map theme changed to blueprint.",
-      "dateTime": "08 Dec 2026, 10:22:33 pm",
+      "id": "Di2VbVtwGMA",
+      "message": "Search selected: Main Gate Entry Block.",
+      "dateTime": "08 Dec 2026, 11:07:06 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748753990-0.839975902413564"
+      "sourceId": "1796751426102-0.9332391118323754",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "qbDMIKa1awE",
-      "message": "Map theme changed to cartographic.",
-      "dateTime": "08 Dec 2026, 10:22:32 pm",
+      "id": "wBTSJxvmfgM",
+      "message": "Search selected: Admission Block.",
+      "dateTime": "08 Dec 2026, 11:07:27 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748752968-0.553080925996725"
+      "sourceId": "1796751447557-0.9686359070060931",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "svFL_kuOVwA",
-      "message": "Map theme changed to midnight.",
-      "dateTime": "08 Dec 2026, 10:22:31 pm",
+      "id": "FhHl2Wr7nzY",
+      "message": "Search selected: Babbage Block.",
+      "dateTime": "08 Dec 2026, 11:07:35 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748751557-0.2890451752403783"
+      "sourceId": "1796751455600-0.8919868266518142",
+      "userId": "qEeyy7dhR7Y",
+      "userRole": "guest"
     },
     {
-      "id": "xfTQkvWOTe8",
-      "message": "Map theme changed to monochrome.",
-      "dateTime": "08 Dec 2026, 10:19:36 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748576833-0.9969952172485637"
-    },
-    {
-      "id": "gTOs24gc4sk",
-      "message": "Map theme changed to blueprint.",
-      "dateTime": "08 Dec 2026, 10:19:36 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748576080-0.728840076270407"
-    },
-    {
-      "id": "GINeKOQrPS4",
-      "message": "Map theme changed to cartographic.",
-      "dateTime": "08 Dec 2026, 10:19:35 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748575052-0.8751419609529887"
-    },
-    {
-      "id": "s40yFeaFp1w",
-      "message": "Map theme changed to midnight.",
-      "dateTime": "08 Dec 2026, 10:19:33 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748573968-0.9313616710837693"
-    },
-    {
-      "id": "T16PBQU_AlQ",
-      "message": "Map theme changed to midnight.",
-      "dateTime": "08 Dec 2026, 10:19:29 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748569077-0.407536347367773"
-    },
-    {
-      "id": "XuN8nrcKkw8",
+      "id": "sJJuzTqMn74",
       "message": "Map theme changed to campus.",
-      "dateTime": "08 Dec 2026, 10:19:28 pm",
+      "dateTime": "08 Dec 2026, 11:20:08 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796748568182-0.0440696838080763"
+      "sourceId": "1796752208362-0.13468602249705142",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "1AwV3GjBiVY",
-      "message": "Map theme changed to campus.",
-      "dateTime": "08 Dec 2026, 09:29:45 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796745585362-0.31917923996122943"
-    },
-    {
-      "id": "vNY4nmwYzTE",
-      "message": "Map theme changed to monochrome.",
-      "dateTime": "08 Dec 2026, 09:20:06 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796745006697-0.6291622973531932"
-    },
-    {
-      "id": "-8xbidqxzU4",
-      "message": "Map theme changed to blueprint.",
-      "dateTime": "08 Dec 2026, 09:20:05 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796745005398-0.5838727363631196"
-    },
-    {
-      "id": "bUXngi6R6ic",
-      "message": "Map theme changed to cartographic.",
-      "dateTime": "08 Dec 2026, 09:20:04 pm",
-      "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796745004356-0.7141536764774293"
-    },
-    {
-      "id": "tTSRRJkl-2A",
+      "id": "4dyuajVB1tQ",
       "message": "Map theme changed to midnight.",
-      "dateTime": "08 Dec 2026, 09:20:02 pm",
+      "dateTime": "08 Dec 2026, 11:20:09 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796745002650-0.5766476924564374"
+      "sourceId": "1796752209702-0.5322974111976881",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "OVd6pOen7bc",
-      "message": "Search selected: Alpha Zone.",
-      "dateTime": "08 Dec 2026, 09:19:03 pm",
+      "id": "SKpGzB1dI_M",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "08 Dec 2026, 11:20:25 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744943057-0.2552099993759901"
+      "sourceId": "1796752225502-0.29183231450670455",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "dM4OlvbBLkQ",
-      "message": "Search selected: Turing Block.",
-      "dateTime": "08 Dec 2026, 09:18:46 pm",
+      "id": "J2K-NVSGVyE",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "08 Dec 2026, 11:20:43 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744926479-0.25664287244899486"
+      "sourceId": "1796752243831-0.5067692653157769",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "qY5hiStWxh8",
-      "message": "You are all set to use Campus Navigator!",
-      "dateTime": "08 Dec 2026, 09:18:36 pm",
+      "id": "IJBolwX48a0",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "08 Dec 2026, 11:20:54 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744916530-0.7091271007291999"
+      "sourceId": "1796752254679-0.25906568195899693",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "jW1EbvErAro",
-      "message": "You are all set to use Campus Navigator!",
-      "dateTime": "08 Dec 2026, 09:18:26 pm",
+      "id": "tx0DqVukB_k",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 11:21:03 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744906814-0.9967862380862406"
+      "sourceId": "1796752263957-0.8216444342875033",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "1Q-6XvD3WRM",
-      "message": "Navigation started to Chitkara Happiness Center from Pie Hostel.",
-      "dateTime": "08 Dec 2026, 09:16:44 pm",
+      "id": "1QdlFLKj8GY",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "08 Dec 2026, 11:21:22 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744804674-0.33817171349230957"
+      "sourceId": "1796752282043-0.3160939322748606",
+      "userId": "admin",
+      "userRole": "admin"
     },
     {
-      "id": "uZGoXqeJI74",
-      "message": "Pie Hostel has been set as your current location!",
-      "dateTime": "08 Dec 2026, 09:16:33 pm",
+      "id": "bAwQuRYCVdk",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:21:28 pm",
       "read": false,
-      "userId": "guest",
-      "userRole": "guest",
-      "sourceId": "1796744793157-0.026917762812603163"
+      "sourceId": "1796752288753-0.6764482789178136",
+      "userId": "admin",
+      "userRole": "admin"
+    },
+    {
+      "id": "r5n3oejkw6E",
+      "message": "Map theme changed to campus.",
+      "dateTime": "08 Dec 2026, 11:22:05 pm",
+      "read": false,
+      "sourceId": "1796752325364-0.5281264062489214",
+      "userId": "admin",
+      "userRole": "admin"
     }
   ],
   "categoryStats": [
     {
       "categories": {
-        "academic": 3,
-        "administration": 0,
+        "academic": 2,
+        "administration": 3,
         "ground": 5,
         "hostel": 2,
         "food": 3,
         "parking": 3,
         "health": 2,
         "parks": 0,
-        "miscellaneous": 3
+        "miscellaneous": 2
       },
       "searched": {
-        "academic": 2,
-        "administration": 0,
-        "ground": 3,
+        "academic": 1,
+        "administration": 3,
+        "ground": 2,
         "hostel": 1,
-        "food": 3,
+        "food": 2,
         "parking": 3,
         "health": 1,
         "parks": 0,
@@ -3035,13 +3053,13 @@
       "navigated": {
         "academic": 1,
         "administration": 0,
-        "ground": 2,
+        "ground": 3,
         "hostel": 1,
-        "food": 0,
+        "food": 1,
         "parking": 0,
         "health": 1,
         "parks": 0,
-        "miscellaneous": 1
+        "miscellaneous": 0
       },
       "usageByHour": [
         {
@@ -3114,7 +3132,7 @@
         },
         {
           "hour": 17,
-          "uses": 1
+          "uses": 0
         },
         {
           "hour": 18,
@@ -3130,19 +3148,19 @@
         },
         {
           "hour": 21,
-          "uses": 11
+          "uses": 0
         },
         {
           "hour": 22,
-          "uses": 30
+          "uses": 28
         },
         {
           "hour": 23,
-          "uses": 0
+          "uses": 4
         }
       ],
       "peakHour": 22,
-      "updatedAt": "2026-12-08T17:26:21.649Z",
+      "updatedAt": "2026-12-08T17:58:49.386Z",
       "id": "q316VaKFeeE"
     }
   ],
