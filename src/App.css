@@ -60,6 +60,29 @@
     --heading: #193A3A;
     --text-accent: #315B51;
     --text-on-dark: #FFFFFF;
+
+    /* BUTTONS & INTERACTIVE */
+    --btn-primary-bg: #2E6B52;
+    --btn-primary-hover: #23533F;
+    --btn-primary-text: #FFFFFF;
+    --focus-ring: 0 0 0 3px rgba(49, 91, 81, 0.25);
+    --overlay-backdrop: rgba(15, 30, 25, 0.55);
+
+    /* STATUS */
+    --danger: #B42318;
+    --danger-bg: #FEF3F2;
+    --danger-border: #FDA29B;
+    --success: #15803D;
+    --success-bg: #DCFCE7;
+
+    /* RADII & SHADOWS */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-full: 9999px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.16);
 }
 
 [data-theme="dark"] {
@@ -111,6 +134,25 @@
     --text-accent: #A8D5B5;
     --text-on-dark: #FFFFFF;
     --btn-on-dark: #1D3928;
+
+    /* BUTTONS & INTERACTIVE */
+    --btn-primary-bg: #3B7A5E;
+    --btn-primary-hover: #4A9272;
+    --btn-primary-text: #FFFFFF;
+    --focus-ring: 0 0 0 3px rgba(168, 213, 181, 0.3);
+    --overlay-backdrop: rgba(0, 0, 0, 0.68);
+
+    /* STATUS */
+    --danger: #F97066;
+    --danger-bg: rgba(180, 35, 24, 0.18);
+    --danger-border: #912018;
+    --success: #4ADE80;
+    --success-bg: rgba(21, 128, 61, 0.2);
+
+    /* SHADOWS */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.55);
 }
 
 /* =================================
@@ -326,48 +368,26 @@ button {
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-button:hover {
-    transform: scale(1.1);
-}
-
-/* Body */
-body {
-    background-color: var(--surface);
-    color: var(--text-primary);
-}
-
-/* Navbar */
-nav {
-    background-color: var(--surface);
-    color: var(--text-primary);
-    border-bottom: 1px solid var(--border);
-}
-
-/* Navbar logo and buttons */
-nav #logo,
-nav button {
-    color: var(--text-primary);
-}
-
-/* Navbar button hover */
-nav button:hover {
-    background-color: var(--map-surface);
-}
-
 /* =================================
    NAVBAR LAYOUT
 ================================= */
+
+header {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 1000;
+}
 
 nav {
     width: 100%;
     max-width: 100%;
     min-width: 0;
     min-height: 56px;
-    padding: 8px 12px;
+    padding: 8px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    column-gap: 0;
+    column-gap: 10px;
     row-gap: 8px;
     flex-wrap: wrap;
     overflow: visible;
@@ -393,25 +413,20 @@ nav button:hover {
     flex: 0 0 auto;
 }
 
-<<<<<<< Updated upstream
 #search-nav-group {
-    flex: 1 1 650px;
-=======
-#search-wrapper {
-    flex: 1 1 100%;
-    order: 3;
->>>>>>> Stashed changes
+    flex: 1 1 560px;
     min-width: 0;
     display: flex;
     align-items: center;
+    gap: 8px;
     transition: flex-basis 0.3s ease;
 }
 
 #search-wrapper {
-    flex: 0 0 55px;
+    flex: 0 0 44px;
     min-width: 0;
-    width: 55px;
-    max-width: 55px;
+    width: 44px;
+    max-width: 44px;
     overflow: hidden;
     transition:
         flex-basis 0.3s ease,
@@ -420,9 +435,9 @@ nav button:hover {
 }
 
 #search-wrapper.search-open {
-    flex: 0 0 300px;
-    width: 300px;
-    max-width: 300px;
+    flex: 0 1 280px;
+    width: 280px;
+    max-width: 280px;
     overflow: visible;
 }
 
@@ -437,42 +452,58 @@ nav button:hover {
     min-width: 0;
 }
 
+#profile-btn,
+#visitors-mode-btn {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    font-size: 1.15rem;
+}
+
 #admin-dashboard-btn {
     flex: 0 0 auto;
-    margin-right: 8px;
+    padding: 7px 12px;
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     font-size: 0.875rem;
+    font-weight: 500;
     white-space: nowrap;
 }
 
 #campus-nav-links {
-    flex: 1 1 0;
+    flex: 1 1 auto;
     min-width: 0;
     display: flex;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
-    flex-wrap: nowrap;
-    gap: 0px;
-    margin: 15px;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0;
     overflow: visible;
     transition: flex 0.3s ease;
 }
 
 #campus-nav-links button {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
-    padding: 6px;
-    border-radius: 6px;
-    font-size: 1rem;
-    line-height: 1.1;
-    white-space: normal;
-    transition: font-size 0.3s ease, padding 0.3s ease;
+    padding: 7px 10px;
+    border-radius: var(--radius-sm);
+    font-size: clamp(0.82rem, 1vw, 0.95rem);
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: font-size 0.2s ease, padding 0.2s ease, background-color 0.2s ease;
 }
 
 #campus-nav-links.searching button {
-    padding: 3px;
-    font-size: 0.9rem;
+    padding: 6px 8px;
+    font-size: 0.85rem;
 }
 
 /* =================================
@@ -574,9 +605,12 @@ nav button:hover {
 ================================= */
 
 #logo {
-    font-size: clamp(12px, 1.5vw, 30px);
-    white-space: wrap;
+    font-size: clamp(18px, 1.6vw, 24px);
+    font-weight: 700;
+    white-space: nowrap;
     min-width: 48px;
+    padding: 4px 8px;
+    border-radius: var(--radius-sm);
     flex-shrink: 0;
     cursor: pointer;
     border: none;
@@ -591,17 +625,19 @@ nav button:hover {
 }
 
 #left-panel-container {
-    position: fixed;
-    top: 120px;
-    left: 10px;
-    z-index: 1000;
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 30;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
-    background: var(--surface);
-    padding: clamp(8px, 1.5vw, 12px);
-    border-radius: 5px;
+    gap: 10px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 8px;
+    border-radius: var(--radius-md);
 }
 
 /* =================================
@@ -718,12 +754,19 @@ main {
 
 /* Desktop layout */
 @media (min-width: 1024px) {
-    main {
+    #root > div:has(> main.campus-map-layout) {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    main.campus-map-layout {
         flex-direction: row;
         width: 100%;
-        height: calc(100dvh - 76px);
+        flex: 1 1 0;
         min-height: 0;
-        flex: none;
+        height: auto;
         overflow: hidden;
     }
 
@@ -731,9 +774,15 @@ main {
         flex: 1;
     }
 
-    .react-transform-wrapper,
+    .react-transform-wrapper {
+        flex: 1 1 0 !important;
+        width: auto !important;
+        height: 100% !important;
+        min-width: 0;
+        min-height: 0;
+    }
+
     .react-transform-component {
-        flex: 1;
         width: 100% !important;
         height: 100% !important;
         min-width: 0;

@@ -3058,6 +3058,51 @@
       "sourceId": "1796798830599-0.6212352759102586",
       "userId": "admin",
       "userRole": "admin"
+    },
+    {
+      "id": "0KD7TRiW1jE",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "09 Dec 2026, 12:29:06 pm",
+      "read": false,
+      "sourceId": "1796799546078-0.7092437661169196",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "rw9eMH1T3w4",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "09 Dec 2026, 12:29:07 pm",
+      "read": false,
+      "sourceId": "1796799547694-0.7333206352019566",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "osOsJV6iPSM",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "09 Dec 2026, 12:29:08 pm",
+      "read": false,
+      "sourceId": "1796799548406-0.12511632805151274",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "RzrhESmCVZI",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "09 Dec 2026, 12:29:09 pm",
+      "read": false,
+      "sourceId": "1796799549566-0.7942874715958694",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "L4rK-JWzbFo",
+      "message": "Navigation started to Omega Zone from Pi Hostel.",
+      "dateTime": "09 Dec 2026, 12:41:17 pm",
+      "read": false,
+      "sourceId": "1796800277967-0.3789606242551007",
+      "userId": "guest",
+      "userRole": "guest"
     }
   ],
   "categoryStats": [

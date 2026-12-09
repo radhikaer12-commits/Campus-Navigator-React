@@ -171,13 +171,8 @@
     text-decoration: underline;
 }
 
-<<<<<<< Updated upstream
 #login-container form button[type="submit"],
 #signup-container form button[type="submit"] {
-=======
-#login-container > button[type="submit" i],
-#signup-container > button[type="submit" i] {
->>>>>>> Stashed changes
     width: 100%;
     padding: 11px 16px;
     border: none;
@@ -189,15 +184,9 @@
     cursor: pointer;
 }
 
-<<<<<<< Updated upstream
 #login-container form button[type="submit"]:hover,
 #signup-container form button[type="submit"]:hover {
-    background-color: #245740;
-=======
-#login-container > button[type="submit" i]:hover,
-#signup-container > button[type="submit" i]:hover {
     background-color: var(--btn-primary-hover);
->>>>>>> Stashed changes
 }
 
 .auth-error {
@@ -294,21 +283,12 @@
 }
 
 .user-profile-btn {
-<<<<<<< Updated upstream
-    padding: 7px 14px;
-    border: 1px solid var(--border, #C8D1CB);
-    border-radius: 6px;
-    background-color: #ffffff;
-    color: #1f2937;
-    font-size: 1rem;
-=======
     padding: 8px 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background-color: var(--surface);
     color: var(--text-primary);
     font-size: 0.875rem;
->>>>>>> Stashed changes
     font-weight: 500;
     cursor: pointer;
 }

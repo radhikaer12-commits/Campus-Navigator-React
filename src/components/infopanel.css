@@ -130,8 +130,8 @@
 .info-tags span {
     padding: 5px 10px;
     border-radius: var(--radius-sm);
-    background-color: var(--category-color);
-    border: 1px solid var(--category-stroke);
+    background-color: var(--category-color, var(--map-surface));
+    border: 1px solid var(--category-stroke, var(--border));
     color: var(--text-primary);
     font-size: 0.8125rem;
     font-weight: 500;
@@ -205,36 +205,123 @@
     cursor: not-allowed;
 }
 
+/* Sub-outlets & Food Outlet views */
+.view-suboutlets-btn,
+.back-btn,
+.suboutlet-card button {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.suboutlets-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.suboutlets-section .back-btn {
+    width: auto;
+    align-self: flex-start;
+    background: var(--surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.suboutlets-section .back-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--text-accent);
+}
+
+.outlet-floor {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.outlet-floor h4 {
+    color: var(--heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+}
+
+.suboutlet-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.suboutlet-card h4 {
+    margin: 0;
+    border: none;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+}
+
+.suboutlet-card button {
+    width: auto;
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+}
+
 /* Desktop Sidebar Layout */
 @media (min-width: 1024px) {
     #info-panel {
         position: static;
+        flex: 0 0 auto;
         width: 44px;
         max-width: 44px;
         height: 100%;
+        max-height: none;
         display: flex;
         flex-direction: row;
+        pointer-events: auto;
         transition:
             width 0.35s ease,
             max-width 0.35s ease;
     }
 
     #info-panel:has(#info-content.open) {
-        width: 32%;
+        width: clamp(320px, 30vw, 420px);
         max-width: 420px;
     }
 
     #info-content {
+        width: 0;
+        min-width: 0;
+        flex: 0 0 0;
         height: 100%;
         max-height: none;
-        overflow-y: auto;
-        overflow-x: hidden;
+        overflow: hidden;
         transition: none;
     }
 
     #info-content.open {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
         height: 100%;
         max-height: none;
+        overflow-y: auto;
+        overflow-x: hidden;
         padding: 20px;
         border-radius: 0;
         border-top: none;
@@ -248,6 +335,7 @@
 
     #info-toggle-btn {
         align-self: stretch;
+        flex: 0 0 44px;
         height: 100%;
         width: 44px;
         max-width: 44px;

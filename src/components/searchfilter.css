@@ -39,28 +39,19 @@
     width: 100%;
     animation: search-bar-animation 0.35s ease-out forwards;
 }
-<<<<<<< Updated upstream
-#search-toggle-btn{
-    padding: 10px;
-    font-size: clamp(8px,1.5vw,12px);
-}
-#search-toggle-btn i{
-    padding: 8px;
-=======
-
 #search-toggle-btn {
-    padding: 8px 10px;
+    padding: 0;
     font-size: 0.875rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-full);
     color: var(--text-primary);
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
 }
 
 #search-toggle-btn i {
-    padding: 4px;
->>>>>>> Stashed changes
+    padding: 0;
 }
 
 @keyframes search-bar-animation {
@@ -78,12 +69,9 @@
     position: relative;
     display: flex;
     align-items: center;
+    gap: 6px;
     background: transparent;
-<<<<<<< Updated upstream
-    padding: 0;
-=======
-    padding: 4px;
->>>>>>> Stashed changes
+    padding: 2px;
     width: 100%;
     min-width: 0;
 }
@@ -172,24 +160,15 @@
 #search-results,
 .recent-searches {
     position: absolute;
-<<<<<<< Updated upstream
-    top: calc(100% + 8px);
-    left: 0;
-    right: auto;
-    width: min(400px, calc(100vw - 24px));
-    max-height: 300px;
-    overflow-y: scroll;
-    background: var(--surface);
-=======
     top: calc(100% + 6px);
     left: 0;
     right: 0;
     width: 100%;
-    max-width: 100%;
+    min-width: 240px;
+    max-width: calc(100vw - 24px);
     max-height: 45dvh;
     overflow-y: auto;
     background: var(--surface-elevated);
->>>>>>> Stashed changes
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: var(--shadow-lg);
@@ -235,16 +214,11 @@
     width: 6px;
 }
 
-<<<<<<< Updated upstream
 #search-results > div,
 #search-results > button {
     display: block;
     width: 100%;
-    padding: 0.8rem 1rem;
-=======
-#search-results > div {
     padding: 0.75rem 1rem;
->>>>>>> Stashed changes
     cursor: pointer;
     font-size: 0.9rem;
     transition: background-color 0.15s ease, color 0.15s ease;
@@ -252,7 +226,6 @@
     text-align: left;
 }
 
-<<<<<<< Updated upstream
 #search-results > button {
     border: 0;
     border-radius: 0;
@@ -260,11 +233,7 @@
 
 #search-results > div:hover,
 #search-results > button:hover {
-    background: var(--map-surface);
-=======
-#search-results > div:hover {
     background: var(--surface-hover);
->>>>>>> Stashed changes
     color: var(--text-primary);
 }
 
@@ -276,37 +245,10 @@
     border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
-<<<<<<< Updated upstream
-
-@media (max-width: 600px) {
-    #search-wrapper input {
-        width: 100%;
-        min-width: 0;
-    }
-
-    #search-wrapper [role="listbox"] {
-        max-width: calc(100vw - 24px);
-    }
-}
-
-
-
-@media (max-width: 600px) {
-    #search {
-        width: 100%;
-        min-width: 0;
-    }
-
-    .search-container {
-        min-width: 0;
-        width: 100%;
-        padding: 0;
-=======
 /* Tablet & Desktop */
 @media (min-width: 601px) {
     .search-container {
-        padding: 4px 8px;
->>>>>>> Stashed changes
+        padding: 2px 4px;
     }
 
     #search::placeholder {

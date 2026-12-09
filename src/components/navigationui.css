@@ -104,6 +104,12 @@
     .navigationUI {
         padding: 12px 20px;
         flex-wrap: nowrap;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .navigationUI.active {
+        justify-content: flex-start;
     }
 
     #navigation-current-loc,
