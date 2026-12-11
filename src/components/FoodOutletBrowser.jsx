@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import "./foodOutletBrowser.css";
 
 const FOOD_API = "http://localhost:3001/foodOutlets";
 
@@ -62,6 +63,14 @@ export default function FoodOutletBrowser() {
     const [categoryFilter, setCategoryFilter] = useState("all");
     const [sortBy, setSortBy] = useState("default");
     const [topSellersOnly, setTopSellersOnly] = useState(false);
+
+    useEffect(() => {
+        const isDark = localStorage.getItem("darkMode") === "true";
+        document.documentElement.setAttribute(
+            "data-theme",
+            isDark ? "dark" : "campus"
+        );
+    }, []);
 
     useEffect(() => {
 

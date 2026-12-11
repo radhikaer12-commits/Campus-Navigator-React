@@ -3103,6 +3103,168 @@
       "sourceId": "1796800277967-0.3789606242551007",
       "userId": "guest",
       "userRole": "guest"
+    },
+    {
+      "id": "mrqZLMgNbg8",
+      "message": "You are now searching Food.",
+      "dateTime": "09 Dec 2026, 12:48:07 pm",
+      "read": false,
+      "sourceId": "1796800687103-0.3083138759642071",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "3f5udBTK_vI",
+      "message": "Grab & Go has been set as your current location!",
+      "dateTime": "09 Dec 2026, 12:53:54 pm",
+      "read": false,
+      "sourceId": "1796801034744-0.056039965888194154",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "caEEzNOrgjc",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "09 Dec 2026, 12:54:08 pm",
+      "read": false,
+      "sourceId": "1796801048060-0.2557291692829248",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "TylZxM_7TNg",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "09 Dec 2026, 12:54:09 pm",
+      "read": false,
+      "sourceId": "1796801049450-0.8740218048750807",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "dZxid3xgWVc",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "09 Dec 2026, 12:54:11 pm",
+      "read": false,
+      "sourceId": "1796801051075-0.609113726640964",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "tXjQ8tdHWZE",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "09 Dec 2026, 12:54:12 pm",
+      "read": false,
+      "sourceId": "1796801052872-0.30507666171733894",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "QiuQT16PIA4",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "09 Dec 2026, 12:54:13 pm",
+      "read": false,
+      "sourceId": "1796801053846-0.9782503432472115",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "__mLrNGn900",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "09 Dec 2026, 12:54:14 pm",
+      "read": false,
+      "sourceId": "1796801054623-0.20706479420480284",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "J6B9MASFTlU",
+      "message": "Map theme changed to campus.",
+      "dateTime": "09 Dec 2026, 12:54:18 pm",
+      "read": false,
+      "sourceId": "1796801058025-0.13592568186846554",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "8KIAGdDGAuc",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "09 Dec 2026, 12:54:19 pm",
+      "read": false,
+      "sourceId": "1796801059039-0.3210399925501076",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "_jzWXCFWhfs",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "09 Dec 2026, 12:54:19 pm",
+      "read": false,
+      "sourceId": "1796801059846-0.45549720390740145",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "HnXU22LZam8",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "09 Dec 2026, 12:54:20 pm",
+      "read": false,
+      "sourceId": "1796801060557-0.7657645724010897",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "8Pjv5pqIhjw",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "09 Dec 2026, 12:54:21 pm",
+      "read": false,
+      "sourceId": "1796801061503-0.7903383958902718",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "YO0WKuzxtzg",
+      "message": "Map theme changed to blueprint.",
+      "dateTime": "09 Dec 2026, 12:54:22 pm",
+      "read": false,
+      "sourceId": "1796801062462-0.8431008017737481",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "K6hy5k5OoVs",
+      "message": "Map theme changed to cartographic.",
+      "dateTime": "09 Dec 2026, 12:54:24 pm",
+      "read": false,
+      "sourceId": "1796801064314-0.8733789107344597",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "IACLlOAyhI4",
+      "message": "Map theme changed to monochrome.",
+      "dateTime": "09 Dec 2026, 12:54:26 pm",
+      "read": false,
+      "sourceId": "1796801066042-0.14887492156398063",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "l5hH_gxvrdY",
+      "message": "Map theme changed to midnight.",
+      "dateTime": "09 Dec 2026, 12:54:27 pm",
+      "read": false,
+      "sourceId": "1796801067705-0.21765046247423137",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "jj4iyrUg3yM",
+      "message": "Navigation started to Car Parking from Pi Hostel.",
+      "dateTime": "09 Dec 2026, 01:23:25 pm",
+      "read": false,
+      "sourceId": "1796802805203-0.9542582533417407",
+      "userId": "guest",
+      "userRole": "guest"
     }
   ],
   "categoryStats": [

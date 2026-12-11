@@ -1,0 +1,482 @@
+/* Food Outlet Browser (Mobile-First, Theme-Aware) */
+
+.food-browser {
+    width: 100%;
+    max-width: 1080px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+}
+
+/* Loading & Error States */
+.food-loading,
+.food-error {
+    width: min(520px, calc(100vw - 32px));
+    margin: 64px auto;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.food-error h2 {
+    color: var(--heading);
+    font-size: 1.35rem;
+}
+
+.food-error p {
+    color: var(--danger);
+    font-size: 0.95rem;
+}
+
+.food-error button {
+    margin-top: 6px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-weight: 600;
+}
+
+.food-error button:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+/* Back Button */
+.food-back-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-elevated);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.food-back-btn:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--text-accent);
+    color: var(--text-accent);
+}
+
+.food-back-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Outlet Details Card */
+.outlet-details {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.outlet-details h2 {
+    color: var(--heading);
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    line-height: 1.25;
+}
+
+.outlet-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.outlet-stats > div {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.outlet-stats strong {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--heading);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.outlet-stats strong i {
+    color: var(--food_stroke);
+    font-size: 1.1rem;
+}
+
+.outlet-stats span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.outlet-details h4 {
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    color: var(--heading);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.outlet-details p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.outlet-details p strong {
+    color: var(--text-primary);
+}
+
+.view-menu-btn {
+    align-self: flex-start;
+    min-width: 180px;
+    min-height: 44px;
+    margin-top: 4px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+.view-menu-btn:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+.view-menu-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Outlet Menu Section */
+.outlet-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.outlet-menu > h2 {
+    color: var(--heading);
+    font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+    line-height: 1.25;
+}
+
+/* Menu Filters Bar */
+.menu-filters {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.menu-filters h4 {
+    color: var(--heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-buttons button {
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background-color: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.filter-buttons button:hover {
+    background-color: var(--surface-hover);
+    color: var(--text-primary);
+    border-color: var(--text-accent);
+}
+
+.filter-buttons button.active {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border-color: var(--btn-primary-bg);
+}
+
+.menu-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.menu-filters select {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+[data-theme="dark"] .menu-filters select {
+    color-scheme: dark;
+}
+
+.menu-filters select:focus {
+    outline: none;
+    border-color: var(--text-accent);
+    box-shadow: var(--focus-ring);
+}
+
+.menu-filters > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border: 1px solid var(--food_stroke);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.menu-filters > button i {
+    color: var(--food_stroke);
+}
+
+.menu-filters > button:hover {
+    background-color: var(--surface-hover);
+}
+
+.menu-filters > button.active {
+    background-color: var(--food);
+    color: var(--text-primary);
+    border-color: var(--food_stroke);
+    box-shadow: 0 0 0 1px var(--food_stroke);
+}
+
+/* Menu Items Grid */
+.menu-items {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.menu-items > p {
+    grid-column: 1 / -1;
+    padding: 32px 20px;
+    text-align: center;
+    background-color: var(--surface-elevated);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.menu-item-card {
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    background-color: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.menu-item-card:hover {
+    border-color: var(--text-accent);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.menu-item-card > div:first-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.menu-item-card h4 {
+    color: var(--heading);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.menu-item-card span {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--map-surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.menu-item-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.menu-item-action {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.menu-item-action strong {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-accent);
+    white-space: nowrap;
+}
+
+/* Order Now Button */
+.order-now-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 200px;
+    min-height: 46px;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+}
+
+.order-now-btn:hover {
+    background-color: var(--btn-primary-hover);
+}
+
+.order-now-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Tablet */
+@media (min-width: 601px) {
+    .food-browser {
+        padding: 28px 24px 48px;
+    }
+
+    .outlet-details {
+        padding: 28px;
+    }
+
+    .menu-filters {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+        gap: 16px;
+    }
+
+    .menu-filters h4,
+    .filter-buttons {
+        grid-column: 1 / -1;
+    }
+
+    .menu-filters > button {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .menu-items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .food-browser {
+        padding: 36px 32px 56px;
+        gap: 24px;
+    }
+
+    .menu-filters {
+        grid-template-columns: auto 1fr 1fr auto;
+        align-items: end;
+    }
+
+    .menu-filters h4 {
+        grid-column: 1 / -1;
+    }
+
+    .filter-buttons {
+        grid-column: auto;
+        align-self: end;
+    }
+
+    .menu-filters > button {
+        grid-column: auto;
+        justify-self: end;
+    }
+
+    .menu-items {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 18px;
+    }
+}

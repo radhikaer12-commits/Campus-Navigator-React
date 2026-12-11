@@ -4,1087 +4,558 @@
             "id": "square-2",
             "name": "Square-2",
             "menu": {
-                "Rajma Chawal": {
-                    "price": 120,
-                    "category": "Meals",
-                    "isVeg": true,
-                    "totalSales": 186,
-                    "averageRating": 4.3
-                },
-                "Chole Bhature": {
-                    "price": 140,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 164,
-                    "averageRating": 4.4
-                },
-                "Paneer Rice Bowl": {
-                    "price": 160,
-                    "category": "Rice Bowls",
-                    "isVeg": true,
-                    "totalSales": 121,
-                    "averageRating": 4.5
-                },
-                "Veg Thali": {
-                    "price": 180,
-                    "category": "Thali",
-                    "isVeg": true,
-                    "totalSales": 98,
-                    "averageRating": 4.2
-                },
-                "Masala Lemonade": {
-                    "price": 50,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.1
-                }
+                "Rajma Chawal": { "price": 120, "category": "Meals", "isVeg": true, "totalSales": 186, "averageRating": 4.3 },
+                "Chole Bhature": { "price": 140, "category": "North Indian", "isVeg": true, "totalSales": 164, "averageRating": 4.4 },
+                "Paneer Rice Bowl": { "price": 160, "category": "Rice Bowls", "isVeg": true, "totalSales": 121, "averageRating": 4.5 },
+                "Veg Thali": { "price": 180, "category": "Thali", "isVeg": true, "totalSales": 98, "averageRating": 4.2 },
+                "Masala Lemonade": { "price": 50, "category": "Cold Beverages", "isVeg": true, "totalSales": 143, "averageRating": 4.1 },
+                "Kadhi Chawal": { "price": 110, "category": "Meals", "isVeg": true, "totalSales": 132, "averageRating": 4.2 },
+                "Dal Rice Bowl": { "price": 130, "category": "Rice Bowls", "isVeg": true, "totalSales": 109, "averageRating": 4.3 },
+                "Chicken Rice Bowl": { "price": 180, "category": "Rice Bowls", "isVeg": false, "totalSales": 94, "averageRating": 4.4 },
+                "Special Veg Thali": { "price": 220, "category": "Thali", "isVeg": true, "totalSales": 76, "averageRating": 4.5 },
+                "Jeera Rice": { "price": 90, "category": "Rice", "isVeg": true, "totalSales": 101, "averageRating": 4.1 },
+                "Boondi Raita": { "price": 40, "category": "Sides", "isVeg": true, "totalSales": 118, "averageRating": 4.2 },
+                "Gulab Jamun": { "price": 50, "category": "Desserts", "isVeg": true, "totalSales": 147, "averageRating": 4.6 }
             }
         },
         {
             "id": "grab-go",
             "name": "Grab & Go",
             "menu": {
-                "Veg Burger": {
-                    "price": 90,
-                    "category": "Burgers",
-                    "isVeg": true,
-                    "totalSales": 210,
-                    "averageRating": 4.2
-                },
-                "Cheese Sandwich": {
-                    "price": 110,
-                    "category": "Sandwiches",
-                    "isVeg": true,
-                    "totalSales": 154,
-                    "averageRating": 4.3
-                },
-                "Paneer Wrap": {
-                    "price": 130,
-                    "category": "Wraps",
-                    "isVeg": true,
-                    "totalSales": 118,
-                    "averageRating": 4.4
-                },
-                "Chicken Burger": {
-                    "price": 140,
-                    "category": "Burgers",
-                    "isVeg": false,
-                    "totalSales": 96,
-                    "averageRating": 4.1
-                },
-                "French Fries": {
-                    "price": 80,
-                    "category": "Sides",
-                    "isVeg": true,
-                    "totalSales": 202,
-                    "averageRating": 4.5
-                }
+                "Veg Burger": { "price": 90, "category": "Burgers", "isVeg": true, "totalSales": 210, "averageRating": 4.2 },
+                "Cheese Sandwich": { "price": 110, "category": "Sandwiches", "isVeg": true, "totalSales": 154, "averageRating": 4.3 },
+                "Paneer Wrap": { "price": 130, "category": "Wraps", "isVeg": true, "totalSales": 118, "averageRating": 4.4 },
+                "Chicken Burger": { "price": 140, "category": "Burgers", "isVeg": false, "totalSales": 96, "averageRating": 4.1 },
+                "French Fries": { "price": 80, "category": "Sides", "isVeg": true, "totalSales": 202, "averageRating": 4.5 },
+                "Aloo Tikki Burger": { "price": 70, "category": "Burgers", "isVeg": true, "totalSales": 188, "averageRating": 4.3 },
+                "Grilled Veg Sandwich": { "price": 100, "category": "Sandwiches", "isVeg": true, "totalSales": 141, "averageRating": 4.4 },
+                "Chicken Wrap": { "price": 150, "category": "Wraps", "isVeg": false, "totalSales": 102, "averageRating": 4.3 },
+                "Peri Peri Fries": { "price": 100, "category": "Sides", "isVeg": true, "totalSales": 167, "averageRating": 4.6 },
+                "Cheese Loaded Fries": { "price": 120, "category": "Sides", "isVeg": true, "totalSales": 149, "averageRating": 4.5 },
+                "Cold Coffee": { "price": 90, "category": "Cold Beverages", "isVeg": true, "totalSales": 133, "averageRating": 4.2 },
+                "Veg Hot Dog": { "price": 95, "category": "Snacks", "isVeg": true, "totalSales": 87, "averageRating": 4.1 }
             }
         },
         {
             "id": "belgian-waffel",
             "name": "The Belgian Waffel",
             "menu": {
-                "Classic Waffle": {
-                    "price": 120,
-                    "category": "Waffles",
-                    "isVeg": true,
-                    "totalSales": 175,
-                    "averageRating": 4.4
-                },
-                "Nutella Waffle": {
-                    "price": 170,
-                    "category": "Waffles",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.7
-                },
-                "Brownie Waffle": {
-                    "price": 190,
-                    "category": "Waffles",
-                    "isVeg": true,
-                    "totalSales": 112,
-                    "averageRating": 4.6
-                },
-                "Chocolate Pancakes": {
-                    "price": 160,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 87,
-                    "averageRating": 4.3
-                },
-                "Cold Coffee": {
-                    "price": 110,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 102,
-                    "averageRating": 4.2
-                }
+                "Classic Waffle": { "price": 120, "category": "Waffles", "isVeg": true, "totalSales": 175, "averageRating": 4.4 },
+                "Nutella Waffle": { "price": 170, "category": "Waffles", "isVeg": true, "totalSales": 143, "averageRating": 4.7 },
+                "Brownie Waffle": { "price": 190, "category": "Waffles", "isVeg": true, "totalSales": 112, "averageRating": 4.6 },
+                "Chocolate Pancakes": { "price": 160, "category": "Desserts", "isVeg": true, "totalSales": 87, "averageRating": 4.3 },
+                "Cold Coffee": { "price": 110, "category": "Cold Beverages", "isVeg": true, "totalSales": 102, "averageRating": 4.2 },
+                "Kitkat Waffle": { "price": 180, "category": "Waffles", "isVeg": true, "totalSales": 128, "averageRating": 4.6 },
+                "Oreo Waffle": { "price": 180, "category": "Waffles", "isVeg": true, "totalSales": 136, "averageRating": 4.5 },
+                "Maple Butter Waffle": { "price": 150, "category": "Waffles", "isVeg": true, "totalSales": 99, "averageRating": 4.4 },
+                "Red Velvet Waffle": { "price": 200, "category": "Waffles", "isVeg": true, "totalSales": 91, "averageRating": 4.7 },
+                "Choco Lava Pancakes": { "price": 180, "category": "Desserts", "isVeg": true, "totalSales": 78, "averageRating": 4.5 },
+                "Hot Chocolate": { "price": 120, "category": "Hot Beverages", "isVeg": true, "totalSales": 84, "averageRating": 4.4 },
+                "Waffle Ice Cream Combo": { "price": 220, "category": "Combos", "isVeg": true, "totalSales": 67, "averageRating": 4.6 }
             }
         },
         {
             "id": "bev-cafe",
             "name": "Bev Cafe",
             "menu": {
-                "Cold Coffee": {
-                    "price": 120,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 145,
-                    "averageRating": 4.5
-                },
-                "Cappuccino": {
-                    "price": 100,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 121,
-                    "averageRating": 4.4
-                },
-                "Cafe Latte": {
-                    "price": 130,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 94,
-                    "averageRating": 4.3
-                },
-                "Oreo Shake": {
-                    "price": 150,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 132,
-                    "averageRating": 4.6
-                },
-                "Veg Sandwich": {
-                    "price": 90,
-                    "category": "Snacks",
-                    "isVeg": true,
-                    "totalSales": 88,
-                    "averageRating": 4.1
-                }
+                "Cold Coffee": { "price": 120, "category": "Cold Beverages", "isVeg": true, "totalSales": 145, "averageRating": 4.5 },
+                "Cappuccino": { "price": 100, "category": "Hot Beverages", "isVeg": true, "totalSales": 121, "averageRating": 4.4 },
+                "Cafe Latte": { "price": 130, "category": "Hot Beverages", "isVeg": true, "totalSales": 94, "averageRating": 4.3 },
+                "Oreo Shake": { "price": 150, "category": "Shakes", "isVeg": true, "totalSales": 132, "averageRating": 4.6 },
+                "Veg Sandwich": { "price": 90, "category": "Snacks", "isVeg": true, "totalSales": 88, "averageRating": 4.1 },
+                "Hazelnut Latte": { "price": 150, "category": "Hot Beverages", "isVeg": true, "totalSales": 103, "averageRating": 4.5 },
+                "Iced Americano": { "price": 120, "category": "Cold Beverages", "isVeg": true, "totalSales": 96, "averageRating": 4.3 },
+                "Brownie Shake": { "price": 170, "category": "Shakes", "isVeg": true, "totalSales": 114, "averageRating": 4.6 },
+                "Veg Puff": { "price": 40, "category": "Snacks", "isVeg": true, "totalSales": 156, "averageRating": 4.2 },
+                "Paneer Puff": { "price": 60, "category": "Snacks", "isVeg": true, "totalSales": 131, "averageRating": 4.3 },
+                "Chocolate Muffin": { "price": 80, "category": "Bakery", "isVeg": true, "totalSales": 109, "averageRating": 4.4 },
+                "Masala Tea": { "price": 40, "category": "Hot Beverages", "isVeg": true, "totalSales": 178, "averageRating": 4.5 }
             }
         },
         {
             "id": "holy-scoop",
             "name": "The Holy Scoop",
             "menu": {
-                "Vanilla Scoop": {
-                    "price": 60,
-                    "category": "Ice Cream",
-                    "isVeg": true,
-                    "totalSales": 190,
-                    "averageRating": 4.4
-                },
-                "Chocolate Scoop": {
-                    "price": 70,
-                    "category": "Ice Cream",
-                    "isVeg": true,
-                    "totalSales": 184,
-                    "averageRating": 4.5
-                },
-                "Brownie Sundae": {
-                    "price": 150,
-                    "category": "Sundaes",
-                    "isVeg": true,
-                    "totalSales": 116,
-                    "averageRating": 4.7
-                },
-                "Mango Scoop": {
-                    "price": 70,
-                    "category": "Ice Cream",
-                    "isVeg": true,
-                    "totalSales": 98,
-                    "averageRating": 4.3
-                },
-                "Waffle Cone": {
-                    "price": 100,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 83,
-                    "averageRating": 4.2
-                }
+                "Vanilla Scoop": { "price": 60, "category": "Ice Cream", "isVeg": true, "totalSales": 190, "averageRating": 4.4 },
+                "Chocolate Scoop": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 184, "averageRating": 4.5 },
+                "Brownie Sundae": { "price": 150, "category": "Sundaes", "isVeg": true, "totalSales": 116, "averageRating": 4.7 },
+                "Mango Scoop": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 98, "averageRating": 4.3 },
+                "Waffle Cone": { "price": 100, "category": "Desserts", "isVeg": true, "totalSales": 83, "averageRating": 4.2 },
+                "Strawberry Scoop": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 121, "averageRating": 4.4 },
+                "Butterscotch Scoop": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 137, "averageRating": 4.5 },
+                "Choco Chip Scoop": { "price": 80, "category": "Ice Cream", "isVeg": true, "totalSales": 129, "averageRating": 4.6 },
+                "Hot Fudge Sundae": { "price": 160, "category": "Sundaes", "isVeg": true, "totalSales": 102, "averageRating": 4.6 },
+                "Falooda Sundae": { "price": 140, "category": "Sundaes", "isVeg": true, "totalSales": 89, "averageRating": 4.5 },
+                "Ice Cream Shake": { "price": 120, "category": "Shakes", "isVeg": true, "totalSales": 94, "averageRating": 4.4 },
+                "Choco Dip Cone": { "price": 110, "category": "Desserts", "isVeg": true, "totalSales": 78, "averageRating": 4.3 }
             }
         },
         {
             "id": "first-coffee",
             "name": "First Coffee",
             "menu": {
-                "Americano": {
-                    "price": 110,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 132,
-                    "averageRating": 4.4
-                },
-                "Cappuccino": {
-                    "price": 130,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 158,
-                    "averageRating": 4.6
-                },
-                "Cafe Mocha": {
-                    "price": 150,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 104,
-                    "averageRating": 4.5
-                },
-                "Cold Brew": {
-                    "price": 160,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 89,
-                    "averageRating": 4.3
-                },
-                "Butter Croissant": {
-                    "price": 90,
-                    "category": "Bakery",
-                    "isVeg": true,
-                    "totalSales": 76,
-                    "averageRating": 4.2
-                }
+                "Americano": { "price": 110, "category": "Hot Beverages", "isVeg": true, "totalSales": 132, "averageRating": 4.4 },
+                "Cappuccino": { "price": 130, "category": "Hot Beverages", "isVeg": true, "totalSales": 158, "averageRating": 4.6 },
+                "Cafe Mocha": { "price": 150, "category": "Hot Beverages", "isVeg": true, "totalSales": 104, "averageRating": 4.5 },
+                "Cold Brew": { "price": 160, "category": "Cold Beverages", "isVeg": true, "totalSales": 89, "averageRating": 4.3 },
+                "Butter Croissant": { "price": 90, "category": "Bakery", "isVeg": true, "totalSales": 76, "averageRating": 4.2 },
+                "Flat White": { "price": 140, "category": "Hot Beverages", "isVeg": true, "totalSales": 97, "averageRating": 4.5 },
+                "Caramel Macchiato": { "price": 170, "category": "Hot Beverages", "isVeg": true, "totalSales": 112, "averageRating": 4.6 },
+                "Iced Latte": { "price": 150, "category": "Cold Beverages", "isVeg": true, "totalSales": 123, "averageRating": 4.4 },
+                "Choco Croissant": { "price": 110, "category": "Bakery", "isVeg": true, "totalSales": 88, "averageRating": 4.4 },
+                "Blueberry Muffin": { "price": 100, "category": "Bakery", "isVeg": true, "totalSales": 81, "averageRating": 4.3 },
+                "Espresso Shot": { "price": 80, "category": "Hot Beverages", "isVeg": true, "totalSales": 69, "averageRating": 4.4 },
+                "Vanilla Frappe": { "price": 180, "category": "Cold Beverages", "isVeg": true, "totalSales": 105, "averageRating": 4.5 }
             }
         },
         {
             "id": "subway",
             "name": "Subway",
             "menu": {
-                "Veggie Delight Sub": {
-                    "price": 180,
-                    "category": "Subs",
-                    "isVeg": true,
-                    "totalSales": 145,
-                    "averageRating": 4.3
-                },
-                "Paneer Tikka Sub": {
-                    "price": 220,
-                    "category": "Subs",
-                    "isVeg": true,
-                    "totalSales": 132,
-                    "averageRating": 4.5
-                },
-                "Aloo Patty Sub": {
-                    "price": 170,
-                    "category": "Subs",
-                    "isVeg": true,
-                    "totalSales": 119,
-                    "averageRating": 4.2
-                },
-                "Chicken Tikka Sub": {
-                    "price": 240,
-                    "category": "Subs",
-                    "isVeg": false,
-                    "totalSales": 101,
-                    "averageRating": 4.4
-                },
-                "Chocolate Chip Cookie": {
-                    "price": 50,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 166,
-                    "averageRating": 4.6
-                }
+                "Veggie Delight Sub": { "price": 180, "category": "Subs", "isVeg": true, "totalSales": 145, "averageRating": 4.3 },
+                "Paneer Tikka Sub": { "price": 220, "category": "Subs", "isVeg": true, "totalSales": 132, "averageRating": 4.5 },
+                "Aloo Patty Sub": { "price": 170, "category": "Subs", "isVeg": true, "totalSales": 119, "averageRating": 4.2 },
+                "Chicken Tikka Sub": { "price": 240, "category": "Subs", "isVeg": false, "totalSales": 101, "averageRating": 4.4 },
+                "Chocolate Chip Cookie": { "price": 50, "category": "Desserts", "isVeg": true, "totalSales": 166, "averageRating": 4.6 },
+                "Corn & Peas Sub": { "price": 160, "category": "Subs", "isVeg": true, "totalSales": 108, "averageRating": 4.2 },
+                "Mexican Patty Sub": { "price": 190, "category": "Subs", "isVeg": true, "totalSales": 97, "averageRating": 4.3 },
+                "Chicken Teriyaki Sub": { "price": 260, "category": "Subs", "isVeg": false, "totalSales": 89, "averageRating": 4.5 },
+                "Veg Salad Bowl": { "price": 150, "category": "Salads", "isVeg": true, "totalSales": 83, "averageRating": 4.3 },
+                "Hashbrown": { "price": 60, "category": "Sides", "isVeg": true, "totalSales": 142, "averageRating": 4.4 },
+                "Choco Chunk Cookie": { "price": 55, "category": "Desserts", "isVeg": true, "totalSales": 128, "averageRating": 4.5 },
+                "Iced Tea": { "price": 70, "category": "Cold Beverages", "isVeg": true, "totalSales": 114, "averageRating": 4.2 }
             }
         },
         {
             "id": "dohful",
             "name": "Dohful",
             "menu": {
-                "Classic Glazed Donut": {
-                    "price": 75,
-                    "category": "Donuts",
-                    "isVeg": true,
-                    "totalSales": 148,
-                    "averageRating": 4.3
-                },
-                "Chocolate Donut": {
-                    "price": 95,
-                    "category": "Donuts",
-                    "isVeg": true,
-                    "totalSales": 172,
-                    "averageRating": 4.6
-                },
-                "Nutella Donut": {
-                    "price": 120,
-                    "category": "Donuts",
-                    "isVeg": true,
-                    "totalSales": 121,
-                    "averageRating": 4.7
-                },
-                "Cinnamon Roll": {
-                    "price": 110,
-                    "category": "Bakery",
-                    "isVeg": true,
-                    "totalSales": 84,
-                    "averageRating": 4.4
-                },
-                "Chocolate Brownie": {
-                    "price": 100,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 93,
-                    "averageRating": 4.3
-                }
+                "Classic Glazed Donut": { "price": 75, "category": "Donuts", "isVeg": true, "totalSales": 148, "averageRating": 4.3 },
+                "Chocolate Donut": { "price": 95, "category": "Donuts", "isVeg": true, "totalSales": 172, "averageRating": 4.6 },
+                "Nutella Donut": { "price": 120, "category": "Donuts", "isVeg": true, "totalSales": 121, "averageRating": 4.7 },
+                "Cinnamon Roll": { "price": 110, "category": "Bakery", "isVeg": true, "totalSales": 84, "averageRating": 4.4 },
+                "Chocolate Brownie": { "price": 100, "category": "Desserts", "isVeg": true, "totalSales": 93, "averageRating": 4.3 },
+                "Strawberry Donut": { "price": 100, "category": "Donuts", "isVeg": true, "totalSales": 118, "averageRating": 4.5 },
+                "Choco Sprinkle Donut": { "price": 110, "category": "Donuts", "isVeg": true, "totalSales": 139, "averageRating": 4.6 },
+                "Oreo Donut": { "price": 125, "category": "Donuts", "isVeg": true, "totalSales": 131, "averageRating": 4.6 },
+                "Choco Chip Cookie": { "price": 60, "category": "Desserts", "isVeg": true, "totalSales": 152, "averageRating": 4.5 },
+                "Blueberry Muffin": { "price": 90, "category": "Bakery", "isVeg": true, "totalSales": 97, "averageRating": 4.3 },
+                "Cold Coffee": { "price": 110, "category": "Cold Beverages", "isVeg": true, "totalSales": 105, "averageRating": 4.2 },
+                "Donut Combo Box": { "price": 320, "category": "Combos", "isVeg": true, "totalSales": 58, "averageRating": 4.6 }
             }
         },
         {
             "id": "amul",
             "name": "Amul (under construction)",
             "menu": {
-                "Vanilla Ice Cream": {
-                    "price": 50,
-                    "category": "Ice Cream",
-                    "isVeg": true,
-                    "totalSales": 120,
-                    "averageRating": 4.2
-                },
-                "Rajbhog Ice Cream": {
-                    "price": 70,
-                    "category": "Ice Cream",
-                    "isVeg": true,
-                    "totalSales": 93,
-                    "averageRating": 4.4
-                },
-                "Chocolate Milkshake": {
-                    "price": 100,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 86,
-                    "averageRating": 4.3
-                },
-                "Butterscotch Sundae": {
-                    "price": 110,
-                    "category": "Sundaes",
-                    "isVeg": true,
-                    "totalSales": 74,
-                    "averageRating": 4.5
-                }
+                "Vanilla Ice Cream": { "price": 50, "category": "Ice Cream", "isVeg": true, "totalSales": 120, "averageRating": 4.2 },
+                "Rajbhog Ice Cream": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 93, "averageRating": 4.4 },
+                "Chocolate Milkshake": { "price": 100, "category": "Shakes", "isVeg": true, "totalSales": 86, "averageRating": 4.3 },
+                "Butterscotch Sundae": { "price": 110, "category": "Sundaes", "isVeg": true, "totalSales": 74, "averageRating": 4.5 },
+                "Kesar Pista Ice Cream": { "price": 70, "category": "Ice Cream", "isVeg": true, "totalSales": 88, "averageRating": 4.4 },
+                "Mango Dolly": { "price": 30, "category": "Ice Cream", "isVeg": true, "totalSales": 165, "averageRating": 4.3 },
+                "Chocobar": { "price": 40, "category": "Ice Cream", "isVeg": true, "totalSales": 149, "averageRating": 4.4 },
+                "Strawberry Shake": { "price": 100, "category": "Shakes", "isVeg": true, "totalSales": 79, "averageRating": 4.2 },
+                "Cold Coffee": { "price": 90, "category": "Cold Beverages", "isVeg": true, "totalSales": 92, "averageRating": 4.3 },
+                "Lassi": { "price": 60, "category": "Cold Beverages", "isVeg": true, "totalSales": 101, "averageRating": 4.5 }
             }
         },
         {
             "id": "blue-tokai",
             "name": "Blue Tokai",
             "menu": {
-                "Espresso": {
-                    "price": 100,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 112,
-                    "averageRating": 4.5
-                },
-                "Cappuccino": {
-                    "price": 160,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.7
-                },
-                "Cafe Mocha": {
-                    "price": 190,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 98,
-                    "averageRating": 4.6
-                },
-                "Classic Cold Brew": {
-                    "price": 180,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 106,
-                    "averageRating": 4.5
-                },
-                "Banana Bread": {
-                    "price": 120,
-                    "category": "Bakery",
-                    "isVeg": true,
-                    "totalSales": 69,
-                    "averageRating": 4.3
-                }
+                "Espresso": { "price": 100, "category": "Hot Beverages", "isVeg": true, "totalSales": 112, "averageRating": 4.5 },
+                "Cappuccino": { "price": 160, "category": "Hot Beverages", "isVeg": true, "totalSales": 143, "averageRating": 4.7 },
+                "Cafe Mocha": { "price": 190, "category": "Hot Beverages", "isVeg": true, "totalSales": 98, "averageRating": 4.6 },
+                "Classic Cold Brew": { "price": 180, "category": "Cold Beverages", "isVeg": true, "totalSales": 106, "averageRating": 4.5 },
+                "Banana Bread": { "price": 120, "category": "Bakery", "isVeg": true, "totalSales": 69, "averageRating": 4.3 },
+                "Pour Over": { "price": 170, "category": "Hot Beverages", "isVeg": true, "totalSales": 74, "averageRating": 4.6 },
+                "Flat White": { "price": 170, "category": "Hot Beverages", "isVeg": true, "totalSales": 91, "averageRating": 4.6 },
+                "Iced Mocha": { "price": 200, "category": "Cold Beverages", "isVeg": true, "totalSales": 83, "averageRating": 4.5 },
+                "Croissant": { "price": 140, "category": "Bakery", "isVeg": true, "totalSales": 62, "averageRating": 4.4 },
+                "Chocolate Chip Cookie": { "price": 90, "category": "Desserts", "isVeg": true, "totalSales": 88, "averageRating": 4.4 },
+                "Affogato": { "price": 210, "category": "Desserts", "isVeg": true, "totalSales": 57, "averageRating": 4.7 },
+                "Blueberry Muffin": { "price": 130, "category": "Bakery", "isVeg": true, "totalSales": 66, "averageRating": 4.3 }
             }
         },
         {
             "id": "chai-vyanjan",
             "name": "Chai Vyanjan",
             "menu": {
-                "Masala Chai": {
-                    "price": 30,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 245,
-                    "averageRating": 4.6
-                },
-                "Adrak Chai": {
-                    "price": 35,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 212,
-                    "averageRating": 4.5
-                },
-                "Kulhad Chai": {
-                    "price": 45,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 187,
-                    "averageRating": 4.7
-                },
-                "Samosa": {
-                    "price": 25,
-                    "category": "Snacks",
-                    "isVeg": true,
-                    "totalSales": 198,
-                    "averageRating": 4.4
-                },
-                "Paneer Pakora": {
-                    "price": 90,
-                    "category": "Snacks",
-                    "isVeg": true,
-                    "totalSales": 103,
-                    "averageRating": 4.3
-                }
+                "Masala Chai": { "price": 30, "category": "Hot Beverages", "isVeg": true, "totalSales": 245, "averageRating": 4.6 },
+                "Adrak Chai": { "price": 35, "category": "Hot Beverages", "isVeg": true, "totalSales": 212, "averageRating": 4.5 },
+                "Kulhad Chai": { "price": 45, "category": "Hot Beverages", "isVeg": true, "totalSales": 187, "averageRating": 4.7 },
+                "Samosa": { "price": 25, "category": "Snacks", "isVeg": true, "totalSales": 198, "averageRating": 4.4 },
+                "Paneer Pakora": { "price": 90, "category": "Snacks", "isVeg": true, "totalSales": 103, "averageRating": 4.3 },
+                "Elaichi Chai": { "price": 35, "category": "Hot Beverages", "isVeg": true, "totalSales": 176, "averageRating": 4.5 },
+                "Lemon Tea": { "price": 30, "category": "Hot Beverages", "isVeg": true, "totalSales": 154, "averageRating": 4.3 },
+                "Bread Pakora": { "price": 40, "category": "Snacks", "isVeg": true, "totalSales": 189, "averageRating": 4.4 },
+                "Veg Maggi": { "price": 50, "category": "Snacks", "isVeg": true, "totalSales": 221, "averageRating": 4.5 },
+                "Masala Maggi": { "price": 60, "category": "Snacks", "isVeg": true, "totalSales": 207, "averageRating": 4.6 },
+                "Bun Samosa": { "price": 45, "category": "Snacks", "isVeg": true, "totalSales": 138, "averageRating": 4.3 },
+                "Poha": { "price": 40, "category": "Snacks", "isVeg": true, "totalSales": 126, "averageRating": 4.4 }
             }
         },
         {
             "id": "haveli",
             "name": "The Haveli",
             "menu": {
-                "Paneer Butter Masala": {
-                    "price": 220,
-                    "category": "Main Course",
-                    "isVeg": true,
-                    "totalSales": 112,
-                    "averageRating": 4.5
-                },
-                "Dal Makhani": {
-                    "price": 190,
-                    "category": "Main Course",
-                    "isVeg": true,
-                    "totalSales": 126,
-                    "averageRating": 4.6
-                },
-                "Butter Naan": {
-                    "price": 45,
-                    "category": "Breads",
-                    "isVeg": true,
-                    "totalSales": 205,
-                    "averageRating": 4.4
-                },
-                "Veg Biryani": {
-                    "price": 180,
-                    "category": "Rice",
-                    "isVeg": true,
-                    "totalSales": 97,
-                    "averageRating": 4.3
-                },
-                "Chicken Biryani": {
-                    "price": 240,
-                    "category": "Rice",
-                    "isVeg": false,
-                    "totalSales": 89,
-                    "averageRating": 4.4
-                }
+                "Paneer Butter Masala": { "price": 220, "category": "Main Course", "isVeg": true, "totalSales": 112, "averageRating": 4.5 },
+                "Dal Makhani": { "price": 190, "category": "Main Course", "isVeg": true, "totalSales": 126, "averageRating": 4.6 },
+                "Butter Naan": { "price": 45, "category": "Breads", "isVeg": true, "totalSales": 205, "averageRating": 4.4 },
+                "Veg Biryani": { "price": 180, "category": "Rice", "isVeg": true, "totalSales": 97, "averageRating": 4.3 },
+                "Chicken Biryani": { "price": 240, "category": "Rice", "isVeg": false, "totalSales": 89, "averageRating": 4.4 },
+                "Shahi Paneer": { "price": 230, "category": "Main Course", "isVeg": true, "totalSales": 101, "averageRating": 4.5 },
+                "Kadai Paneer": { "price": 220, "category": "Main Course", "isVeg": true, "totalSales": 108, "averageRating": 4.5 },
+                "Butter Chicken": { "price": 280, "category": "Main Course", "isVeg": false, "totalSales": 94, "averageRating": 4.6 },
+                "Garlic Naan": { "price": 60, "category": "Breads", "isVeg": true, "totalSales": 178, "averageRating": 4.5 },
+                "Tandoori Roti": { "price": 25, "category": "Breads", "isVeg": true, "totalSales": 196, "averageRating": 4.3 },
+                "Jeera Rice": { "price": 110, "category": "Rice", "isVeg": true, "totalSales": 132, "averageRating": 4.3 },
+                "Gulab Jamun": { "price": 60, "category": "Desserts", "isVeg": true, "totalSales": 143, "averageRating": 4.6 }
             }
         },
         {
             "id": "wow-momos",
             "name": "Wow-momos",
             "menu": {
-                "Steamed Veg Momos": {
-                    "price": 90,
-                    "category": "Momos",
-                    "isVeg": true,
-                    "totalSales": 198,
-                    "averageRating": 4.4
-                },
-                "Paneer Momos": {
-                    "price": 120,
-                    "category": "Momos",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.5
-                },
-                "Fried Veg Momos": {
-                    "price": 110,
-                    "category": "Momos",
-                    "isVeg": true,
-                    "totalSales": 156,
-                    "averageRating": 4.3
-                },
-                "Chicken Momos": {
-                    "price": 140,
-                    "category": "Momos",
-                    "isVeg": false,
-                    "totalSales": 128,
-                    "averageRating": 4.5
-                },
-                "Kurkure Momos": {
-                    "price": 150,
-                    "category": "Momos",
-                    "isVeg": true,
-                    "totalSales": 117,
-                    "averageRating": 4.6
-                }
+                "Steamed Veg Momos": { "price": 90, "category": "Momos", "isVeg": true, "totalSales": 198, "averageRating": 4.4 },
+                "Paneer Momos": { "price": 120, "category": "Momos", "isVeg": true, "totalSales": 143, "averageRating": 4.5 },
+                "Fried Veg Momos": { "price": 110, "category": "Momos", "isVeg": true, "totalSales": 156, "averageRating": 4.3 },
+                "Chicken Momos": { "price": 140, "category": "Momos", "isVeg": false, "totalSales": 128, "averageRating": 4.5 },
+                "Kurkure Momos": { "price": 150, "category": "Momos", "isVeg": true, "totalSales": 117, "averageRating": 4.6 },
+                "Tandoori Momos": { "price": 160, "category": "Momos", "isVeg": true, "totalSales": 134, "averageRating": 4.6 },
+                "Cheese Corn Momos": { "price": 140, "category": "Momos", "isVeg": true, "totalSales": 109, "averageRating": 4.5 },
+                "Afghani Momos": { "price": 170, "category": "Momos", "isVeg": true, "totalSales": 96, "averageRating": 4.5 },
+                "Chicken Tandoori Momos": { "price": 180, "category": "Momos", "isVeg": false, "totalSales": 101, "averageRating": 4.6 },
+                "Momo Platter": { "price": 250, "category": "Combos", "isVeg": true, "totalSales": 72, "averageRating": 4.6 },
+                "Spicy Schezwan Momos": { "price": 130, "category": "Momos", "isVeg": true, "totalSales": 118, "averageRating": 4.4 },
+                "Veg Spring Roll": { "price": 100, "category": "Snacks", "isVeg": true, "totalSales": 88, "averageRating": 4.3 }
             }
         },
         {
             "id": "square-1",
             "name": "Square 1",
             "menu": {
-                "Veg Pizza": {
-                    "price": 180,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 155,
-                    "averageRating": 4.3
-                },
-                "Paneer Tikka Pizza": {
-                    "price": 230,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 132,
-                    "averageRating": 4.5
-                },
-                "Veg Hakka Noodles": {
-                    "price": 140,
-                    "category": "Chinese",
-                    "isVeg": true,
-                    "totalSales": 114,
-                    "averageRating": 4.2
-                },
-                "Chole Kulcha": {
-                    "price": 110,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 167,
-                    "averageRating": 4.4
-                },
-                "Mango Shake": {
-                    "price": 90,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 93,
-                    "averageRating": 4.3
-                }
+                "Veg Pizza": { "price": 180, "category": "Pizza", "isVeg": true, "totalSales": 155, "averageRating": 4.3 },
+                "Paneer Tikka Pizza": { "price": 230, "category": "Pizza", "isVeg": true, "totalSales": 132, "averageRating": 4.5 },
+                "Veg Hakka Noodles": { "price": 140, "category": "Chinese", "isVeg": true, "totalSales": 114, "averageRating": 4.2 },
+                "Chole Kulcha": { "price": 110, "category": "North Indian", "isVeg": true, "totalSales": 167, "averageRating": 4.4 },
+                "Mango Shake": { "price": 90, "category": "Shakes", "isVeg": true, "totalSales": 93, "averageRating": 4.3 },
+                "Cheese Burst Pizza": { "price": 260, "category": "Pizza", "isVeg": true, "totalSales": 108, "averageRating": 4.5 },
+                "Veg Manchurian": { "price": 150, "category": "Chinese", "isVeg": true, "totalSales": 97, "averageRating": 4.3 },
+                "Schezwan Noodles": { "price": 150, "category": "Chinese", "isVeg": true, "totalSales": 121, "averageRating": 4.4 },
+                "Amritsari Chole": { "price": 120, "category": "North Indian", "isVeg": true, "totalSales": 134, "averageRating": 4.4 },
+                "Chocolate Shake": { "price": 110, "category": "Shakes", "isVeg": true, "totalSales": 88, "averageRating": 4.4 },
+                "Garlic Breadsticks": { "price": 120, "category": "Sides", "isVeg": true, "totalSales": 142, "averageRating": 4.5 },
+                "Veg Fried Rice": { "price": 130, "category": "Chinese", "isVeg": true, "totalSales": 106, "averageRating": 4.2 }
             }
         },
         {
             "id": "dominos",
             "name": "Domino's",
             "menu": {
-                "Margherita Pizza": {
-                    "price": 99,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 230,
-                    "averageRating": 4.4
-                },
-                "Farmhouse Pizza": {
-                    "price": 249,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 154,
-                    "averageRating": 4.5
-                },
-                "Garlic Bread": {
-                    "price": 109,
-                    "category": "Sides",
-                    "isVeg": true,
-                    "totalSales": 178,
-                    "averageRating": 4.3
-                },
-                "Peppy Paneer Pizza": {
-                    "price": 229,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 121,
-                    "averageRating": 4.4
-                }
+                "Margherita Pizza": { "price": 99, "category": "Pizza", "isVeg": true, "totalSales": 230, "averageRating": 4.4 },
+                "Farmhouse Pizza": { "price": 249, "category": "Pizza", "isVeg": true, "totalSales": 154, "averageRating": 4.5 },
+                "Garlic Bread": { "price": 109, "category": "Sides", "isVeg": true, "totalSales": 178, "averageRating": 4.3 },
+                "Peppy Paneer Pizza": { "price": 229, "category": "Pizza", "isVeg": true, "totalSales": 121, "averageRating": 4.4 },
+                "Cheese Burst Pizza": { "price": 279, "category": "Pizza", "isVeg": true, "totalSales": 143, "averageRating": 4.6 },
+                "Veg Extravaganza Pizza": { "price": 299, "category": "Pizza", "isVeg": true, "totalSales": 112, "averageRating": 4.5 },
+                "Chicken Dominator Pizza": { "price": 349, "category": "Pizza", "isVeg": false, "totalSales": 98, "averageRating": 4.6 },
+                "Stuffed Garlic Bread": { "price": 149, "category": "Sides", "isVeg": true, "totalSales": 156, "averageRating": 4.5 },
+                "Choco Lava Cake": { "price": 99, "category": "Desserts", "isVeg": true, "totalSales": 187, "averageRating": 4.7 },
+                "Taco Mexicana Veg": { "price": 129, "category": "Snacks", "isVeg": true, "totalSales": 101, "averageRating": 4.4 },
+                "Pasta Italiano": { "price": 189, "category": "Pasta", "isVeg": true, "totalSales": 89, "averageRating": 4.3 },
+                "Cold Drink": { "price": 60, "category": "Cold Beverages", "isVeg": true, "totalSales": 176, "averageRating": 4.1 }
             }
         },
         {
             "id": "keventers",
             "name": "Keventers",
             "menu": {
-                "Classic Vanilla Shake": {
-                    "price": 149,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 120,
-                    "averageRating": 4.3
-                },
-                "Oreo Shake": {
-                    "price": 179,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.6
-                },
-                "Mango Shake": {
-                    "price": 159,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 98,
-                    "averageRating": 4.4
-                }
+                "Classic Vanilla Shake": { "price": 149, "category": "Shakes", "isVeg": true, "totalSales": 120, "averageRating": 4.3 },
+                "Oreo Shake": { "price": 179, "category": "Shakes", "isVeg": true, "totalSales": 143, "averageRating": 4.6 },
+                "Mango Shake": { "price": 159, "category": "Shakes", "isVeg": true, "totalSales": 98, "averageRating": 4.4 },
+                "Chocolate Shake": { "price": 169, "category": "Shakes", "isVeg": true, "totalSales": 134, "averageRating": 4.6 },
+                "Strawberry Shake": { "price": 159, "category": "Shakes", "isVeg": true, "totalSales": 106, "averageRating": 4.4 },
+                "Kitkat Shake": { "price": 189, "category": "Shakes", "isVeg": true, "totalSales": 118, "averageRating": 4.6 },
+                "Butterscotch Shake": { "price": 169, "category": "Shakes", "isVeg": true, "totalSales": 92, "averageRating": 4.5 },
+                "Nutella Shake": { "price": 199, "category": "Shakes", "isVeg": true, "totalSales": 101, "averageRating": 4.7 },
+                "Cold Coffee Shake": { "price": 159, "category": "Shakes", "isVeg": true, "totalSales": 113, "averageRating": 4.5 },
+                "Brownie Shake": { "price": 189, "category": "Shakes", "isVeg": true, "totalSales": 87, "averageRating": 4.6 }
             }
         },
         {
             "id": "speedy-chow",
             "name": "Speedy Chow",
             "menu": {
-                "Veg Hakka Noodles": {
-                    "price": 120,
-                    "category": "Chinese",
-                    "isVeg": true,
-                    "totalSales": 135,
-                    "averageRating": 4.2
-                },
-                "Chilli Paneer": {
-                    "price": 160,
-                    "category": "Chinese",
-                    "isVeg": true,
-                    "totalSales": 91,
-                    "averageRating": 4.3
-                },
-                "Fried Rice": {
-                    "price": 130,
-                    "category": "Chinese",
-                    "isVeg": true,
-                    "totalSales": 114,
-                    "averageRating": 4.1
-                }
+                "Veg Hakka Noodles": { "price": 120, "category": "Chinese", "isVeg": true, "totalSales": 135, "averageRating": 4.2 },
+                "Chilli Paneer": { "price": 160, "category": "Chinese", "isVeg": true, "totalSales": 91, "averageRating": 4.3 },
+                "Fried Rice": { "price": 130, "category": "Chinese", "isVeg": true, "totalSales": 114, "averageRating": 4.1 },
+                "Schezwan Fried Rice": { "price": 140, "category": "Chinese", "isVeg": true, "totalSales": 123, "averageRating": 4.3 },
+                "Veg Manchurian": { "price": 150, "category": "Chinese", "isVeg": true, "totalSales": 108, "averageRating": 4.3 },
+                "Chilli Chicken": { "price": 180, "category": "Chinese", "isVeg": false, "totalSales": 96, "averageRating": 4.4 },
+                "Chicken Hakka Noodles": { "price": 160, "category": "Chinese", "isVeg": false, "totalSales": 89, "averageRating": 4.3 },
+                "Honey Chilli Potato": { "price": 130, "category": "Chinese", "isVeg": true, "totalSales": 147, "averageRating": 4.5 },
+                "Spring Roll": { "price": 100, "category": "Snacks", "isVeg": true, "totalSales": 102, "averageRating": 4.2 },
+                "Veg Soup": { "price": 80, "category": "Soups", "isVeg": true, "totalSales": 78, "averageRating": 4.1 },
+                "Hot & Sour Soup": { "price": 90, "category": "Soups", "isVeg": true, "totalSales": 84, "averageRating": 4.2 }
             }
         },
         {
             "id": "venkys",
             "name": "Venky's",
             "menu": {
-                "Chicken Popcorn": {
-                    "price": 130,
-                    "category": "Snacks",
-                    "isVeg": false,
-                    "totalSales": 132,
-                    "averageRating": 4.3
-                },
-                "Chicken Nuggets": {
-                    "price": 150,
-                    "category": "Snacks",
-                    "isVeg": false,
-                    "totalSales": 107,
-                    "averageRating": 4.2
-                },
-                "Veg Patty": {
-                    "price": 60,
-                    "category": "Snacks",
-                    "isVeg": true,
-                    "totalSales": 88,
-                    "averageRating": 4.0
-                }
+                "Chicken Popcorn": { "price": 130, "category": "Snacks", "isVeg": false, "totalSales": 132, "averageRating": 4.3 },
+                "Chicken Nuggets": { "price": 150, "category": "Snacks", "isVeg": false, "totalSales": 107, "averageRating": 4.2 },
+                "Veg Patty": { "price": 60, "category": "Snacks", "isVeg": true, "totalSales": 88, "averageRating": 4.0 },
+                "Chicken Wings": { "price": 180, "category": "Snacks", "isVeg": false, "totalSales": 114, "averageRating": 4.4 },
+                "Chicken Strips": { "price": 170, "category": "Snacks", "isVeg": false, "totalSales": 98, "averageRating": 4.3 },
+                "Chicken Sausage": { "price": 90, "category": "Snacks", "isVeg": false, "totalSales": 121, "averageRating": 4.2 },
+                "Chicken Seekh Kebab": { "price": 160, "category": "Snacks", "isVeg": false, "totalSales": 93, "averageRating": 4.4 },
+                "Fish Fingers": { "price": 190, "category": "Snacks", "isVeg": false, "totalSales": 76, "averageRating": 4.3 },
+                "Veg Cutlet": { "price": 70, "category": "Snacks", "isVeg": true, "totalSales": 85, "averageRating": 4.1 },
+                "Peri Peri Chicken Popcorn": { "price": 150, "category": "Snacks", "isVeg": false, "totalSales": 104, "averageRating": 4.4 }
             }
         },
         {
             "id": "lapinoz-pizza",
             "name": "La Pino'z Pizza",
             "menu": {
-                "Cheese Pizza": {
-                    "price": 149,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 141,
-                    "averageRating": 4.3
-                },
-                "Farm Villa Pizza": {
-                    "price": 249,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 108,
-                    "averageRating": 4.5
-                },
-                "Paneer Tikka Pizza": {
-                    "price": 269,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 96,
-                    "averageRating": 4.4
-                }
+                "Cheese Pizza": { "price": 149, "category": "Pizza", "isVeg": true, "totalSales": 141, "averageRating": 4.3 },
+                "Farm Villa Pizza": { "price": 249, "category": "Pizza", "isVeg": true, "totalSales": 108, "averageRating": 4.5 },
+                "Paneer Tikka Pizza": { "price": 269, "category": "Pizza", "isVeg": true, "totalSales": 96, "averageRating": 4.4 },
+                "Margherita Pizza": { "price": 129, "category": "Pizza", "isVeg": true, "totalSales": 162, "averageRating": 4.4 },
+                "Makhani Paneer Pizza": { "price": 279, "category": "Pizza", "isVeg": true, "totalSales": 89, "averageRating": 4.5 },
+                "Peri Peri Paneer Pizza": { "price": 269, "category": "Pizza", "isVeg": true, "totalSales": 97, "averageRating": 4.5 },
+                "Garlic Breadsticks": { "price": 129, "category": "Sides", "isVeg": true, "totalSales": 134, "averageRating": 4.4 },
+                "White Sauce Pasta": { "price": 199, "category": "Pasta", "isVeg": true, "totalSales": 101, "averageRating": 4.3 },
+                "Red Sauce Pasta": { "price": 189, "category": "Pasta", "isVeg": true, "totalSales": 93, "averageRating": 4.3 },
+                "Choco Lava Cake": { "price": 99, "category": "Desserts", "isVeg": true, "totalSales": 126, "averageRating": 4.6 },
+                "Cheese Garlic Bread": { "price": 159, "category": "Sides", "isVeg": true, "totalSales": 118, "averageRating": 4.5 }
             }
         },
         {
             "id": "biryani",
             "name": "Biryani",
             "menu": {
-                "Veg Biryani": {
-                    "price": 150,
-                    "category": "Rice",
-                    "isVeg": true,
-                    "totalSales": 123,
-                    "averageRating": 4.2
-                },
-                "Paneer Biryani": {
-                    "price": 180,
-                    "category": "Rice",
-                    "isVeg": true,
-                    "totalSales": 89,
-                    "averageRating": 4.3
-                },
-                "Chicken Biryani": {
-                    "price": 210,
-                    "category": "Rice",
-                    "isVeg": false,
-                    "totalSales": 114,
-                    "averageRating": 4.5
-                }
+                "Veg Biryani": { "price": 150, "category": "Rice", "isVeg": true, "totalSales": 123, "averageRating": 4.2 },
+                "Paneer Biryani": { "price": 180, "category": "Rice", "isVeg": true, "totalSales": 89, "averageRating": 4.3 },
+                "Chicken Biryani": { "price": 210, "category": "Rice", "isVeg": false, "totalSales": 114, "averageRating": 4.5 },
+                "Hyderabadi Chicken Biryani": { "price": 240, "category": "Rice", "isVeg": false, "totalSales": 101, "averageRating": 4.6 },
+                "Egg Biryani": { "price": 160, "category": "Rice", "isVeg": false, "totalSales": 96, "averageRating": 4.3 },
+                "Mutton Biryani": { "price": 280, "category": "Rice", "isVeg": false, "totalSales": 78, "averageRating": 4.6 },
+                "Veg Dum Biryani": { "price": 170, "category": "Rice", "isVeg": true, "totalSales": 92, "averageRating": 4.3 },
+                "Boondi Raita": { "price": 40, "category": "Sides", "isVeg": true, "totalSales": 138, "averageRating": 4.2 },
+                "Mirchi Ka Salan": { "price": 50, "category": "Sides", "isVeg": true, "totalSales": 83, "averageRating": 4.3 },
+                "Chicken 65": { "price": 180, "category": "Snacks", "isVeg": false, "totalSales": 107, "averageRating": 4.5 }
             }
         },
         {
             "id": "healthy-wave",
             "name": "The Healthy Wave",
             "menu": {
-                "Sprout Salad": {
-                    "price": 110,
-                    "category": "Healthy Meals",
-                    "isVeg": true,
-                    "totalSales": 73,
-                    "averageRating": 4.3
-                },
-                "Paneer Wrap": {
-                    "price": 140,
-                    "category": "Healthy Meals",
-                    "isVeg": true,
-                    "totalSales": 91,
-                    "averageRating": 4.4
-                },
-                "Fruit Bowl": {
-                    "price": 100,
-                    "category": "Healthy Meals",
-                    "isVeg": true,
-                    "totalSales": 82,
-                    "averageRating": 4.5
-                }
+                "Sprout Salad": { "price": 110, "category": "Healthy Meals", "isVeg": true, "totalSales": 73, "averageRating": 4.3 },
+                "Paneer Wrap": { "price": 140, "category": "Healthy Meals", "isVeg": true, "totalSales": 91, "averageRating": 4.4 },
+                "Fruit Bowl": { "price": 100, "category": "Healthy Meals", "isVeg": true, "totalSales": 82, "averageRating": 4.5 },
+                "Grilled Veg Salad": { "price": 130, "category": "Salads", "isVeg": true, "totalSales": 69, "averageRating": 4.3 },
+                "Quinoa Bowl": { "price": 160, "category": "Healthy Meals", "isVeg": true, "totalSales": 58, "averageRating": 4.4 },
+                "Oats Smoothie": { "price": 120, "category": "Smoothies", "isVeg": true, "totalSales": 76, "averageRating": 4.4 },
+                "Banana Peanut Smoothie": { "price": 130, "category": "Smoothies", "isVeg": true, "totalSales": 64, "averageRating": 4.5 },
+                "Grilled Chicken Salad": { "price": 180, "category": "Salads", "isVeg": false, "totalSales": 71, "averageRating": 4.5 },
+                "Hummus & Pita": { "price": 140, "category": "Healthy Meals", "isVeg": true, "totalSales": 55, "averageRating": 4.3 },
+                "Detox Green Juice": { "price": 100, "category": "Cold Beverages", "isVeg": true, "totalSales": 68, "averageRating": 4.4 }
             }
         },
         {
             "id": "chai-nagri",
             "name": "Chai Nagri",
             "menu": {
-                "Masala Chai": {
-                    "price": 25,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 166,
-                    "averageRating": 4.5
-                },
-                "Ginger Tea": {
-                    "price": 30,
-                    "category": "Hot Beverages",
-                    "isVeg": true,
-                    "totalSales": 143,
-                    "averageRating": 4.4
-                },
-                "Bun Maska": {
-                    "price": 45,
-                    "category": "Snacks",
-                    "isVeg": true,
-                    "totalSales": 102,
-                    "averageRating": 4.3
-                }
+                "Masala Chai": { "price": 25, "category": "Hot Beverages", "isVeg": true, "totalSales": 166, "averageRating": 4.5 },
+                "Ginger Tea": { "price": 30, "category": "Hot Beverages", "isVeg": true, "totalSales": 143, "averageRating": 4.4 },
+                "Bun Maska": { "price": 45, "category": "Snacks", "isVeg": true, "totalSales": 102, "averageRating": 4.3 },
+                "Kulhad Chai": { "price": 40, "category": "Hot Beverages", "isVeg": true, "totalSales": 158, "averageRating": 4.6 },
+                "Green Tea": { "price": 35, "category": "Hot Beverages", "isVeg": true, "totalSales": 97, "averageRating": 4.3 },
+                "Maggi": { "price": 50, "category": "Snacks", "isVeg": true, "totalSales": 189, "averageRating": 4.5 },
+                "Veg Sandwich": { "price": 60, "category": "Snacks", "isVeg": true, "totalSales": 114, "averageRating": 4.2 },
+                "Aloo Samosa": { "price": 20, "category": "Snacks", "isVeg": true, "totalSales": 176, "averageRating": 4.4 },
+                "Cold Coffee": { "price": 80, "category": "Cold Beverages", "isVeg": true, "totalSales": 101, "averageRating": 4.3 },
+                "Bread Pakora": { "price": 35, "category": "Snacks", "isVeg": true, "totalSales": 133, "averageRating": 4.4 }
             }
         },
         {
             "id": "sip-stop",
             "name": "Sip Stop",
             "menu": {
-                "Lemon Iced Tea": {
-                    "price": 70,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 112,
-                    "averageRating": 4.4
-                },
-                "Blue Lagoon": {
-                    "price": 90,
-                    "category": "Mocktails",
-                    "isVeg": true,
-                    "totalSales": 98,
-                    "averageRating": 4.3
-                },
-                "Watermelon Cooler": {
-                    "price": 85,
-                    "category": "Mocktails",
-                    "isVeg": true,
-                    "totalSales": 87,
-                    "averageRating": 4.5
-                }
+                "Lemon Iced Tea": { "price": 70, "category": "Cold Beverages", "isVeg": true, "totalSales": 112, "averageRating": 4.4 },
+                "Blue Lagoon": { "price": 90, "category": "Mocktails", "isVeg": true, "totalSales": 98, "averageRating": 4.3 },
+                "Watermelon Cooler": { "price": 85, "category": "Mocktails", "isVeg": true, "totalSales": 87, "averageRating": 4.5 },
+                "Virgin Mojito": { "price": 90, "category": "Mocktails", "isVeg": true, "totalSales": 121, "averageRating": 4.5 },
+                "Peach Iced Tea": { "price": 80, "category": "Cold Beverages", "isVeg": true, "totalSales": 94, "averageRating": 4.4 },
+                "Green Apple Mocktail": { "price": 95, "category": "Mocktails", "isVeg": true, "totalSales": 83, "averageRating": 4.4 },
+                "Fresh Lime Soda": { "price": 60, "category": "Cold Beverages", "isVeg": true, "totalSales": 138, "averageRating": 4.3 },
+                "Orange Cooler": { "price": 85, "category": "Mocktails", "isVeg": true, "totalSales": 76, "averageRating": 4.3 },
+                "Masala Soda": { "price": 50, "category": "Cold Beverages", "isVeg": true, "totalSales": 109, "averageRating": 4.2 },
+                "Cranberry Fizz": { "price": 100, "category": "Mocktails", "isVeg": true, "totalSales": 67, "averageRating": 4.4 }
             }
         },
         {
             "id": "cakier",
             "name": "Cakier",
             "menu": {
-                "Chocolate Pastry": {
-                    "price": 90,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 132,
-                    "averageRating": 4.5
-                },
-                "Red Velvet Pastry": {
-                    "price": 110,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 104,
-                    "averageRating": 4.6
-                },
-                "Chocolate Truffle Cake": {
-                    "price": 650,
-                    "category": "Cakes",
-                    "isVeg": true,
-                    "totalSales": 41,
-                    "averageRating": 4.7
-                }
+                "Chocolate Pastry": { "price": 90, "category": "Desserts", "isVeg": true, "totalSales": 132, "averageRating": 4.5 },
+                "Red Velvet Pastry": { "price": 110, "category": "Desserts", "isVeg": true, "totalSales": 104, "averageRating": 4.6 },
+                "Chocolate Truffle Cake": { "price": 650, "category": "Cakes", "isVeg": true, "totalSales": 41, "averageRating": 4.7 },
+                "Black Forest Pastry": { "price": 100, "category": "Desserts", "isVeg": true, "totalSales": 118, "averageRating": 4.5 },
+                "Pineapple Pastry": { "price": 90, "category": "Desserts", "isVeg": true, "totalSales": 97, "averageRating": 4.4 },
+                "Butterscotch Pastry": { "price": 100, "category": "Desserts", "isVeg": true, "totalSales": 89, "averageRating": 4.5 },
+                "Blueberry Cheesecake": { "price": 160, "category": "Desserts", "isVeg": true, "totalSales": 72, "averageRating": 4.7 },
+                "Red Velvet Cake": { "price": 700, "category": "Cakes", "isVeg": true, "totalSales": 38, "averageRating": 4.7 },
+                "Vanilla Cupcake": { "price": 60, "category": "Desserts", "isVeg": true, "totalSales": 124, "averageRating": 4.3 },
+                "Choco Chip Cookie": { "price": 50, "category": "Desserts", "isVeg": true, "totalSales": 141, "averageRating": 4.4 }
             }
         },
         {
             "id": "panjaab-13",
             "name": "Panjaab 13",
             "menu": {
-                "Amritsari Kulcha": {
-                    "price": 120,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 126,
-                    "averageRating": 4.5
-                },
-                "Chole Kulche": {
-                    "price": 100,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 145,
-                    "averageRating": 4.4
-                },
-                "Lassi": {
-                    "price": 60,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 118,
-                    "averageRating": 4.6
-                }
+                "Amritsari Kulcha": { "price": 120, "category": "North Indian", "isVeg": true, "totalSales": 126, "averageRating": 4.5 },
+                "Chole Kulche": { "price": 100, "category": "North Indian", "isVeg": true, "totalSales": 145, "averageRating": 4.4 },
+                "Lassi": { "price": 60, "category": "Cold Beverages", "isVeg": true, "totalSales": 118, "averageRating": 4.6 },
+                "Paneer Kulcha": { "price": 140, "category": "North Indian", "isVeg": true, "totalSales": 97, "averageRating": 4.5 },
+                "Aloo Kulcha": { "price": 100, "category": "North Indian", "isVeg": true, "totalSales": 108, "averageRating": 4.4 },
+                "Sarson Ka Saag": { "price": 160, "category": "Main Course", "isVeg": true, "totalSales": 83, "averageRating": 4.5 },
+                "Makki Di Roti": { "price": 40, "category": "Breads", "isVeg": true, "totalSales": 112, "averageRating": 4.4 },
+                "Dal Makhani": { "price": 170, "category": "Main Course", "isVeg": true, "totalSales": 94, "averageRating": 4.5 },
+                "Punjabi Thali": { "price": 220, "category": "Thali", "isVeg": true, "totalSales": 69, "averageRating": 4.6 },
+                "Sweet Lassi": { "price": 70, "category": "Cold Beverages", "isVeg": true, "totalSales": 101, "averageRating": 4.6 }
             }
         },
         {
             "id": "south-circle",
             "name": "The South Circle",
             "menu": {
-                "Masala Dosa": {
-                    "price": 100,
-                    "category": "South Indian",
-                    "isVeg": true,
-                    "totalSales": 154,
-                    "averageRating": 4.5
-                },
-                "Idli Sambhar": {
-                    "price": 70,
-                    "category": "South Indian",
-                    "isVeg": true,
-                    "totalSales": 122,
-                    "averageRating": 4.3
-                },
-                "Veg Uttapam": {
-                    "price": 110,
-                    "category": "South Indian",
-                    "isVeg": true,
-                    "totalSales": 83,
-                    "averageRating": 4.2
-                }
+                "Masala Dosa": { "price": 100, "category": "South Indian", "isVeg": true, "totalSales": 154, "averageRating": 4.5 },
+                "Idli Sambhar": { "price": 70, "category": "South Indian", "isVeg": true, "totalSales": 122, "averageRating": 4.3 },
+                "Veg Uttapam": { "price": 110, "category": "South Indian", "isVeg": true, "totalSales": 83, "averageRating": 4.2 },
+                "Plain Dosa": { "price": 80, "category": "South Indian", "isVeg": true, "totalSales": 118, "averageRating": 4.3 },
+                "Rava Dosa": { "price": 110, "category": "South Indian", "isVeg": true, "totalSales": 96, "averageRating": 4.4 },
+                "Mysore Masala Dosa": { "price": 120, "category": "South Indian", "isVeg": true, "totalSales": 109, "averageRating": 4.5 },
+                "Medu Vada": { "price": 60, "category": "South Indian", "isVeg": true, "totalSales": 101, "averageRating": 4.3 },
+                "Onion Uttapam": { "price": 110, "category": "South Indian", "isVeg": true, "totalSales": 78, "averageRating": 4.3 },
+                "Filter Coffee": { "price": 50, "category": "Hot Beverages", "isVeg": true, "totalSales": 143, "averageRating": 4.5 },
+                "Curd Rice": { "price": 90, "category": "Rice", "isVeg": true, "totalSales": 72, "averageRating": 4.2 }
             }
         },
         {
             "id": "house-of-kulcha",
             "name": "House of Kulcha",
             "menu": {
-                "Aloo Kulcha": {
-                    "price": 90,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 113,
-                    "averageRating": 4.3
-                },
-                "Paneer Kulcha": {
-                    "price": 130,
-                    "category": "North Indian",
-                    "isVeg": true,
-                    "totalSales": 96,
-                    "averageRating": 4.5
-                },
-                "Chole Kulcha Combo": {
-                    "price": 150,
-                    "category": "Combos",
-                    "isVeg": true,
-                    "totalSales": 105,
-                    "averageRating": 4.4
-                }
+                "Aloo Kulcha": { "price": 90, "category": "North Indian", "isVeg": true, "totalSales": 113, "averageRating": 4.3 },
+                "Paneer Kulcha": { "price": 130, "category": "North Indian", "isVeg": true, "totalSales": 96, "averageRating": 4.5 },
+                "Chole Kulcha Combo": { "price": 150, "category": "Combos", "isVeg": true, "totalSales": 105, "averageRating": 4.4 },
+                "Onion Kulcha": { "price": 100, "category": "North Indian", "isVeg": true, "totalSales": 88, "averageRating": 4.3 },
+                "Mixed Kulcha": { "price": 120, "category": "North Indian", "isVeg": true, "totalSales": 79, "averageRating": 4.4 },
+                "Amritsari Kulcha": { "price": 130, "category": "North Indian", "isVeg": true, "totalSales": 101, "averageRating": 4.5 },
+                "Paneer Kulcha Combo": { "price": 170, "category": "Combos", "isVeg": true, "totalSales": 83, "averageRating": 4.5 },
+                "Lassi": { "price": 60, "category": "Cold Beverages", "isVeg": true, "totalSales": 94, "averageRating": 4.5 },
+                "Chana Masala": { "price": 90, "category": "North Indian", "isVeg": true, "totalSales": 76, "averageRating": 4.3 },
+                "Masala Chaas": { "price": 40, "category": "Cold Beverages", "isVeg": true, "totalSales": 102, "averageRating": 4.3 }
             }
         },
         {
             "id": "chaap-grill",
             "name": "Chaap & Grill",
             "menu": {
-                "Malai Chaap": {
-                    "price": 160,
-                    "category": "Tandoori",
-                    "isVeg": true,
-                    "totalSales": 101,
-                    "averageRating": 4.5
-                },
-                "Afghani Chaap": {
-                    "price": 170,
-                    "category": "Tandoori",
-                    "isVeg": true,
-                    "totalSales": 94,
-                    "averageRating": 4.4
-                },
-                "Masala Chaap Roll": {
-                    "price": 120,
-                    "category": "Rolls",
-                    "isVeg": true,
-                    "totalSales": 86,
-                    "averageRating": 4.2
-                }
+                "Malai Chaap": { "price": 160, "category": "Tandoori", "isVeg": true, "totalSales": 101, "averageRating": 4.5 },
+                "Afghani Chaap": { "price": 170, "category": "Tandoori", "isVeg": true, "totalSales": 94, "averageRating": 4.4 },
+                "Masala Chaap Roll": { "price": 120, "category": "Rolls", "isVeg": true, "totalSales": 86, "averageRating": 4.2 },
+                "Tandoori Chaap": { "price": 170, "category": "Tandoori", "isVeg": true, "totalSales": 108, "averageRating": 4.5 },
+                "Achari Chaap": { "price": 170, "category": "Tandoori", "isVeg": true, "totalSales": 83, "averageRating": 4.4 },
+                "Chaap Tikka": { "price": 160, "category": "Tandoori", "isVeg": true, "totalSales": 97, "averageRating": 4.5 },
+                "Malai Chaap Roll": { "price": 130, "category": "Rolls", "isVeg": true, "totalSales": 91, "averageRating": 4.4 },
+                "Afghani Chaap Roll": { "price": 140, "category": "Rolls", "isVeg": true, "totalSales": 78, "averageRating": 4.4 },
+                "Paneer Tikka": { "price": 180, "category": "Tandoori", "isVeg": true, "totalSales": 89, "averageRating": 4.5 },
+                "Mint Chutney Combo": { "price": 30, "category": "Sides", "isVeg": true, "totalSales": 112, "averageRating": 4.2 }
             }
         },
         {
             "id": "indian-chaat-bhandaar",
             "name": "Indian Chaat Bhandaar",
             "menu": {
-                "Aloo Tikki Chaat": {
-                    "price": 70,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 139,
-                    "averageRating": 4.4
-                },
-                "Papdi Chaat": {
-                    "price": 80,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 127,
-                    "averageRating": 4.5
-                },
-                "Golgappe": {
-                    "price": 50,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 181,
-                    "averageRating": 4.6
-                }
+                "Aloo Tikki Chaat": { "price": 70, "category": "Chaat", "isVeg": true, "totalSales": 139, "averageRating": 4.4 },
+                "Papdi Chaat": { "price": 80, "category": "Chaat", "isVeg": true, "totalSales": 127, "averageRating": 4.5 },
+                "Golgappe": { "price": 50, "category": "Chaat", "isVeg": true, "totalSales": 181, "averageRating": 4.6 },
+                "Dahi Bhalla": { "price": 80, "category": "Chaat", "isVeg": true, "totalSales": 104, "averageRating": 4.4 },
+                "Raj Kachori": { "price": 90, "category": "Chaat", "isVeg": true, "totalSales": 92, "averageRating": 4.5 },
+                "Bhel Puri": { "price": 60, "category": "Chaat", "isVeg": true, "totalSales": 118, "averageRating": 4.3 },
+                "Sev Puri": { "price": 70, "category": "Chaat", "isVeg": true, "totalSales": 108, "averageRating": 4.4 },
+                "Samosa Chaat": { "price": 80, "category": "Chaat", "isVeg": true, "totalSales": 134, "averageRating": 4.5 },
+                "Tikki Chole": { "price": 90, "category": "Chaat", "isVeg": true, "totalSales": 97, "averageRating": 4.4 },
+                "Dahi Puri": { "price": 70, "category": "Chaat", "isVeg": true, "totalSales": 101, "averageRating": 4.4 }
             }
         },
         {
             "id": "paratha-corner",
             "name": "Paratha Corner",
             "menu": {
-                "Aloo Paratha": {
-                    "price": 70,
-                    "category": "Parathas",
-                    "isVeg": true,
-                    "totalSales": 148,
-                    "averageRating": 4.4
-                },
-                "Paneer Paratha": {
-                    "price": 110,
-                    "category": "Parathas",
-                    "isVeg": true,
-                    "totalSales": 116,
-                    "averageRating": 4.5
-                },
-                "Mix Paratha": {
-                    "price": 100,
-                    "category": "Parathas",
-                    "isVeg": true,
-                    "totalSales": 89,
-                    "averageRating": 4.3
-                }
+                "Aloo Paratha": { "price": 70, "category": "Parathas", "isVeg": true, "totalSales": 148, "averageRating": 4.4 },
+                "Paneer Paratha": { "price": 110, "category": "Parathas", "isVeg": true, "totalSales": 116, "averageRating": 4.5 },
+                "Mix Paratha": { "price": 100, "category": "Parathas", "isVeg": true, "totalSales": 89, "averageRating": 4.3 },
+                "Gobhi Paratha": { "price": 80, "category": "Parathas", "isVeg": true, "totalSales": 102, "averageRating": 4.4 },
+                "Onion Paratha": { "price": 80, "category": "Parathas", "isVeg": true, "totalSales": 94, "averageRating": 4.3 },
+                "Pyaaz Cheese Paratha": { "price": 120, "category": "Parathas", "isVeg": true, "totalSales": 83, "averageRating": 4.5 },
+                "Methi Paratha": { "price": 80, "category": "Parathas", "isVeg": true, "totalSales": 71, "averageRating": 4.3 },
+                "Egg Paratha": { "price": 100, "category": "Parathas", "isVeg": false, "totalSales": 88, "averageRating": 4.4 },
+                "Lachha Paratha": { "price": 60, "category": "Parathas", "isVeg": true, "totalSales": 109, "averageRating": 4.3 },
+                "Masala Chaas": { "price": 40, "category": "Cold Beverages", "isVeg": true, "totalSales": 118, "averageRating": 4.3 }
             }
         },
         {
             "id": "cremeo",
             "name": "Cremeo",
             "menu": {
-                "Classic Cold Coffee": {
-                    "price": 110,
-                    "category": "Cold Beverages",
-                    "isVeg": true,
-                    "totalSales": 93,
-                    "averageRating": 4.4
-                },
-                "Chocolate Shake": {
-                    "price": 130,
-                    "category": "Shakes",
-                    "isVeg": true,
-                    "totalSales": 88,
-                    "averageRating": 4.5
-                },
-                "Brownie": {
-                    "price": 90,
-                    "category": "Desserts",
-                    "isVeg": true,
-                    "totalSales": 62,
-                    "averageRating": 4.3
-                }
+                "Classic Cold Coffee": { "price": 110, "category": "Cold Beverages", "isVeg": true, "totalSales": 93, "averageRating": 4.4 },
+                "Chocolate Shake": { "price": 130, "category": "Shakes", "isVeg": true, "totalSales": 88, "averageRating": 4.5 },
+                "Brownie": { "price": 90, "category": "Desserts", "isVeg": true, "totalSales": 62, "averageRating": 4.3 },
+                "Oreo Shake": { "price": 140, "category": "Shakes", "isVeg": true, "totalSales": 97, "averageRating": 4.5 },
+                "Kitkat Shake": { "price": 150, "category": "Shakes", "isVeg": true, "totalSales": 84, "averageRating": 4.6 },
+                "Hot Chocolate": { "price": 110, "category": "Hot Beverages", "isVeg": true, "totalSales": 71, "averageRating": 4.4 },
+                "Brownie Sundae": { "price": 160, "category": "Sundaes", "isVeg": true, "totalSales": 69, "averageRating": 4.6 },
+                "Vanilla Shake": { "price": 120, "category": "Shakes", "isVeg": true, "totalSales": 78, "averageRating": 4.3 },
+                "Choco Lava Cake": { "price": 120, "category": "Desserts", "isVeg": true, "totalSales": 83, "averageRating": 4.6 },
+                "Iced Mocha": { "price": 140, "category": "Cold Beverages", "isVeg": true, "totalSales": 66, "averageRating": 4.4 }
             }
         },
         {
             "id": "basil",
             "name": "Basil",
             "menu": {
-                "Margherita Pizza": {
-                    "price": 190,
-                    "category": "Pizza",
-                    "isVeg": true,
-                    "totalSales": 84,
-                    "averageRating": 4.3
-                },
-                "Pesto Pasta": {
-                    "price": 210,
-                    "category": "Pasta",
-                    "isVeg": true,
-                    "totalSales": 72,
-                    "averageRating": 4.4
-                },
-                "Garlic Bread": {
-                    "price": 100,
-                    "category": "Sides",
-                    "isVeg": true,
-                    "totalSales": 91,
-                    "averageRating": 4.2
-                }
+                "Margherita Pizza": { "price": 190, "category": "Pizza", "isVeg": true, "totalSales": 84, "averageRating": 4.3 },
+                "Pesto Pasta": { "price": 210, "category": "Pasta", "isVeg": true, "totalSales": 72, "averageRating": 4.4 },
+                "Garlic Bread": { "price": 100, "category": "Sides", "isVeg": true, "totalSales": 91, "averageRating": 4.2 },
+                "Alfredo Pasta": { "price": 220, "category": "Pasta", "isVeg": true, "totalSales": 79, "averageRating": 4.5 },
+                "Arrabbiata Pasta": { "price": 200, "category": "Pasta", "isVeg": true, "totalSales": 68, "averageRating": 4.3 },
+                "Veg Lasagna": { "price": 240, "category": "Pasta", "isVeg": true, "totalSales": 57, "averageRating": 4.5 },
+                "Mushroom Pizza": { "price": 220, "category": "Pizza", "isVeg": true, "totalSales": 63, "averageRating": 4.4 },
+                "Cheese Garlic Bread": { "price": 140, "category": "Sides", "isVeg": true, "totalSales": 88, "averageRating": 4.5 },
+                "Minestrone Soup": { "price": 110, "category": "Soups", "isVeg": true, "totalSales": 52, "averageRating": 4.3 },
+                "Tiramisu": { "price": 180, "category": "Desserts", "isVeg": true, "totalSales": 49, "averageRating": 4.7 }
             }
         },
         {
             "id": "golzaa",
             "name": "Golzaa",
             "menu": {
-                "Gol Gappe": {
-                    "price": 50,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 121,
-                    "averageRating": 4.5
-                },
-                "Papdi Chaat": {
-                    "price": 80,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 78,
-                    "averageRating": 4.4
-                },
-                "Dahi Bhalla": {
-                    "price": 90,
-                    "category": "Chaat",
-                    "isVeg": true,
-                    "totalSales": 69,
-                    "averageRating": 4.3
-                }
+                "Gol Gappe": { "price": 50, "category": "Chaat", "isVeg": true, "totalSales": 121, "averageRating": 4.5 },
+                "Papdi Chaat": { "price": 80, "category": "Chaat", "isVeg": true, "totalSales": 78, "averageRating": 4.4 },
+                "Dahi Bhalla": { "price": 90, "category": "Chaat", "isVeg": true, "totalSales": 69, "averageRating": 4.3 },
+                "Aloo Tikki": { "price": 60, "category": "Chaat", "isVeg": true, "totalSales": 108, "averageRating": 4.4 },
+                "Bhalla Papdi": { "price": 90, "category": "Chaat", "isVeg": true, "totalSales": 72, "averageRating": 4.4 },
+                "Raj Kachori": { "price": 100, "category": "Chaat", "isVeg": true, "totalSales": 64, "averageRating": 4.5 },
+                "Pani Puri Platter": { "price": 80, "category": "Chaat", "isVeg": true, "totalSales": 97, "averageRating": 4.6 },
+                "Sev Puri": { "price": 70, "category": "Chaat", "isVeg": true, "totalSales": 83, "averageRating": 4.3 },
+                "Bhel Puri": { "price": 60, "category": "Chaat", "isVeg": true, "totalSales": 91, "averageRating": 4.3 },
+                "Masala Chaas": { "price": 40, "category": "Cold Beverages", "isVeg": true, "totalSales": 86, "averageRating": 4.2 }
             }
         }
     ]
