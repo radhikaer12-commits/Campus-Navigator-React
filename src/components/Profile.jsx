@@ -14,7 +14,7 @@ export default function Profile() {
         setAuthError('');
 
         try {
-            const response = await fetch('http://localhost:3000/users');
+            const response = await fetch('https://campus-navigator-react-production.up.railway.app/users');
             if (!response.ok) throw new Error();
 
             const users = await response.json();
@@ -50,7 +50,7 @@ export default function Profile() {
         setAuthError('');
 
         try {
-            const usersResponse = await fetch('http://localhost:3000/users');
+            const usersResponse = await fetch('https://campus-navigator-react-production.up.railway.app/users');
             if (!usersResponse.ok) throw new Error();
             const users = await usersResponse.json();
             const newId = universityId.trim();
@@ -76,7 +76,7 @@ export default function Profile() {
                 profileImage,
                 joinedOn: new Date().toISOString()
             };
-            const response = await fetch('http://localhost:3000/users', {
+            const response = await fetch('https://campus-navigator-react-production.up.railway.app/users', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newUser)

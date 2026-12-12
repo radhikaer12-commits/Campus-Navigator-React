@@ -57,7 +57,7 @@ function FeedbackForm() {
         };
 
         try {
-            const response = await fetch("http://localhost:3000/feedbacks", {
+            const response = await fetch("https://campus-navigator-react-production.up.railway.app/feedbacks", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(feedback)

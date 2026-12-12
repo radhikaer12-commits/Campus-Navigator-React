@@ -46,7 +46,7 @@ export default function Admin() {
     }, []);
 
     useEffect(() => {
-        fetch("https://campus-navigator-react.vercel.app/users")
+        fetch("https://campus-navigator-react-production.up.railway.app/users")
             .then((response) => {
                 if (!response.ok) throw new Error("Could not load users");
                 return response.json();

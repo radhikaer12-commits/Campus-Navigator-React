@@ -151,7 +151,7 @@ export default function MapInformation() {
 
         try {
             const response = await fetch(
-                `http://localhost:3000/locations/${selectedLocation.id}`,
+                `https://campus-navigator-react-production.up.railway.app/locations/${selectedLocation.id}`,
                 {
                     method: "PUT",
                     headers: {
