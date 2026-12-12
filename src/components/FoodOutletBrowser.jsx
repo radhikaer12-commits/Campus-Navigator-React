@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./foodOutletBrowser.css";
 
-const FOOD_API = "http://localhost:3001/foodOutlets";
+const FOOD_API = "https://campus-navigator-react-production.up.railway.app/foodOutlets";
 
 const UCAMPUS_URL = "https://ucampus.in/";
 const SAMPLE_FOOD_IMAGE = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80";

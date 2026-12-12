@@ -4,8 +4,8 @@ import { useAuth } from "../Context/AuthContext";
 import { getProfileStorageKey } from "../utils/profileStorage";
 import "./Events.css";
 
-const EVENTS_API = "http://localhost:3002/events";
-const REGISTRATIONS_API = "http://localhost:3002/registrations";
+const EVENTS_API = "https://campus-navigator-react-production.up.railway.app/events";
+const REGISTRATIONS_API = "https://campus-navigator-react-production.up.railway.app/registerations";
 
 function getRegistrationStatus(event) {
     if (!event.requiresRegistration) {
