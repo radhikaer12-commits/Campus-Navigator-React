@@ -1,4 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import { useAuth } from "./Context/AuthContext";
+import { getProfileStorageKey } from "./utils/profileStorage";
+import { saveNotification } from "./utils/getNotifications";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
 import { Routes, Route } from "react-router-dom"
@@ -32,6 +35,71 @@ const AdminGraphs = lazy(() => import("./components/AdminGraphs"));
 
 
 function App() {
+  const { User } = useAuth();
+
+  useEffect(() => {
+    const applySavedTheme = () => {
+      const darkMode = localStorage.getItem("darkMode") === "true";
+      document.documentElement.setAttribute("data-theme", darkMode ? "dark" : "campus");
+    };
+
+    applySavedTheme();
+    window.addEventListener("storage", applySavedTheme);
+    window.addEventListener("campus-dark-mode-updated", applySavedTheme);
+    return () => {
+      window.removeEventListener("storage", applySavedTheme);
+      window.removeEventListener("campus-dark-mode-updated", applySavedTheme);
+    };
+  }, []);
+
+  useEffect(() => {
+    const remindersKey = getProfileStorageKey("event-reminders", User);
+    const checkReminders = () => {
+      let reminders;
+      try {
+        const saved = JSON.parse(localStorage.getItem(remindersKey) || "[]");
+        reminders = Array.isArray(saved) ? saved : [];
+      } catch {
+        reminders = [];
+      }
+
+      const now = Date.now();
+      const remaining = reminders.filter(reminder => {
+        if (reminder.dueAt > now) return reminder.expiresAt > now;
+        if (reminder.expiresAt <= now) return false;
+
+        const message = reminder.type === "registration-open"
+          ? `Registrations for ${reminder.eventName} are now open.`
+          : `You have ${reminder.eventName} to attend in 30 minutes.`;
+        saveNotification(message, User);
+        if ("Notification" in window && Notification.permission === "granted") {
+          try {
+            new Notification("Campus event reminder", { body: message });
+          } catch {
+            // Keep the in-app notification if browser notifications are unavailable.
+          }
+        }
+        return false;
+      });
+
+      if (remaining.length !== reminders.length) {
+        localStorage.setItem(remindersKey, JSON.stringify(remaining));
+      }
+    };
+
+    checkReminders();
+    const timer = window.setInterval(checkReminders, 15000);
+    const checkOnReturn = () => {
+      if (document.visibilityState === "visible") checkReminders();
+    };
+    window.addEventListener("focus", checkOnReturn);
+    document.addEventListener("visibilitychange", checkOnReturn);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", checkOnReturn);
+      document.removeEventListener("visibilitychange", checkOnReturn);
+    };
+  }, [User]);
 
   return (
     <Routes>

@@ -96,7 +96,7 @@ function Header({
                             } else {
                                 navigate(`/users/${User.id}`)
                             }
-                        }}><i class="fa-solid fa-circle-user"></i></button>
+                        }}><i className="fa-solid fa-circle-user"></i></button>
                 )
 
                 }

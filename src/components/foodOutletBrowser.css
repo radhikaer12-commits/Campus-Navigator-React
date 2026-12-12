@@ -340,6 +340,25 @@
     transform: translateY(-2px);
 }
 
+.menu-item-card[role="button"] {
+    cursor: pointer;
+}
+
+.menu-item-card[role="button"]:focus-visible {
+    outline: none;
+    border-color: var(--text-accent);
+    box-shadow: var(--focus-ring);
+}
+
+.menu-item-image {
+    flex: 0 0 104px;
+    width: 104px;
+    height: 88px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background: var(--surface-hover);
+}
+
 .menu-item-card > div:first-child {
     min-width: 0;
     display: flex;
@@ -371,6 +390,18 @@
     color: var(--text-secondary);
     font-size: 0.85rem;
     line-height: 1.4;
+}
+
+.food-veg-icon {
+    color: #178b55;
+}
+
+.food-nonveg-icon {
+    color: #c43d3d;
+}
+
+.food-rating-icon {
+    color: #e9a218;
 }
 
 .menu-item-action {
@@ -413,6 +444,97 @@
 .order-now-btn:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
+}
+
+.food-order-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgb(15 23 42 / 65%);
+}
+
+.food-order-dialog {
+    position: relative;
+    width: min(100%, 440px);
+    padding: 32px 24px 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-elevated);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+
+.food-order-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.food-order-icon {
+    margin-bottom: 14px;
+    color: var(--text-accent);
+    font-size: 1.8rem;
+}
+
+.food-order-image {
+    display: block;
+    width: min(100%, 300px);
+    height: 180px;
+    margin: 0 auto 18px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    background: var(--surface-hover);
+}
+
+.food-order-dialog h2 {
+    margin: 0 28px 10px;
+    color: var(--heading);
+    font-size: 1.25rem;
+}
+
+.food-order-dialog p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 420px) {
+    .menu-item-image {
+        flex-basis: 82px;
+        width: 82px;
+        height: 78px;
+    }
+
+    .menu-item-card {
+        gap: 10px;
+        padding: 12px;
+    }
+}
+
+.food-order-dialog > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--text-accent);
+    overflow-wrap: anywhere;
+}
+
+.food-order-dialog .order-now-btn {
+    display: flex;
+    width: 100%;
 }
 
 /* Tablet */

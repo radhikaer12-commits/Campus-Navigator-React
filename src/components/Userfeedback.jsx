@@ -119,8 +119,13 @@ function Userfeedback() {
                                 <p>
                                     <strong>App Rating:</strong>{" "}
                                     <span className="admin-rating">
-                                        {"★".repeat(feedback.rating || 0)}
-                                        {"☆".repeat(5 - (feedback.rating || 0))}
+                                        {Array.from({ length: 5 }, (_, index) => (
+                                            <i
+                                                key={index}
+                                                className={`fa-${index < (feedback.rating || 0) ? "solid" : "regular"} fa-star`}
+                                                aria-hidden="true"
+                                            ></i>
+                                        ))}
                                     </span>
                                     {" "}
                                     ({feedback.rating || 0}/5)

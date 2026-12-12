@@ -284,7 +284,7 @@ export default function AdminGraphs() {
                                 <ResponsiveContainer width="100%" height={260}>
                                     <BarChart data={feedbackRatings} margin={{ top: 8, right: 8, left: -18, bottom: 8 }}>
                                         <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
-                                        <XAxis dataKey="rating" tickFormatter={(rating) => `${rating} ★`} tick={{ fill: "var(--text-secondary)" }} />
+                                        <XAxis dataKey="rating" tickFormatter={(rating) => `${rating} / 5`} tick={{ fill: "var(--text-secondary)" }} />
                                         <YAxis allowDecimals={false} tick={{ fill: "var(--text-secondary)" }} />
                                         <Tooltip contentStyle={{ backgroundColor: "var(--surface)", color: "var(--text-primary)", borderColor: "var(--border)" }} />
                                         <Bar dataKey="count" name="Feedbacks" fill="var(--text-accent)" radius={[5, 5, 0, 0]} />

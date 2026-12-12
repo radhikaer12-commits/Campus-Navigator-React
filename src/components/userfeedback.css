@@ -93,6 +93,12 @@
 .admin-rating {
     color: var(--parking);
     font-size: 20px;
+    display: inline-flex;
+    gap: 2px;
+}
+
+.admin-rating .fa-regular {
+    opacity: 0.45;
 }
 
 .delete-feedback-btn {

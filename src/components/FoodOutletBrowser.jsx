@@ -6,6 +6,7 @@ import "./foodOutletBrowser.css";
 const FOOD_API = "http://localhost:3001/foodOutlets";
 
 const UCAMPUS_URL = "https://ucampus.in/";
+const SAMPLE_FOOD_IMAGE = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80";
 
 function getOutletStats(outlet) {
     const items = Object.values(outlet.menu || {});
@@ -63,6 +64,16 @@ export default function FoodOutletBrowser() {
     const [categoryFilter, setCategoryFilter] = useState("all");
     const [sortBy, setSortBy] = useState("default");
     const [topSellersOnly, setTopSellersOnly] = useState(false);
+    const [selectedFoodItem, setSelectedFoodItem] = useState(null);
+
+    useEffect(() => {
+        if (!selectedFoodItem) return undefined;
+        const closeOnEscape = event => {
+            if (event.key === "Escape") setSelectedFoodItem(null);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [selectedFoodItem]);
 
     useEffect(() => {
         const isDark = localStorage.getItem("darkMode") === "true";
@@ -111,7 +122,8 @@ export default function FoodOutletBrowser() {
             selectedOutlet.menu || {}
         ).map(([name, details]) => ({
             name,
-            ...details
+            ...details,
+            image: details.image || SAMPLE_FOOD_IMAGE
         }));
 
         // Veg / Non-veg filter
@@ -447,7 +459,24 @@ export default function FoodOutletBrowser() {
                                 <article
                                     className="menu-item-card"
                                     key={item.name}
+                                    role="button"
+                                    tabIndex={0}
+                                    onClick={() => setSelectedFoodItem(item)}
+                                    onKeyDown={event => {
+                                        if (event.key === "Enter" || event.key === " ") {
+                                            event.preventDefault();
+                                            setSelectedFoodItem(item);
+                                        }
+                                    }}
                                 >
+
+                                    <img
+                                        className="menu-item-image"
+                                        src={item.image}
+                                        alt={item.name}
+                                        loading="lazy"
+                                        onError={event => { event.currentTarget.src = SAMPLE_FOOD_IMAGE; }}
+                                    />
 
                                     <div>
 
@@ -456,13 +485,16 @@ export default function FoodOutletBrowser() {
                                         <span>{item.category}</span>
 
                                         <p>
-                                            {item.isVeg
-                                                ? "🟢 Vegetarian"
-                                                : "🔴 Non-Vegetarian"}
+                                            <i
+                                                className={`fa-solid ${item.isVeg ? "fa-leaf food-veg-icon" : "fa-drumstick-bite food-nonveg-icon"}`}
+                                                aria-hidden="true"
+                                            ></i>{" "}
+                                            {item.isVeg ? "Vegetarian" : "Non-Vegetarian"}
                                         </p>
 
                                         <p>
-                                            ⭐ {item.averageRating} / 5
+                                            <i className="fa-solid fa-star food-rating-icon" aria-hidden="true"></i>{" "}
+                                            {item.averageRating} / 5
                                             {" · "}
                                             {item.totalSales} sales
                                         </p>
@@ -495,6 +527,49 @@ export default function FoodOutletBrowser() {
                     </button>
 
                 </section>
+            )}
+
+            {selectedFoodItem && (
+                <div
+                    className="food-order-overlay"
+                    onClick={() => setSelectedFoodItem(null)}
+                >
+                    <section
+                        className="food-order-dialog"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="food-order-title"
+                        onClick={event => event.stopPropagation()}
+                    >
+                        <button
+                            className="food-order-close"
+                            aria-label="Close order information"
+                            onClick={() => setSelectedFoodItem(null)}
+                        >
+                            <i className="fa-solid fa-xmark"></i>
+                        </button>
+                        <i className="fa-solid fa-bag-shopping food-order-icon"></i>
+                        <h2 id="food-order-title">Order {selectedFoodItem.name}</h2>
+                        <img
+                            className="food-order-image"
+                            src={selectedFoodItem.image}
+                            alt={selectedFoodItem.name}
+                            onError={event => { event.currentTarget.src = SAMPLE_FOOD_IMAGE; }}
+                        />
+                        <p>Use the Ucampus App to order food.</p>
+                        <a href={UCAMPUS_URL} target="_blank" rel="noreferrer">
+                            {UCAMPUS_URL}
+                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                        <button
+                            className="order-now-btn"
+                            onClick={handleOrderNow}
+                        >
+                            Open Ucampus
+                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                        </button>
+                    </section>
+                </div>
             )}
 
         </div>

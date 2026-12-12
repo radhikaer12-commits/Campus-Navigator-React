@@ -191,7 +191,7 @@ function FeedbackForm() {
                                     aria-label={`Rate ${star} out of 5`}
                                     aria-pressed={rating === star}
                                 >
-                                    ★
+                                    <i className="fa-solid fa-star" aria-hidden="true"></i>
                                 </button>
                             ))}
                         </div>

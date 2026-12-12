@@ -3265,6 +3265,69 @@
       "sourceId": "1796802805203-0.9542582533417407",
       "userId": "guest",
       "userRole": "guest"
+    },
+    {
+      "id": "GO4FCLnITas",
+      "message": "Beta Zone has been set as your current location!",
+      "dateTime": "11 Dec 2026, 02:20:46 pm",
+      "read": false,
+      "sourceId": "1796979046616-0.1320266319317761",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "02vkWkfEaJ4",
+      "message": "You are all set to use Campus Navigator!",
+      "dateTime": "11 Dec 2026, 02:27:19 pm",
+      "read": false,
+      "sourceId": "1796979439940-0.7489976827762245",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "N2BnIgYfMFI",
+      "message": "You are now searching Food.",
+      "dateTime": "11 Dec 2026, 02:41:53 pm",
+      "read": false,
+      "sourceId": "1796980313642-0.5507656966683463",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "zoAmIjv5fyI",
+      "message": "Exited food search.",
+      "dateTime": "11 Dec 2026, 02:42:02 pm",
+      "read": false,
+      "sourceId": "1796980322334-0.4770712555905203",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "jrCbw6LzK9U",
+      "message": "You are now searching Food.",
+      "dateTime": "11 Dec 2026, 02:42:08 pm",
+      "read": false,
+      "sourceId": "1796980328438-0.4117872234801213",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "IkfjAi97BFU",
+      "message": "Exited food search.",
+      "dateTime": "11 Dec 2026, 02:42:10 pm",
+      "read": false,
+      "sourceId": "1796980330789-0.1839807931646913",
+      "userId": "guest",
+      "userRole": "guest"
+    },
+    {
+      "id": "IbpP5-1dS-8",
+      "message": "You are now searching Food.",
+      "dateTime": "11 Dec 2026, 02:42:28 pm",
+      "read": false,
+      "sourceId": "1796980348871-0.17406388722735544",
+      "userId": "guest",
+      "userRole": "guest"
     }
   ],
   "categoryStats": [
@@ -3403,6 +3466,3674 @@
       "peakHour": 22,
       "updatedAt": "2026-12-09T06:44:31.751Z",
       "id": "q316VaKFeeE"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-001",
+      "name": "CodeStorm Hackathon",
+      "category": "Academic",
+      "subcategory": "Hackathon",
+      "organizer": "Technical Society",
+      "description": "A 24-hour hackathon where students collaborate to build practical solutions to real-world problems, receive mentor support and present working prototypes.",
+      "date": "2027-01-16",
+      "day": "Saturday",
+      "startTime": "09:00",
+      "endTime": "18:00",
+      "location": "Newton Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 187,
+      "registrationCapacity": 250,
+      "registrationOpenAt": "2026-12-01T09:00:00+05:30",
+      "registrationCloseAt": "2027-01-12T23:59:00+05:30"
+    },
+    {
+      "id": "evt-002",
+      "name": "Campus Treasure Hunt",
+      "category": "Chill",
+      "subcategory": "Games",
+      "organizer": "Office of Student Life",
+      "description": "Teams solve clues, complete creative challenges and race across campus to locate the final treasure.",
+      "date": "2027-01-20",
+      "day": "Wednesday",
+      "startTime": "14:00",
+      "endTime": "17:00",
+      "location": "Alpha Zone",
+      "requiresRegistration": true,
+      "totalRegistrations": 72,
+      "registrationCapacity": 100,
+      "registrationOpenAt": "2026-12-15T10:00:00+05:30",
+      "registrationCloseAt": "2027-01-18T23:59:00+05:30"
+    },
+    {
+      "id": "evt-003",
+      "name": "Neon Nights DJ Party",
+      "category": "Entertainment",
+      "subcategory": "DJ Night",
+      "organizer": "Office of Student Life",
+      "description": "An open-air student celebration featuring live DJs, neon lighting, dance sets and campus food counters.",
+      "date": "2027-01-23",
+      "day": "Saturday",
+      "startTime": "18:00",
+      "endTime": "22:00",
+      "location": "Omega Zone",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    },
+    {
+      "id": "evt-004",
+      "name": "Beyond the Mic",
+      "category": "Entertainment",
+      "subcategory": "Stand-up Comedy",
+      "organizer": "Office of Student Life",
+      "description": "An evening of student stand-up sets, improv segments and a featured performance by a guest comedian.",
+      "date": "2027-01-28",
+      "day": "Thursday",
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "location": "Exploretorium",
+      "requiresRegistration": true,
+      "totalRegistrations": 340,
+      "registrationCapacity": 400,
+      "registrationOpenAt": "2026-11-25T10:00:00+05:30",
+      "registrationCloseAt": "2027-01-25T23:59:00+05:30"
+    },
+    {
+      "id": "evt-005",
+      "name": "FutureTech Seminar",
+      "category": "Academic",
+      "subcategory": "Seminar",
+      "organizer": "Department of Computer Science",
+      "description": "Industry speakers discuss artificial intelligence, machine learning, cloud systems and the future of software development.",
+      "date": "2027-02-05",
+      "day": "Friday",
+      "startTime": "10:00",
+      "endTime": "13:00",
+      "location": "Turing Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 95,
+      "registrationCapacity": 150,
+      "registrationOpenAt": "2027-01-05T09:00:00+05:30",
+      "registrationCloseAt": "2027-02-03T23:59:00+05:30"
+    },
+    {
+      "id": "evt-006",
+      "name": "Campus Flash Mob",
+      "category": "Entertainment",
+      "subcategory": "Dance",
+      "organizer": "Cultural Society",
+      "description": "Student dance groups stage a surprise performance featuring multiple styles and a collaborative finale.",
+      "date": "2027-02-12",
+      "day": "Friday",
+      "startTime": "16:00",
+      "endTime": "17:00",
+      "location": "Martin Fountain",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    },
+    {
+      "id": "evt-007",
+      "name": "Battle of the Bands",
+      "category": "Entertainment",
+      "subcategory": "Music",
+      "organizer": "Music Society",
+      "description": "Student bands perform original songs and covers before a judging panel and live campus audience.",
+      "date": "2027-02-18",
+      "day": "Thursday",
+      "startTime": "17:00",
+      "endTime": "21:00",
+      "location": "Exploretorium",
+      "requiresRegistration": true,
+      "totalRegistrations": 128,
+      "registrationCapacity": 200,
+      "registrationOpenAt": "2027-01-20T10:00:00+05:30",
+      "registrationCloseAt": "2027-02-15T23:59:00+05:30"
+    },
+    {
+      "id": "evt-008",
+      "name": "Spring Cultural Carnival",
+      "category": "Cultural",
+      "subcategory": "Festival",
+      "organizer": "Office of Student Life",
+      "description": "A full-day festival featuring food stalls, performances, competitions, art installations and interactive student activities.",
+      "date": "2027-02-26",
+      "day": "Friday",
+      "startTime": "11:00",
+      "endTime": "20:00",
+      "location": "Chitkara Woods",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    },
+    {
+      "id": "evt-009",
+      "name": "RoboRumble Arena",
+      "category": "Technical",
+      "subcategory": "Robotics Competition",
+      "organizer": "Robotics Club",
+      "description": "Student teams build and operate robots through obstacle courses, precision tasks and head-to-head arena rounds.",
+      "date": "2027-03-03",
+      "day": "Wednesday",
+      "startTime": "10:00",
+      "endTime": "16:00",
+      "location": "Edison Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 84,
+      "registrationCapacity": 120,
+      "registrationOpenAt": "2027-01-25T09:00:00+05:30",
+      "registrationCloseAt": "2027-02-28T23:59:00+05:30"
+    },
+    {
+      "id": "evt-010",
+      "name": "Midnight Astronomy Watch",
+      "category": "Science",
+      "subcategory": "Stargazing",
+      "organizer": "Astronomy Circle",
+      "description": "A guided evening of telescope observation, constellation spotting and short talks about planets and deep-sky objects.",
+      "date": "2027-03-06",
+      "day": "Saturday",
+      "startTime": "19:00",
+      "endTime": "23:00",
+      "location": "Beta Zone",
+      "requiresRegistration": true,
+      "totalRegistrations": 61,
+      "registrationCapacity": 80,
+      "registrationOpenAt": "2027-02-01T10:00:00+05:30",
+      "registrationCloseAt": "2027-03-04T23:59:00+05:30"
+    },
+    {
+      "id": "evt-011",
+      "name": "Moot Court Challenge",
+      "category": "Academic",
+      "subcategory": "Law Competition",
+      "organizer": "Legal Studies Society",
+      "description": "Participants argue a fictional legal dispute before a panel and are assessed on research, reasoning and courtroom presentation.",
+      "date": "2027-03-10",
+      "day": "Wednesday",
+      "startTime": "10:00",
+      "endTime": "16:30",
+      "location": "Chitkara Law School",
+      "requiresRegistration": true,
+      "totalRegistrations": 46,
+      "registrationCapacity": 64,
+      "registrationOpenAt": "2027-02-01T09:00:00+05:30",
+      "registrationCloseAt": "2027-03-06T23:59:00+05:30"
+    },
+    {
+      "id": "evt-012",
+      "name": "Campus Fitness Decathlon",
+      "category": "Sports",
+      "subcategory": "Fitness Challenge",
+      "organizer": "University Sports Committee",
+      "description": "Students compete across ten accessible fitness stations covering speed, balance, endurance, mobility and teamwork.",
+      "date": "2027-03-13",
+      "day": "Saturday",
+      "startTime": "07:00",
+      "endTime": "12:00",
+      "location": "Sportorium",
+      "requiresRegistration": true,
+      "totalRegistrations": 118,
+      "registrationCapacity": 160,
+      "registrationOpenAt": "2027-02-05T08:00:00+05:30",
+      "registrationCloseAt": "2027-03-10T23:59:00+05:30"
+    },
+    {
+      "id": "evt-013",
+      "name": "Lens and Light Photo Walk",
+      "category": "Creative",
+      "subcategory": "Photography",
+      "organizer": "Photography Club",
+      "description": "A guided campus photo walk focused on composition, natural light, architecture and visual storytelling.",
+      "date": "2027-03-17",
+      "day": "Wednesday",
+      "startTime": "15:00",
+      "endTime": "18:00",
+      "location": "Park of Sculptures",
+      "requiresRegistration": true,
+      "totalRegistrations": 42,
+      "registrationCapacity": 60,
+      "registrationOpenAt": "2027-02-15T10:00:00+05:30",
+      "registrationCloseAt": "2027-03-15T23:59:00+05:30"
+    },
+    {
+      "id": "evt-014",
+      "name": "Inter-Hostel Football Cup",
+      "category": "Sports",
+      "subcategory": "Football Tournament",
+      "organizer": "Hostel Sports Council",
+      "description": "Hostel teams compete in knockout football fixtures followed by a floodlit championship match.",
+      "date": "2027-03-20",
+      "day": "Saturday",
+      "startTime": "08:00",
+      "endTime": "18:00",
+      "location": "Football Ground",
+      "requiresRegistration": true,
+      "totalRegistrations": 144,
+      "registrationCapacity": 176,
+      "registrationOpenAt": "2027-02-10T09:00:00+05:30",
+      "registrationCloseAt": "2027-03-15T23:59:00+05:30"
+    },
+    {
+      "id": "evt-015",
+      "name": "App Design Sprint",
+      "category": "Technical",
+      "subcategory": "Product Design",
+      "organizer": "Mobile Development Club",
+      "description": "Small teams research a student problem, sketch user flows and produce a testable mobile app prototype in one day.",
+      "date": "2027-03-24",
+      "day": "Wednesday",
+      "startTime": "09:30",
+      "endTime": "17:30",
+      "location": "iOS Development Centre(powered by Infosys and Apple",
+      "requiresRegistration": true,
+      "totalRegistrations": 54,
+      "registrationCapacity": 72,
+      "registrationOpenAt": "2027-02-20T09:00:00+05:30",
+      "registrationCloseAt": "2027-03-20T23:59:00+05:30"
+    },
+    {
+      "id": "evt-016",
+      "name": "Sculpture in the Open",
+      "category": "Creative",
+      "subcategory": "Public Art Workshop",
+      "organizer": "Fine Arts Society",
+      "description": "Students create temporary outdoor sculptures from reusable materials with guidance from design and fine arts mentors.",
+      "date": "2027-03-27",
+      "day": "Saturday",
+      "startTime": "10:00",
+      "endTime": "15:00",
+      "location": "D'Art Gallery",
+      "requiresRegistration": true,
+      "totalRegistrations": 33,
+      "registrationCapacity": 50,
+      "registrationOpenAt": "2027-02-22T10:00:00+05:30",
+      "registrationCloseAt": "2027-03-24T23:59:00+05:30"
+    },
+    {
+      "id": "evt-017",
+      "name": "Green Campus Innovation Fair",
+      "category": "Sustainability",
+      "subcategory": "Project Exhibition",
+      "organizer": "Eco Club",
+      "description": "Teams exhibit practical ideas for clean energy, water conservation, waste reduction and biodiversity on campus.",
+      "date": "2027-04-02",
+      "day": "Friday",
+      "startTime": "10:00",
+      "endTime": "17:00",
+      "location": "Rockefeller Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 76,
+      "registrationCapacity": 120,
+      "registrationOpenAt": "2027-03-01T09:00:00+05:30",
+      "registrationCloseAt": "2027-03-29T23:59:00+05:30"
+    },
+    {
+      "id": "evt-018",
+      "name": "Poetry Under the Trees",
+      "category": "Literary",
+      "subcategory": "Open Mic",
+      "organizer": "Literary Society",
+      "description": "Students share original poetry, spoken-word pieces and short readings in an informal outdoor gathering.",
+      "date": "2027-04-07",
+      "day": "Wednesday",
+      "startTime": "16:30",
+      "endTime": "19:00",
+      "location": "Chitkara Woods",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    },
+    {
+      "id": "evt-019",
+      "name": "Drone Flight Bootcamp",
+      "category": "Technical",
+      "subcategory": "Aerial Technology",
+      "organizer": "Aero Modelling Club",
+      "description": "A supervised introduction to drone safety, controls, flight planning and obstacle-course operation.",
+      "date": "2027-04-10",
+      "day": "Saturday",
+      "startTime": "09:00",
+      "endTime": "14:00",
+      "location": "Alpha Zone",
+      "requiresRegistration": true,
+      "totalRegistrations": 38,
+      "registrationCapacity": 50,
+      "registrationOpenAt": "2027-03-08T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-07T23:59:00+05:30"
+    },
+    {
+      "id": "evt-020",
+      "name": "Pharma Research Poster Day",
+      "category": "Academic",
+      "subcategory": "Research Exhibition",
+      "organizer": "School of Pharmacy",
+      "description": "Students and researchers present posters on pharmacology, formulation science, public health and emerging therapies.",
+      "date": "2027-04-14",
+      "day": "Wednesday",
+      "startTime": "10:00",
+      "endTime": "15:30",
+      "location": "Chitkara College of Pharmacy/Fleming Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 69,
+      "registrationCapacity": 100,
+      "registrationOpenAt": "2027-03-10T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-10T23:59:00+05:30"
+    },
+    {
+      "id": "evt-021",
+      "name": "Mechanical Build-Off",
+      "category": "Technical",
+      "subcategory": "Engineering Challenge",
+      "organizer": "Mechanical Engineering Society",
+      "description": "Teams design and fabricate a small mechanical device that must complete a defined lifting and transport challenge.",
+      "date": "2027-04-17",
+      "day": "Saturday",
+      "startTime": "08:30",
+      "endTime": "17:00",
+      "location": "Mechanical Workshop",
+      "requiresRegistration": true,
+      "totalRegistrations": 52,
+      "registrationCapacity": 72,
+      "registrationOpenAt": "2027-03-12T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-12T23:59:00+05:30"
+    },
+    {
+      "id": "evt-022",
+      "name": "Languages Without Borders",
+      "category": "Cultural",
+      "subcategory": "Language Exchange",
+      "organizer": "Language and Communication Club",
+      "description": "Interactive language tables, pronunciation games and cultural activities help students practise conversational skills.",
+      "date": "2027-04-21",
+      "day": "Wednesday",
+      "startTime": "13:00",
+      "endTime": "17:00",
+      "location": "Bloom Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 88,
+      "registrationCapacity": 120,
+      "registrationOpenAt": "2027-03-20T10:00:00+05:30",
+      "registrationCloseAt": "2027-04-18T23:59:00+05:30"
+    },
+    {
+      "id": "evt-023",
+      "name": "Campus Cricket Sixes",
+      "category": "Sports",
+      "subcategory": "Cricket Tournament",
+      "organizer": "University Sports Committee",
+      "description": "Fast six-over cricket matches bring student teams together for a one-day knockout tournament.",
+      "date": "2027-04-24",
+      "day": "Saturday",
+      "startTime": "07:30",
+      "endTime": "18:00",
+      "location": "Sports Arena",
+      "requiresRegistration": true,
+      "totalRegistrations": 132,
+      "registrationCapacity": 168,
+      "registrationOpenAt": "2027-03-22T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-19T23:59:00+05:30"
+    },
+    {
+      "id": "evt-024",
+      "name": "Student Startup Pitch Room",
+      "category": "Entrepreneurship",
+      "subcategory": "Pitch Competition",
+      "organizer": "Entrepreneurship Cell",
+      "description": "Early-stage student founders present their ideas to mentors and compete for incubation support and prototype grants.",
+      "date": "2027-04-28",
+      "day": "Wednesday",
+      "startTime": "11:00",
+      "endTime": "16:00",
+      "location": "Explore Hub",
+      "requiresRegistration": true,
+      "totalRegistrations": 47,
+      "registrationCapacity": 70,
+      "registrationOpenAt": "2027-03-25T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-24T23:59:00+05:30"
+    },
+    {
+      "id": "evt-025",
+      "name": "Community Wellness Camp",
+      "category": "Wellness",
+      "subcategory": "Health Camp",
+      "organizer": "Campus Health Committee",
+      "description": "A preventive wellness camp offering basic screenings, nutrition guidance, stress-management resources and first-aid awareness.",
+      "date": "2027-05-01",
+      "day": "Saturday",
+      "startTime": "09:00",
+      "endTime": "15:00",
+      "location": "Health Care",
+      "requiresRegistration": true,
+      "totalRegistrations": 103,
+      "registrationCapacity": 180,
+      "registrationOpenAt": "2027-04-01T09:00:00+05:30",
+      "registrationCloseAt": "2027-04-28T23:59:00+05:30"
+    },
+    {
+      "id": "evt-026",
+      "name": "Architecture Model Showcase",
+      "category": "Creative",
+      "subcategory": "Architecture Exhibition",
+      "organizer": "School of Planning and Architecture",
+      "description": "Students exhibit physical models, spatial concepts and sustainable planning proposals developed during the semester.",
+      "date": "2027-05-05",
+      "day": "Wednesday",
+      "startTime": "10:00",
+      "endTime": "17:00",
+      "location": "Chitkara School of Planning and Architecture/Le Corbusier Block",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    },
+    {
+      "id": "evt-027",
+      "name": "Night Relay Challenge",
+      "category": "Sports",
+      "subcategory": "Relay Race",
+      "organizer": "Athletics Club",
+      "description": "Teams complete a series of short relay legs around a marked and supervised outdoor course after sunset.",
+      "date": "2027-05-08",
+      "day": "Saturday",
+      "startTime": "18:30",
+      "endTime": "21:00",
+      "location": "Omega Zone",
+      "requiresRegistration": true,
+      "totalRegistrations": 96,
+      "registrationCapacity": 128,
+      "registrationOpenAt": "2027-04-05T09:00:00+05:30",
+      "registrationCloseAt": "2027-05-05T23:59:00+05:30"
+    },
+    {
+      "id": "evt-028",
+      "name": "Campus Film Premiere",
+      "category": "Entertainment",
+      "subcategory": "Student Film Screening",
+      "organizer": "Film and Media Society",
+      "description": "A curated screening of student short films followed by a discussion with directors, writers, editors and performers.",
+      "date": "2027-05-12",
+      "day": "Wednesday",
+      "startTime": "17:00",
+      "endTime": "20:30",
+      "location": "Picasso Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 124,
+      "registrationCapacity": 180,
+      "registrationOpenAt": "2027-04-10T10:00:00+05:30",
+      "registrationCloseAt": "2027-05-10T23:59:00+05:30"
+    },
+    {
+      "id": "evt-029",
+      "name": "Maritime Navigation Quest",
+      "category": "Academic",
+      "subcategory": "Navigation Challenge",
+      "organizer": "Maritime Studies Society",
+      "description": "Teams solve chart-reading, route-planning, maritime safety and navigation problems in a timed practical challenge.",
+      "date": "2027-05-15",
+      "day": "Saturday",
+      "startTime": "09:00",
+      "endTime": "14:00",
+      "location": "Maritime School",
+      "requiresRegistration": true,
+      "totalRegistrations": 39,
+      "registrationCapacity": 60,
+      "registrationOpenAt": "2027-04-12T09:00:00+05:30",
+      "registrationCloseAt": "2027-05-12T23:59:00+05:30"
+    },
+    {
+      "id": "evt-030",
+      "name": "Data Science Case Cup",
+      "category": "Technical",
+      "subcategory": "Analytics Competition",
+      "organizer": "Data Science Club",
+      "description": "Participants analyse a supplied dataset, produce clear visual findings and defend their recommendations before a panel.",
+      "date": "2027-05-19",
+      "day": "Wednesday",
+      "startTime": "09:30",
+      "endTime": "17:00",
+      "location": "Ramanujan Block",
+      "requiresRegistration": true,
+      "totalRegistrations": 77,
+      "registrationCapacity": 100,
+      "registrationOpenAt": "2027-04-15T09:00:00+05:30",
+      "registrationCloseAt": "2027-05-15T23:59:00+05:30"
+    },
+    {
+      "id": "evt-031",
+      "name": "Food Innovation Challenge",
+      "category": "Hospitality",
+      "subcategory": "Culinary Competition",
+      "organizer": "School of Hospitality Management",
+      "description": "Student teams develop an original dish around a surprise ingredient and present its recipe, costing and plating concept.",
+      "date": "2027-05-22",
+      "day": "Saturday",
+      "startTime": "09:00",
+      "endTime": "16:00",
+      "location": "Chitkara School of Hospitality Management.",
+      "requiresRegistration": true,
+      "totalRegistrations": 48,
+      "registrationCapacity": 64,
+      "registrationOpenAt": "2027-04-18T09:00:00+05:30",
+      "registrationCloseAt": "2027-05-18T23:59:00+05:30"
+    },
+    {
+      "id": "evt-032",
+      "name": "Golden Hour Farewell Picnic",
+      "category": "Chill",
+      "subcategory": "Social Gathering",
+      "organizer": "Office of Student Life",
+      "description": "Students close the semester with lawn games, acoustic music, photo corners and an open community picnic.",
+      "date": "2027-05-26",
+      "day": "Wednesday",
+      "startTime": "16:00",
+      "endTime": "20:00",
+      "location": "CHSF Park",
+      "requiresRegistration": false,
+      "totalRegistrations": 0,
+      "registrationCapacity": null,
+      "registrationOpenAt": null,
+      "registrationCloseAt": null
+    }
+  ],
+  "registrations": [
+    {
+      "eventId": "evt-001",
+      "eventName": "CodeStorm Hackathon",
+      "studentName": "Radhika",
+      "studentEmail": "radhika2913.beai25@chitkara.edu.in",
+      "registeredAt": "2026-12-11T09:16:25.585Z",
+      "id": "37q46y5zXWQ"
+    }
+  ],
+  "foodOutlets": [
+    {
+      "id": "square-2",
+      "name": "Square-2",
+      "menu": {
+        "Rajma Chawal": {
+          "price": 120,
+          "category": "Meals",
+          "isVeg": true,
+          "totalSales": 186,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,rajma,chawal?lock=10001"
+        },
+        "Chole Bhature": {
+          "price": 140,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 164,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chole,bhature?lock=10002"
+        },
+        "Paneer Rice Bowl": {
+          "price": 160,
+          "category": "Rice Bowls",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,rice,bowl?lock=10003"
+        },
+        "Veg Thali": {
+          "price": 180,
+          "category": "Thali",
+          "isVeg": true,
+          "totalSales": 98,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,thali?lock=10004"
+        },
+        "Masala Lemonade": {
+          "price": 50,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,masala,lemonade?lock=10005"
+        },
+        "Kadhi Chawal": {
+          "price": 110,
+          "category": "Meals",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,kadhi,chawal?lock=10006"
+        },
+        "Dal Rice Bowl": {
+          "price": 130,
+          "category": "Rice Bowls",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,dal,rice,bowl?lock=10007"
+        },
+        "Chicken Rice Bowl": {
+          "price": 180,
+          "category": "Rice Bowls",
+          "isVeg": false,
+          "totalSales": 94,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chicken,rice,bowl?lock=10008"
+        },
+        "Special Veg Thali": {
+          "price": 220,
+          "category": "Thali",
+          "isVeg": true,
+          "totalSales": 76,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,special,veg,thali?lock=10009"
+        },
+        "Jeera Rice": {
+          "price": 90,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,jeera,rice?lock=10010"
+        },
+        "Boondi Raita": {
+          "price": 40,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,boondi,raita?lock=10011"
+        },
+        "Gulab Jamun": {
+          "price": 50,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 147,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,gulab,jamun?lock=10012"
+        }
+      }
+    },
+    {
+      "id": "grab-go",
+      "name": "Grab & Go",
+      "menu": {
+        "Veg Burger": {
+          "price": 90,
+          "category": "Burgers",
+          "isVeg": true,
+          "totalSales": 210,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,burger?lock=10014"
+        },
+        "Cheese Sandwich": {
+          "price": 110,
+          "category": "Sandwiches",
+          "isVeg": true,
+          "totalSales": 154,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cheese,sandwich?lock=10015"
+        },
+        "Paneer Wrap": {
+          "price": 130,
+          "category": "Wraps",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,paneer,wrap?lock=10016"
+        },
+        "Chicken Burger": {
+          "price": 140,
+          "category": "Burgers",
+          "isVeg": false,
+          "totalSales": 96,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,chicken,burger?lock=10017"
+        },
+        "French Fries": {
+          "price": 80,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 202,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,french,fries?lock=10018"
+        },
+        "Aloo Tikki Burger": {
+          "price": 70,
+          "category": "Burgers",
+          "isVeg": true,
+          "totalSales": 188,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,aloo,tikki,burger?lock=10019"
+        },
+        "Grilled Veg Sandwich": {
+          "price": 100,
+          "category": "Sandwiches",
+          "isVeg": true,
+          "totalSales": 141,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,grilled,veg,sandwich?lock=10020"
+        },
+        "Chicken Wrap": {
+          "price": 150,
+          "category": "Wraps",
+          "isVeg": false,
+          "totalSales": 102,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chicken,wrap?lock=10021"
+        },
+        "Peri Peri Fries": {
+          "price": 100,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 167,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,peri,peri,fries?lock=10022"
+        },
+        "Cheese Loaded Fries": {
+          "price": 120,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 149,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cheese,loaded,fries?lock=10023"
+        },
+        "Cold Coffee": {
+          "price": 90,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 133,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10024"
+        },
+        "Veg Hot Dog": {
+          "price": 95,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 87,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,veg,hot,dog?lock=10025"
+        }
+      }
+    },
+    {
+      "id": "belgian-waffel",
+      "name": "The Belgian Waffel",
+      "menu": {
+        "Classic Waffle": {
+          "price": 120,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 175,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,classic,waffle?lock=10027"
+        },
+        "Nutella Waffle": {
+          "price": 170,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,nutella,waffle?lock=10028"
+        },
+        "Brownie Waffle": {
+          "price": 190,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,brownie,waffle?lock=10029"
+        },
+        "Chocolate Pancakes": {
+          "price": 160,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 87,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chocolate,pancakes?lock=10030"
+        },
+        "Cold Coffee": {
+          "price": 110,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10031"
+        },
+        "Kitkat Waffle": {
+          "price": 180,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 128,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,kitkat,waffle?lock=10032"
+        },
+        "Oreo Waffle": {
+          "price": 180,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 136,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,oreo,waffle?lock=10033"
+        },
+        "Maple Butter Waffle": {
+          "price": 150,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 99,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,maple,butter,waffle?lock=10034"
+        },
+        "Red Velvet Waffle": {
+          "price": 200,
+          "category": "Waffles",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,red,velvet,waffle?lock=10035"
+        },
+        "Choco Lava Pancakes": {
+          "price": 180,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,choco,lava,pancakes?lock=10036"
+        },
+        "Hot Chocolate": {
+          "price": 120,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 84,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,hot,chocolate?lock=10037"
+        },
+        "Waffle Ice Cream Combo": {
+          "price": 220,
+          "category": "Combos",
+          "isVeg": true,
+          "totalSales": 67,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,waffle,ice,cream,combo?lock=10038"
+        }
+      }
+    },
+    {
+      "id": "bev-cafe",
+      "name": "Bev Cafe",
+      "menu": {
+        "Cold Coffee": {
+          "price": 120,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 145,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10040"
+        },
+        "Cappuccino": {
+          "price": 100,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,cappuccino?lock=10041"
+        },
+        "Cafe Latte": {
+          "price": 130,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cafe,latte?lock=10042"
+        },
+        "Oreo Shake": {
+          "price": 150,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,oreo,shake?lock=10043"
+        },
+        "Veg Sandwich": {
+          "price": 90,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,veg,sandwich?lock=10044"
+        },
+        "Hazelnut Latte": {
+          "price": 150,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 103,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,hazelnut,latte?lock=10045"
+        },
+        "Iced Americano": {
+          "price": 120,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 96,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,iced,americano?lock=10046"
+        },
+        "Brownie Shake": {
+          "price": 170,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 114,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,brownie,shake?lock=10047"
+        },
+        "Veg Puff": {
+          "price": 40,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 156,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,puff?lock=10048"
+        },
+        "Paneer Puff": {
+          "price": 60,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 131,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,paneer,puff?lock=10049"
+        },
+        "Chocolate Muffin": {
+          "price": 80,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chocolate,muffin?lock=10050"
+        },
+        "Masala Tea": {
+          "price": 40,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 178,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,masala,tea?lock=10051"
+        }
+      }
+    },
+    {
+      "id": "holy-scoop",
+      "name": "The Holy Scoop",
+      "menu": {
+        "Vanilla Scoop": {
+          "price": 60,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 190,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,vanilla,scoop?lock=10053"
+        },
+        "Chocolate Scoop": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 184,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chocolate,scoop?lock=10054"
+        },
+        "Brownie Sundae": {
+          "price": 150,
+          "category": "Sundaes",
+          "isVeg": true,
+          "totalSales": 116,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,brownie,sundae?lock=10055"
+        },
+        "Mango Scoop": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 98,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mango,scoop?lock=10056"
+        },
+        "Waffle Cone": {
+          "price": 100,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,waffle,cone?lock=10057"
+        },
+        "Strawberry Scoop": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,strawberry,scoop?lock=10058"
+        },
+        "Butterscotch Scoop": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 137,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,butterscotch,scoop?lock=10059"
+        },
+        "Choco Chip Scoop": {
+          "price": 80,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 129,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,choco,chip,scoop?lock=10060"
+        },
+        "Hot Fudge Sundae": {
+          "price": 160,
+          "category": "Sundaes",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,hot,fudge,sundae?lock=10061"
+        },
+        "Falooda Sundae": {
+          "price": 140,
+          "category": "Sundaes",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,falooda,sundae?lock=10062"
+        },
+        "Ice Cream Shake": {
+          "price": 120,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,ice,cream,shake?lock=10063"
+        },
+        "Choco Dip Cone": {
+          "price": 110,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,choco,dip,cone?lock=10064"
+        }
+      }
+    },
+    {
+      "id": "first-coffee",
+      "name": "First Coffee",
+      "menu": {
+        "Americano": {
+          "price": 110,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,americano?lock=10066"
+        },
+        "Cappuccino": {
+          "price": 130,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 158,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,cappuccino?lock=10067"
+        },
+        "Cafe Mocha": {
+          "price": 150,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 104,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cafe,mocha?lock=10068"
+        },
+        "Cold Brew": {
+          "price": 160,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cold,brew?lock=10069"
+        },
+        "Butter Croissant": {
+          "price": 90,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 76,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,butter,croissant?lock=10070"
+        },
+        "Flat White": {
+          "price": 140,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,flat,white?lock=10071"
+        },
+        "Caramel Macchiato": {
+          "price": 170,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,caramel,macchiato?lock=10072"
+        },
+        "Iced Latte": {
+          "price": 150,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 123,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,iced,latte?lock=10073"
+        },
+        "Choco Croissant": {
+          "price": 110,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,choco,croissant?lock=10074"
+        },
+        "Blueberry Muffin": {
+          "price": 100,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 81,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,blueberry,muffin?lock=10075"
+        },
+        "Espresso Shot": {
+          "price": 80,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,espresso,shot?lock=10076"
+        },
+        "Vanilla Frappe": {
+          "price": 180,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 105,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,vanilla,frappe?lock=10077"
+        }
+      }
+    },
+    {
+      "id": "subway",
+      "name": "Subway",
+      "menu": {
+        "Veggie Delight Sub": {
+          "price": 180,
+          "category": "Subs",
+          "isVeg": true,
+          "totalSales": 145,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veggie,delight,sub?lock=10079"
+        },
+        "Paneer Tikka Sub": {
+          "price": 220,
+          "category": "Subs",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,tikka,sub?lock=10080"
+        },
+        "Aloo Patty Sub": {
+          "price": 170,
+          "category": "Subs",
+          "isVeg": true,
+          "totalSales": 119,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,aloo,patty,sub?lock=10081"
+        },
+        "Chicken Tikka Sub": {
+          "price": 240,
+          "category": "Subs",
+          "isVeg": false,
+          "totalSales": 101,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chicken,tikka,sub?lock=10082"
+        },
+        "Chocolate Chip Cookie": {
+          "price": 50,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 166,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,chocolate,chip,cookie?lock=10083"
+        },
+        "Corn & Peas Sub": {
+          "price": 160,
+          "category": "Subs",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,corn,peas,sub?lock=10084"
+        },
+        "Mexican Patty Sub": {
+          "price": 190,
+          "category": "Subs",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mexican,patty,sub?lock=10085"
+        },
+        "Chicken Teriyaki Sub": {
+          "price": 260,
+          "category": "Subs",
+          "isVeg": false,
+          "totalSales": 89,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chicken,teriyaki,sub?lock=10086"
+        },
+        "Veg Salad Bowl": {
+          "price": 150,
+          "category": "Salads",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,salad,bowl?lock=10087"
+        },
+        "Hashbrown": {
+          "price": 60,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 142,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,hashbrown?lock=10088"
+        },
+        "Choco Chunk Cookie": {
+          "price": 55,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 128,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,choco,chunk,cookie?lock=10089"
+        },
+        "Iced Tea": {
+          "price": 70,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 114,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,iced,tea?lock=10090"
+        }
+      }
+    },
+    {
+      "id": "dohful",
+      "name": "Dohful",
+      "menu": {
+        "Classic Glazed Donut": {
+          "price": 75,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 148,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,classic,glazed,donut?lock=10092"
+        },
+        "Chocolate Donut": {
+          "price": 95,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 172,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,chocolate,donut?lock=10093"
+        },
+        "Nutella Donut": {
+          "price": 120,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,nutella,donut?lock=10094"
+        },
+        "Cinnamon Roll": {
+          "price": 110,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 84,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,cinnamon,roll?lock=10095"
+        },
+        "Chocolate Brownie": {
+          "price": 100,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 93,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chocolate,brownie?lock=10096"
+        },
+        "Strawberry Donut": {
+          "price": 100,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,strawberry,donut?lock=10097"
+        },
+        "Choco Sprinkle Donut": {
+          "price": 110,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 139,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,choco,sprinkle,donut?lock=10098"
+        },
+        "Oreo Donut": {
+          "price": 125,
+          "category": "Donuts",
+          "isVeg": true,
+          "totalSales": 131,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,oreo,donut?lock=10099"
+        },
+        "Choco Chip Cookie": {
+          "price": 60,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 152,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,choco,chip,cookie?lock=10100"
+        },
+        "Blueberry Muffin": {
+          "price": 90,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,blueberry,muffin?lock=10101"
+        },
+        "Cold Coffee": {
+          "price": 110,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 105,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10102"
+        },
+        "Donut Combo Box": {
+          "price": 320,
+          "category": "Combos",
+          "isVeg": true,
+          "totalSales": 58,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,donut,combo,box?lock=10103"
+        }
+      }
+    },
+    {
+      "id": "amul",
+      "name": "Amul (under construction)",
+      "menu": {
+        "Vanilla Ice Cream": {
+          "price": 50,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 120,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,vanilla,ice,cream?lock=10105"
+        },
+        "Rajbhog Ice Cream": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 93,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,rajbhog,ice,cream?lock=10106"
+        },
+        "Chocolate Milkshake": {
+          "price": 100,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 86,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chocolate,milkshake?lock=10107"
+        },
+        "Butterscotch Sundae": {
+          "price": 110,
+          "category": "Sundaes",
+          "isVeg": true,
+          "totalSales": 74,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,butterscotch,sundae?lock=10108"
+        },
+        "Kesar Pista Ice Cream": {
+          "price": 70,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,kesar,pista,ice,cream?lock=10109"
+        },
+        "Mango Dolly": {
+          "price": 30,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 165,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mango,dolly?lock=10110"
+        },
+        "Chocobar": {
+          "price": 40,
+          "category": "Ice Cream",
+          "isVeg": true,
+          "totalSales": 149,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chocobar?lock=10111"
+        },
+        "Strawberry Shake": {
+          "price": 100,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 79,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,strawberry,shake?lock=10112"
+        },
+        "Cold Coffee": {
+          "price": 90,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 92,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10113"
+        },
+        "Lassi": {
+          "price": 60,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,lassi?lock=10114"
+        }
+      }
+    },
+    {
+      "id": "blue-tokai",
+      "name": "Blue Tokai",
+      "menu": {
+        "Espresso": {
+          "price": 100,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,espresso?lock=10116"
+        },
+        "Cappuccino": {
+          "price": 160,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,cappuccino?lock=10117"
+        },
+        "Cafe Mocha": {
+          "price": 190,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 98,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,cafe,mocha?lock=10118"
+        },
+        "Classic Cold Brew": {
+          "price": 180,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 106,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,classic,cold,brew?lock=10119"
+        },
+        "Banana Bread": {
+          "price": 120,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,banana,bread?lock=10120"
+        },
+        "Pour Over": {
+          "price": 170,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 74,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,pour,over?lock=10121"
+        },
+        "Flat White": {
+          "price": 170,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,flat,white?lock=10122"
+        },
+        "Iced Mocha": {
+          "price": 200,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,iced,mocha?lock=10123"
+        },
+        "Croissant": {
+          "price": 140,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 62,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,croissant?lock=10124"
+        },
+        "Chocolate Chip Cookie": {
+          "price": 90,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chocolate,chip,cookie?lock=10125"
+        },
+        "Affogato": {
+          "price": 210,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 57,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,affogato?lock=10126"
+        },
+        "Blueberry Muffin": {
+          "price": 130,
+          "category": "Bakery",
+          "isVeg": true,
+          "totalSales": 66,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,blueberry,muffin?lock=10127"
+        }
+      }
+    },
+    {
+      "id": "chai-vyanjan",
+      "name": "Chai Vyanjan",
+      "menu": {
+        "Masala Chai": {
+          "price": 30,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 245,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,masala,chai?lock=10129"
+        },
+        "Adrak Chai": {
+          "price": 35,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 212,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,adrak,chai?lock=10130"
+        },
+        "Kulhad Chai": {
+          "price": 45,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 187,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,kulhad,chai?lock=10131"
+        },
+        "Samosa": {
+          "price": 25,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 198,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,samosa?lock=10132"
+        },
+        "Paneer Pakora": {
+          "price": 90,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 103,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,paneer,pakora?lock=10133"
+        },
+        "Elaichi Chai": {
+          "price": 35,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 176,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,elaichi,chai?lock=10134"
+        },
+        "Lemon Tea": {
+          "price": 30,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 154,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,lemon,tea?lock=10135"
+        },
+        "Bread Pakora": {
+          "price": 40,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 189,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,bread,pakora?lock=10136"
+        },
+        "Veg Maggi": {
+          "price": 50,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 221,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,veg,maggi?lock=10137"
+        },
+        "Masala Maggi": {
+          "price": 60,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 207,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,masala,maggi?lock=10138"
+        },
+        "Bun Samosa": {
+          "price": 45,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 138,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,bun,samosa?lock=10139"
+        },
+        "Poha": {
+          "price": 40,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 126,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,poha?lock=10140"
+        }
+      }
+    },
+    {
+      "id": "haveli",
+      "name": "The Haveli",
+      "menu": {
+        "Paneer Butter Masala": {
+          "price": 220,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,butter,masala?lock=10142"
+        },
+        "Dal Makhani": {
+          "price": 190,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 126,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,dal,makhani?lock=10143"
+        },
+        "Butter Naan": {
+          "price": 45,
+          "category": "Breads",
+          "isVeg": true,
+          "totalSales": 205,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,butter,naan?lock=10144"
+        },
+        "Veg Biryani": {
+          "price": 180,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,biryani?lock=10145"
+        },
+        "Chicken Biryani": {
+          "price": 240,
+          "category": "Rice",
+          "isVeg": false,
+          "totalSales": 89,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chicken,biryani?lock=10146"
+        },
+        "Shahi Paneer": {
+          "price": 230,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,shahi,paneer?lock=10147"
+        },
+        "Kadai Paneer": {
+          "price": 220,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,kadai,paneer?lock=10148"
+        },
+        "Butter Chicken": {
+          "price": 280,
+          "category": "Main Course",
+          "isVeg": false,
+          "totalSales": 94,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,butter,chicken?lock=10149"
+        },
+        "Garlic Naan": {
+          "price": 60,
+          "category": "Breads",
+          "isVeg": true,
+          "totalSales": 178,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,garlic,naan?lock=10150"
+        },
+        "Tandoori Roti": {
+          "price": 25,
+          "category": "Breads",
+          "isVeg": true,
+          "totalSales": 196,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,tandoori,roti?lock=10151"
+        },
+        "Jeera Rice": {
+          "price": 110,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,jeera,rice?lock=10152"
+        },
+        "Gulab Jamun": {
+          "price": 60,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,gulab,jamun?lock=10153"
+        }
+      }
+    },
+    {
+      "id": "wow-momos",
+      "name": "Wow-momos",
+      "menu": {
+        "Steamed Veg Momos": {
+          "price": 90,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 198,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,steamed,veg,momos?lock=10155"
+        },
+        "Paneer Momos": {
+          "price": 120,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,momos?lock=10156"
+        },
+        "Fried Veg Momos": {
+          "price": 110,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 156,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,fried,veg,momos?lock=10157"
+        },
+        "Chicken Momos": {
+          "price": 140,
+          "category": "Momos",
+          "isVeg": false,
+          "totalSales": 128,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chicken,momos?lock=10158"
+        },
+        "Kurkure Momos": {
+          "price": 150,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 117,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,kurkure,momos?lock=10159"
+        },
+        "Tandoori Momos": {
+          "price": 160,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 134,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,tandoori,momos?lock=10160"
+        },
+        "Cheese Corn Momos": {
+          "price": 140,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cheese,corn,momos?lock=10161"
+        },
+        "Afghani Momos": {
+          "price": 170,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 96,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,afghani,momos?lock=10162"
+        },
+        "Chicken Tandoori Momos": {
+          "price": 180,
+          "category": "Momos",
+          "isVeg": false,
+          "totalSales": 101,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,chicken,tandoori,momos?lock=10163"
+        },
+        "Momo Platter": {
+          "price": 250,
+          "category": "Combos",
+          "isVeg": true,
+          "totalSales": 72,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,momo,platter?lock=10164"
+        },
+        "Spicy Schezwan Momos": {
+          "price": 130,
+          "category": "Momos",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,spicy,schezwan,momos?lock=10165"
+        },
+        "Veg Spring Roll": {
+          "price": 100,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,spring,roll?lock=10166"
+        }
+      }
+    },
+    {
+      "id": "square-1",
+      "name": "Square 1",
+      "menu": {
+        "Veg Pizza": {
+          "price": 180,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 155,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,pizza?lock=10168"
+        },
+        "Paneer Tikka Pizza": {
+          "price": 230,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,tikka,pizza?lock=10169"
+        },
+        "Veg Hakka Noodles": {
+          "price": 140,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 114,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,hakka,noodles?lock=10170"
+        },
+        "Chole Kulcha": {
+          "price": 110,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 167,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chole,kulcha?lock=10171"
+        },
+        "Mango Shake": {
+          "price": 90,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 93,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mango,shake?lock=10172"
+        },
+        "Cheese Burst Pizza": {
+          "price": 260,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cheese,burst,pizza?lock=10173"
+        },
+        "Veg Manchurian": {
+          "price": 150,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,manchurian?lock=10174"
+        },
+        "Schezwan Noodles": {
+          "price": 150,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,schezwan,noodles?lock=10175"
+        },
+        "Amritsari Chole": {
+          "price": 120,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 134,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,amritsari,chole?lock=10176"
+        },
+        "Chocolate Shake": {
+          "price": 110,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chocolate,shake?lock=10177"
+        },
+        "Garlic Breadsticks": {
+          "price": 120,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 142,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,garlic,breadsticks?lock=10178"
+        },
+        "Veg Fried Rice": {
+          "price": 130,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 106,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,fried,rice?lock=10179"
+        }
+      }
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's",
+      "menu": {
+        "Margherita Pizza": {
+          "price": 99,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 230,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,margherita,pizza?lock=10181"
+        },
+        "Farmhouse Pizza": {
+          "price": 249,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 154,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,farmhouse,pizza?lock=10182"
+        },
+        "Garlic Bread": {
+          "price": 109,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 178,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,garlic,bread?lock=10183"
+        },
+        "Peppy Paneer Pizza": {
+          "price": 229,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,peppy,paneer,pizza?lock=10184"
+        },
+        "Cheese Burst Pizza": {
+          "price": 279,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,cheese,burst,pizza?lock=10185"
+        },
+        "Veg Extravaganza Pizza": {
+          "price": 299,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,veg,extravaganza,pizza?lock=10186"
+        },
+        "Chicken Dominator Pizza": {
+          "price": 349,
+          "category": "Pizza",
+          "isVeg": false,
+          "totalSales": 98,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,chicken,dominator,pizza?lock=10187"
+        },
+        "Stuffed Garlic Bread": {
+          "price": 149,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 156,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,stuffed,garlic,bread?lock=10188"
+        },
+        "Choco Lava Cake": {
+          "price": 99,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 187,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,choco,lava,cake?lock=10189"
+        },
+        "Taco Mexicana Veg": {
+          "price": 129,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,taco,mexicana,veg?lock=10190"
+        },
+        "Pasta Italiano": {
+          "price": 189,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,pasta,italiano?lock=10191"
+        },
+        "Cold Drink": {
+          "price": 60,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 176,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,cold,drink?lock=10192"
+        }
+      }
+    },
+    {
+      "id": "keventers",
+      "name": "Keventers",
+      "menu": {
+        "Classic Vanilla Shake": {
+          "price": 149,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 120,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,classic,vanilla,shake?lock=10194"
+        },
+        "Oreo Shake": {
+          "price": 179,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,oreo,shake?lock=10195"
+        },
+        "Mango Shake": {
+          "price": 159,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 98,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,mango,shake?lock=10196"
+        },
+        "Chocolate Shake": {
+          "price": 169,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 134,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,chocolate,shake?lock=10197"
+        },
+        "Strawberry Shake": {
+          "price": 159,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 106,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,strawberry,shake?lock=10198"
+        },
+        "Kitkat Shake": {
+          "price": 189,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,kitkat,shake?lock=10199"
+        },
+        "Butterscotch Shake": {
+          "price": 169,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 92,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,butterscotch,shake?lock=10200"
+        },
+        "Nutella Shake": {
+          "price": 199,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,nutella,shake?lock=10201"
+        },
+        "Cold Coffee Shake": {
+          "price": 159,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 113,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee,shake?lock=10202"
+        },
+        "Brownie Shake": {
+          "price": 189,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 87,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,brownie,shake?lock=10203"
+        }
+      }
+    },
+    {
+      "id": "speedy-chow",
+      "name": "Speedy Chow",
+      "menu": {
+        "Veg Hakka Noodles": {
+          "price": 120,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 135,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,hakka,noodles?lock=10205"
+        },
+        "Chilli Paneer": {
+          "price": 160,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chilli,paneer?lock=10206"
+        },
+        "Fried Rice": {
+          "price": 130,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 114,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,fried,rice?lock=10207"
+        },
+        "Schezwan Fried Rice": {
+          "price": 140,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 123,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,schezwan,fried,rice?lock=10208"
+        },
+        "Veg Manchurian": {
+          "price": 150,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,manchurian?lock=10209"
+        },
+        "Chilli Chicken": {
+          "price": 180,
+          "category": "Chinese",
+          "isVeg": false,
+          "totalSales": 96,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chilli,chicken?lock=10210"
+        },
+        "Chicken Hakka Noodles": {
+          "price": 160,
+          "category": "Chinese",
+          "isVeg": false,
+          "totalSales": 89,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chicken,hakka,noodles?lock=10211"
+        },
+        "Honey Chilli Potato": {
+          "price": 130,
+          "category": "Chinese",
+          "isVeg": true,
+          "totalSales": 147,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,honey,chilli,potato?lock=10212"
+        },
+        "Spring Roll": {
+          "price": 100,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,spring,roll?lock=10213"
+        },
+        "Veg Soup": {
+          "price": 80,
+          "category": "Soups",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,veg,soup?lock=10214"
+        },
+        "Hot & Sour Soup": {
+          "price": 90,
+          "category": "Soups",
+          "isVeg": true,
+          "totalSales": 84,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,hot,sour,soup?lock=10215"
+        }
+      }
+    },
+    {
+      "id": "venkys",
+      "name": "Venky's",
+      "menu": {
+        "Chicken Popcorn": {
+          "price": 130,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 132,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chicken,popcorn?lock=10217"
+        },
+        "Chicken Nuggets": {
+          "price": 150,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 107,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,chicken,nuggets?lock=10218"
+        },
+        "Veg Patty": {
+          "price": 60,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.0,
+          "image": "https://loremflickr.com/640/480/food,veg,patty?lock=10219"
+        },
+        "Chicken Wings": {
+          "price": 180,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 114,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chicken,wings?lock=10220"
+        },
+        "Chicken Strips": {
+          "price": 170,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 98,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chicken,strips?lock=10221"
+        },
+        "Chicken Sausage": {
+          "price": 90,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 121,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,chicken,sausage?lock=10222"
+        },
+        "Chicken Seekh Kebab": {
+          "price": 160,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 93,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chicken,seekh,kebab?lock=10223"
+        },
+        "Fish Fingers": {
+          "price": 190,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 76,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,fish,fingers?lock=10224"
+        },
+        "Veg Cutlet": {
+          "price": 70,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 85,
+          "averageRating": 4.1,
+          "image": "https://loremflickr.com/640/480/food,veg,cutlet?lock=10225"
+        },
+        "Peri Peri Chicken Popcorn": {
+          "price": 150,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 104,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,peri,peri,chicken,popcorn?lock=10226"
+        }
+      }
+    },
+    {
+      "id": "lapinoz-pizza",
+      "name": "La Pino'z Pizza",
+      "menu": {
+        "Cheese Pizza": {
+          "price": 149,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 141,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cheese,pizza?lock=10228"
+        },
+        "Farm Villa Pizza": {
+          "price": 249,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,farm,villa,pizza?lock=10229"
+        },
+        "Paneer Tikka Pizza": {
+          "price": 269,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 96,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,paneer,tikka,pizza?lock=10230"
+        },
+        "Margherita Pizza": {
+          "price": 129,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 162,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,margherita,pizza?lock=10231"
+        },
+        "Makhani Paneer Pizza": {
+          "price": 279,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,makhani,paneer,pizza?lock=10232"
+        },
+        "Peri Peri Paneer Pizza": {
+          "price": 269,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,peri,peri,paneer,pizza?lock=10233"
+        },
+        "Garlic Breadsticks": {
+          "price": 129,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 134,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,garlic,breadsticks?lock=10234"
+        },
+        "White Sauce Pasta": {
+          "price": 199,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,white,sauce,pasta?lock=10235"
+        },
+        "Red Sauce Pasta": {
+          "price": 189,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 93,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,red,sauce,pasta?lock=10236"
+        },
+        "Choco Lava Cake": {
+          "price": 99,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 126,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,choco,lava,cake?lock=10237"
+        },
+        "Cheese Garlic Bread": {
+          "price": 159,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cheese,garlic,bread?lock=10238"
+        }
+      }
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "menu": {
+        "Veg Biryani": {
+          "price": 150,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 123,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,biryani?lock=10240"
+        },
+        "Paneer Biryani": {
+          "price": 180,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,paneer,biryani?lock=10241"
+        },
+        "Chicken Biryani": {
+          "price": 210,
+          "category": "Rice",
+          "isVeg": false,
+          "totalSales": 114,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chicken,biryani?lock=10242"
+        },
+        "Hyderabadi Chicken Biryani": {
+          "price": 240,
+          "category": "Rice",
+          "isVeg": false,
+          "totalSales": 101,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,hyderabadi,chicken,biryani?lock=10243"
+        },
+        "Egg Biryani": {
+          "price": 160,
+          "category": "Rice",
+          "isVeg": false,
+          "totalSales": 96,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,egg,biryani?lock=10244"
+        },
+        "Mutton Biryani": {
+          "price": 280,
+          "category": "Rice",
+          "isVeg": false,
+          "totalSales": 78,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,mutton,biryani?lock=10245"
+        },
+        "Veg Dum Biryani": {
+          "price": 170,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 92,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,veg,dum,biryani?lock=10246"
+        },
+        "Boondi Raita": {
+          "price": 40,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 138,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,boondi,raita?lock=10247"
+        },
+        "Mirchi Ka Salan": {
+          "price": 50,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mirchi,ka,salan?lock=10248"
+        },
+        "Chicken 65": {
+          "price": 180,
+          "category": "Snacks",
+          "isVeg": false,
+          "totalSales": 107,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chicken,65?lock=10249"
+        }
+      }
+    },
+    {
+      "id": "healthy-wave",
+      "name": "The Healthy Wave",
+      "menu": {
+        "Sprout Salad": {
+          "price": 110,
+          "category": "Healthy Meals",
+          "isVeg": true,
+          "totalSales": 73,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,sprout,salad?lock=10251"
+        },
+        "Paneer Wrap": {
+          "price": 140,
+          "category": "Healthy Meals",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,paneer,wrap?lock=10252"
+        },
+        "Fruit Bowl": {
+          "price": 100,
+          "category": "Healthy Meals",
+          "isVeg": true,
+          "totalSales": 82,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,fruit,bowl?lock=10253"
+        },
+        "Grilled Veg Salad": {
+          "price": 130,
+          "category": "Salads",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,grilled,veg,salad?lock=10254"
+        },
+        "Quinoa Bowl": {
+          "price": 160,
+          "category": "Healthy Meals",
+          "isVeg": true,
+          "totalSales": 58,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,quinoa,bowl?lock=10255"
+        },
+        "Oats Smoothie": {
+          "price": 120,
+          "category": "Smoothies",
+          "isVeg": true,
+          "totalSales": 76,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,oats,smoothie?lock=10256"
+        },
+        "Banana Peanut Smoothie": {
+          "price": 130,
+          "category": "Smoothies",
+          "isVeg": true,
+          "totalSales": 64,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,banana,peanut,smoothie?lock=10257"
+        },
+        "Grilled Chicken Salad": {
+          "price": 180,
+          "category": "Salads",
+          "isVeg": false,
+          "totalSales": 71,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,grilled,chicken,salad?lock=10258"
+        },
+        "Hummus & Pita": {
+          "price": 140,
+          "category": "Healthy Meals",
+          "isVeg": true,
+          "totalSales": 55,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,hummus,pita?lock=10259"
+        },
+        "Detox Green Juice": {
+          "price": 100,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 68,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,detox,green,juice?lock=10260"
+        }
+      }
+    },
+    {
+      "id": "chai-nagri",
+      "name": "Chai Nagri",
+      "menu": {
+        "Masala Chai": {
+          "price": 25,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 166,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,masala,chai?lock=10262"
+        },
+        "Ginger Tea": {
+          "price": 30,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,ginger,tea?lock=10263"
+        },
+        "Bun Maska": {
+          "price": 45,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,bun,maska?lock=10264"
+        },
+        "Kulhad Chai": {
+          "price": 40,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 158,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,kulhad,chai?lock=10265"
+        },
+        "Green Tea": {
+          "price": 35,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,green,tea?lock=10266"
+        },
+        "Maggi": {
+          "price": 50,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 189,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,maggi?lock=10267"
+        },
+        "Veg Sandwich": {
+          "price": 60,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 114,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,sandwich?lock=10268"
+        },
+        "Aloo Samosa": {
+          "price": 20,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 176,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,aloo,samosa?lock=10269"
+        },
+        "Cold Coffee": {
+          "price": 80,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,cold,coffee?lock=10270"
+        },
+        "Bread Pakora": {
+          "price": 35,
+          "category": "Snacks",
+          "isVeg": true,
+          "totalSales": 133,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,bread,pakora?lock=10271"
+        }
+      }
+    },
+    {
+      "id": "sip-stop",
+      "name": "Sip Stop",
+      "menu": {
+        "Lemon Iced Tea": {
+          "price": 70,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,lemon,iced,tea?lock=10273"
+        },
+        "Blue Lagoon": {
+          "price": 90,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 98,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,blue,lagoon?lock=10274"
+        },
+        "Watermelon Cooler": {
+          "price": 85,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 87,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,watermelon,cooler?lock=10275"
+        },
+        "Virgin Mojito": {
+          "price": 90,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,virgin,mojito?lock=10276"
+        },
+        "Peach Iced Tea": {
+          "price": 80,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,peach,iced,tea?lock=10277"
+        },
+        "Green Apple Mocktail": {
+          "price": 95,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,green,apple,mocktail?lock=10278"
+        },
+        "Fresh Lime Soda": {
+          "price": 60,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 138,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,fresh,lime,soda?lock=10279"
+        },
+        "Orange Cooler": {
+          "price": 85,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 76,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,orange,cooler?lock=10280"
+        },
+        "Masala Soda": {
+          "price": 50,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,masala,soda?lock=10281"
+        },
+        "Cranberry Fizz": {
+          "price": 100,
+          "category": "Mocktails",
+          "isVeg": true,
+          "totalSales": 67,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,cranberry,fizz?lock=10282"
+        }
+      }
+    },
+    {
+      "id": "cakier",
+      "name": "Cakier",
+      "menu": {
+        "Chocolate Pastry": {
+          "price": 90,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 132,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chocolate,pastry?lock=10284"
+        },
+        "Red Velvet Pastry": {
+          "price": 110,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 104,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,red,velvet,pastry?lock=10285"
+        },
+        "Chocolate Truffle Cake": {
+          "price": 650,
+          "category": "Cakes",
+          "isVeg": true,
+          "totalSales": 41,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,chocolate,truffle,cake?lock=10286"
+        },
+        "Black Forest Pastry": {
+          "price": 100,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,black,forest,pastry?lock=10287"
+        },
+        "Pineapple Pastry": {
+          "price": 90,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,pineapple,pastry?lock=10288"
+        },
+        "Butterscotch Pastry": {
+          "price": 100,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,butterscotch,pastry?lock=10289"
+        },
+        "Blueberry Cheesecake": {
+          "price": 160,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 72,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,blueberry,cheesecake?lock=10290"
+        },
+        "Red Velvet Cake": {
+          "price": 700,
+          "category": "Cakes",
+          "isVeg": true,
+          "totalSales": 38,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,red,velvet,cake?lock=10291"
+        },
+        "Vanilla Cupcake": {
+          "price": 60,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 124,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,vanilla,cupcake?lock=10292"
+        },
+        "Choco Chip Cookie": {
+          "price": 50,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 141,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,choco,chip,cookie?lock=10293"
+        }
+      }
+    },
+    {
+      "id": "panjaab-13",
+      "name": "Panjaab 13",
+      "menu": {
+        "Amritsari Kulcha": {
+          "price": 120,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 126,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,amritsari,kulcha?lock=10295"
+        },
+        "Chole Kulche": {
+          "price": 100,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 145,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chole,kulche?lock=10296"
+        },
+        "Lassi": {
+          "price": 60,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,lassi?lock=10297"
+        },
+        "Paneer Kulcha": {
+          "price": 140,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,kulcha?lock=10298"
+        },
+        "Aloo Kulcha": {
+          "price": 100,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,aloo,kulcha?lock=10299"
+        },
+        "Sarson Ka Saag": {
+          "price": 160,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,sarson,ka,saag?lock=10300"
+        },
+        "Makki Di Roti": {
+          "price": 40,
+          "category": "Breads",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,makki,di,roti?lock=10301"
+        },
+        "Dal Makhani": {
+          "price": 170,
+          "category": "Main Course",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,dal,makhani?lock=10302"
+        },
+        "Punjabi Thali": {
+          "price": 220,
+          "category": "Thali",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,punjabi,thali?lock=10303"
+        },
+        "Sweet Lassi": {
+          "price": 70,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,sweet,lassi?lock=10304"
+        }
+      }
+    },
+    {
+      "id": "south-circle",
+      "name": "The South Circle",
+      "menu": {
+        "Masala Dosa": {
+          "price": 100,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 154,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,masala,dosa?lock=10306"
+        },
+        "Idli Sambhar": {
+          "price": 70,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 122,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,idli,sambhar?lock=10307"
+        },
+        "Veg Uttapam": {
+          "price": 110,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,veg,uttapam?lock=10308"
+        },
+        "Plain Dosa": {
+          "price": 80,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,plain,dosa?lock=10309"
+        },
+        "Rava Dosa": {
+          "price": 110,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 96,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,rava,dosa?lock=10310"
+        },
+        "Mysore Masala Dosa": {
+          "price": 120,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,mysore,masala,dosa?lock=10311"
+        },
+        "Medu Vada": {
+          "price": 60,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,medu,vada?lock=10312"
+        },
+        "Onion Uttapam": {
+          "price": 110,
+          "category": "South Indian",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,onion,uttapam?lock=10313"
+        },
+        "Filter Coffee": {
+          "price": 50,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 143,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,filter,coffee?lock=10314"
+        },
+        "Curd Rice": {
+          "price": 90,
+          "category": "Rice",
+          "isVeg": true,
+          "totalSales": 72,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,curd,rice?lock=10315"
+        }
+      }
+    },
+    {
+      "id": "house-of-kulcha",
+      "name": "House of Kulcha",
+      "menu": {
+        "Aloo Kulcha": {
+          "price": 90,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 113,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,aloo,kulcha?lock=10317"
+        },
+        "Paneer Kulcha": {
+          "price": 130,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 96,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,kulcha?lock=10318"
+        },
+        "Chole Kulcha Combo": {
+          "price": 150,
+          "category": "Combos",
+          "isVeg": true,
+          "totalSales": 105,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,chole,kulcha,combo?lock=10319"
+        },
+        "Onion Kulcha": {
+          "price": 100,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,onion,kulcha?lock=10320"
+        },
+        "Mixed Kulcha": {
+          "price": 120,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 79,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,mixed,kulcha?lock=10321"
+        },
+        "Amritsari Kulcha": {
+          "price": 130,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,amritsari,kulcha?lock=10322"
+        },
+        "Paneer Kulcha Combo": {
+          "price": 170,
+          "category": "Combos",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,kulcha,combo?lock=10323"
+        },
+        "Lassi": {
+          "price": 60,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,lassi?lock=10324"
+        },
+        "Chana Masala": {
+          "price": 90,
+          "category": "North Indian",
+          "isVeg": true,
+          "totalSales": 76,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,chana,masala?lock=10325"
+        },
+        "Masala Chaas": {
+          "price": 40,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,masala,chaas?lock=10326"
+        }
+      }
+    },
+    {
+      "id": "chaap-grill",
+      "name": "Chaap & Grill",
+      "menu": {
+        "Malai Chaap": {
+          "price": 160,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,malai,chaap?lock=10328"
+        },
+        "Afghani Chaap": {
+          "price": 170,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,afghani,chaap?lock=10329"
+        },
+        "Masala Chaap Roll": {
+          "price": 120,
+          "category": "Rolls",
+          "isVeg": true,
+          "totalSales": 86,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,masala,chaap,roll?lock=10330"
+        },
+        "Tandoori Chaap": {
+          "price": 170,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,tandoori,chaap?lock=10331"
+        },
+        "Achari Chaap": {
+          "price": 170,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,achari,chaap?lock=10332"
+        },
+        "Chaap Tikka": {
+          "price": 160,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chaap,tikka?lock=10333"
+        },
+        "Malai Chaap Roll": {
+          "price": 130,
+          "category": "Rolls",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,malai,chaap,roll?lock=10334"
+        },
+        "Afghani Chaap Roll": {
+          "price": 140,
+          "category": "Rolls",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,afghani,chaap,roll?lock=10335"
+        },
+        "Paneer Tikka": {
+          "price": 180,
+          "category": "Tandoori",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,tikka?lock=10336"
+        },
+        "Mint Chutney Combo": {
+          "price": 30,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 112,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,mint,chutney,combo?lock=10337"
+        }
+      }
+    },
+    {
+      "id": "indian-chaat-bhandaar",
+      "name": "Indian Chaat Bhandaar",
+      "menu": {
+        "Aloo Tikki Chaat": {
+          "price": 70,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 139,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,aloo,tikki,chaat?lock=10339"
+        },
+        "Papdi Chaat": {
+          "price": 80,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 127,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,papdi,chaat?lock=10340"
+        },
+        "Golgappe": {
+          "price": 50,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 181,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,golgappe?lock=10341"
+        },
+        "Dahi Bhalla": {
+          "price": 80,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 104,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,dahi,bhalla?lock=10342"
+        },
+        "Raj Kachori": {
+          "price": 90,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 92,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,raj,kachori?lock=10343"
+        },
+        "Bhel Puri": {
+          "price": 60,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,bhel,puri?lock=10344"
+        },
+        "Sev Puri": {
+          "price": 70,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,sev,puri?lock=10345"
+        },
+        "Samosa Chaat": {
+          "price": 80,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 134,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,samosa,chaat?lock=10346"
+        },
+        "Tikki Chole": {
+          "price": 90,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,tikki,chole?lock=10347"
+        },
+        "Dahi Puri": {
+          "price": 70,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 101,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,dahi,puri?lock=10348"
+        }
+      }
+    },
+    {
+      "id": "paratha-corner",
+      "name": "Paratha Corner",
+      "menu": {
+        "Aloo Paratha": {
+          "price": 70,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 148,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,aloo,paratha?lock=10350"
+        },
+        "Paneer Paratha": {
+          "price": 110,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 116,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,paneer,paratha?lock=10351"
+        },
+        "Mix Paratha": {
+          "price": 100,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 89,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,mix,paratha?lock=10352"
+        },
+        "Gobhi Paratha": {
+          "price": 80,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 102,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,gobhi,paratha?lock=10353"
+        },
+        "Onion Paratha": {
+          "price": 80,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 94,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,onion,paratha?lock=10354"
+        },
+        "Pyaaz Cheese Paratha": {
+          "price": 120,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,pyaaz,cheese,paratha?lock=10355"
+        },
+        "Methi Paratha": {
+          "price": 80,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 71,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,methi,paratha?lock=10356"
+        },
+        "Egg Paratha": {
+          "price": 100,
+          "category": "Parathas",
+          "isVeg": false,
+          "totalSales": 88,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,egg,paratha?lock=10357"
+        },
+        "Lachha Paratha": {
+          "price": 60,
+          "category": "Parathas",
+          "isVeg": true,
+          "totalSales": 109,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,lachha,paratha?lock=10358"
+        },
+        "Masala Chaas": {
+          "price": 40,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 118,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,masala,chaas?lock=10359"
+        }
+      }
+    },
+    {
+      "id": "cremeo",
+      "name": "Cremeo",
+      "menu": {
+        "Classic Cold Coffee": {
+          "price": 110,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 93,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,classic,cold,coffee?lock=10361"
+        },
+        "Chocolate Shake": {
+          "price": 130,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,chocolate,shake?lock=10362"
+        },
+        "Brownie": {
+          "price": 90,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 62,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,brownie?lock=10363"
+        },
+        "Oreo Shake": {
+          "price": 140,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,oreo,shake?lock=10364"
+        },
+        "Kitkat Shake": {
+          "price": 150,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 84,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,kitkat,shake?lock=10365"
+        },
+        "Hot Chocolate": {
+          "price": 110,
+          "category": "Hot Beverages",
+          "isVeg": true,
+          "totalSales": 71,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,hot,chocolate?lock=10366"
+        },
+        "Brownie Sundae": {
+          "price": 160,
+          "category": "Sundaes",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,brownie,sundae?lock=10367"
+        },
+        "Vanilla Shake": {
+          "price": 120,
+          "category": "Shakes",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,vanilla,shake?lock=10368"
+        },
+        "Choco Lava Cake": {
+          "price": 120,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,choco,lava,cake?lock=10369"
+        },
+        "Iced Mocha": {
+          "price": 140,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 66,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,iced,mocha?lock=10370"
+        }
+      }
+    },
+    {
+      "id": "basil",
+      "name": "Basil",
+      "menu": {
+        "Margherita Pizza": {
+          "price": 190,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 84,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,margherita,pizza?lock=10372"
+        },
+        "Pesto Pasta": {
+          "price": 210,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 72,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,pesto,pasta?lock=10373"
+        },
+        "Garlic Bread": {
+          "price": 100,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,garlic,bread?lock=10374"
+        },
+        "Alfredo Pasta": {
+          "price": 220,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 79,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,alfredo,pasta?lock=10375"
+        },
+        "Arrabbiata Pasta": {
+          "price": 200,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 68,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,arrabbiata,pasta?lock=10376"
+        },
+        "Veg Lasagna": {
+          "price": 240,
+          "category": "Pasta",
+          "isVeg": true,
+          "totalSales": 57,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,veg,lasagna?lock=10377"
+        },
+        "Mushroom Pizza": {
+          "price": 220,
+          "category": "Pizza",
+          "isVeg": true,
+          "totalSales": 63,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,mushroom,pizza?lock=10378"
+        },
+        "Cheese Garlic Bread": {
+          "price": 140,
+          "category": "Sides",
+          "isVeg": true,
+          "totalSales": 88,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,cheese,garlic,bread?lock=10379"
+        },
+        "Minestrone Soup": {
+          "price": 110,
+          "category": "Soups",
+          "isVeg": true,
+          "totalSales": 52,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,minestrone,soup?lock=10380"
+        },
+        "Tiramisu": {
+          "price": 180,
+          "category": "Desserts",
+          "isVeg": true,
+          "totalSales": 49,
+          "averageRating": 4.7,
+          "image": "https://loremflickr.com/640/480/food,tiramisu?lock=10381"
+        }
+      }
+    },
+    {
+      "id": "golzaa",
+      "name": "Golzaa",
+      "menu": {
+        "Gol Gappe": {
+          "price": 50,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 121,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,gol,gappe?lock=10383"
+        },
+        "Papdi Chaat": {
+          "price": 80,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 78,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,papdi,chaat?lock=10384"
+        },
+        "Dahi Bhalla": {
+          "price": 90,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 69,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,dahi,bhalla?lock=10385"
+        },
+        "Aloo Tikki": {
+          "price": 60,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 108,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,aloo,tikki?lock=10386"
+        },
+        "Bhalla Papdi": {
+          "price": 90,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 72,
+          "averageRating": 4.4,
+          "image": "https://loremflickr.com/640/480/food,bhalla,papdi?lock=10387"
+        },
+        "Raj Kachori": {
+          "price": 100,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 64,
+          "averageRating": 4.5,
+          "image": "https://loremflickr.com/640/480/food,raj,kachori?lock=10388"
+        },
+        "Pani Puri Platter": {
+          "price": 80,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 97,
+          "averageRating": 4.6,
+          "image": "https://loremflickr.com/640/480/food,pani,puri,platter?lock=10389"
+        },
+        "Sev Puri": {
+          "price": 70,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 83,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,sev,puri?lock=10390"
+        },
+        "Bhel Puri": {
+          "price": 60,
+          "category": "Chaat",
+          "isVeg": true,
+          "totalSales": 91,
+          "averageRating": 4.3,
+          "image": "https://loremflickr.com/640/480/food,bhel,puri?lock=10391"
+        },
+        "Masala Chaas": {
+          "price": 40,
+          "category": "Cold Beverages",
+          "isVeg": true,
+          "totalSales": 86,
+          "averageRating": 4.2,
+          "image": "https://loremflickr.com/640/480/food,masala,chaas?lock=10392"
+        }
+      }
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

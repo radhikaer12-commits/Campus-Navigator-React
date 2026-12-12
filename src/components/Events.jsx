@@ -1,5 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useAuth } from "../Context/AuthContext";
+import { getProfileStorageKey } from "../utils/profileStorage";
 import "./Events.css";
 
 const EVENTS_API = "http://localhost:3002/events";
@@ -70,7 +72,26 @@ function formatTime(time) {
     });
 }
 
+function getEventStartAt(event) {
+    return new Date(`${event.date}T${event.startTime || "00:00"}:00`).getTime();
+}
+
+function readReminders(key) {
+    try {
+        const saved = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(saved) ? saved : [];
+    } catch {
+        return [];
+    }
+}
+
+function normalizeEmail(email) {
+    return email.trim().toLowerCase();
+}
+
 export default function Events() {
+
+    const { User } = useAuth();
 
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -87,6 +108,107 @@ export default function Events() {
 
     const [registering, setRegistering] = useState(false);
     const [registrationMessage, setRegistrationMessage] = useState("");
+    const [reminderMessage, setReminderMessage] = useState("");
+    const [registrations, setRegistrations] = useState([]);
+    const [registrationsLoaded, setRegistrationsLoaded] = useState(false);
+    const [reminderConfirmation, setReminderConfirmation] = useState(null);
+
+    const registrationEmail = User?.email || localStorage.getItem("eventStudentEmail") || "";
+    const remindersKey = getProfileStorageKey("event-reminders", User);
+
+    useEffect(() => {
+        if (!registrationEmail) {
+            setRegistrations([]);
+            setRegistrationsLoaded(true);
+            return;
+        }
+
+        let cancelled = false;
+        setRegistrationsLoaded(false);
+        fetch(REGISTRATIONS_API)
+            .then(response => {
+                if (!response.ok) throw new Error("Could not load registrations.");
+                return response.json();
+            })
+            .then(data => {
+                if (!cancelled) {
+                    const email = normalizeEmail(registrationEmail);
+                    setRegistrations(Array.isArray(data)
+                        ? data.filter(registration => normalizeEmail(registration.studentEmail || "") === email)
+                        : []);
+                }
+            })
+            .catch(() => { if (!cancelled) setRegistrations([]); })
+            .finally(() => { if (!cancelled) setRegistrationsLoaded(true); });
+
+        return () => { cancelled = true; };
+    }, [registrationEmail]);
+
+    const registeredEvents = useMemo(() => {
+        const eventIds = new Set(registrations.map(registration => String(registration.eventId)));
+        return events.filter(event => eventIds.has(String(event.id)));
+    }, [events, registrations]);
+    const registeredEventIds = useMemo(
+        () => new Set(registeredEvents.map(event => String(event.id))),
+        [registeredEvents]
+    );
+
+    const scheduleReminder = async (event, type) => {
+        if ("Notification" in window && Notification.permission === "default") {
+            try { await Notification.requestPermission(); } catch { /* In-app reminder still works. */ }
+        }
+
+        const dueAt = type === "registration-open"
+            ? new Date(event.registrationOpenAt).getTime()
+            : getEventStartAt(event) - 30 * 60 * 1000;
+        const expiresAt = type === "registration-open"
+            ? new Date(event.registrationCloseAt).getTime()
+            : dueAt + 30 * 60 * 1000;
+
+        if (!Number.isFinite(dueAt) || !Number.isFinite(expiresAt) || dueAt <= Date.now()) {
+            setReminderMessage(type === "registration-open"
+                ? "Registration has already opened."
+                : "This event starts in less than 30 minutes or has already started.");
+            return false;
+        }
+
+        const current = readReminders(remindersKey);
+        const reminderId = `${event.id}:${type}`;
+        const next = current.filter(item => item.id !== reminderId);
+        next.push({
+            id: reminderId,
+            eventId: event.id,
+            eventName: event.name,
+            type,
+            dueAt,
+            expiresAt,
+            sent: false
+        });
+        localStorage.setItem(remindersKey, JSON.stringify(next));
+        setReminderMessage("");
+        return true;
+    };
+
+    const handleNotifyClick = async event => {
+        if (await scheduleReminder(event, "event-start")) {
+            setReminderConfirmation({ event, type: "event-start" });
+        }
+    };
+
+    useEffect(() => {
+        if (!reminderConfirmation) return undefined;
+        const closeOnEscape = event => {
+            if (event.key === "Escape") setReminderConfirmation(null);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [reminderConfirmation]);
+
+    const handleRegistrationReminderClick = async event => {
+        if (await scheduleReminder(event, "registration-open")) {
+            setReminderConfirmation({ event, type: "registration-open" });
+        }
+    };
 
     // Fetch events
     useEffect(() => {
@@ -190,8 +312,9 @@ export default function Events() {
             setRegistrationMessage("");
 
             // Check for duplicate registration
+            const normalizedEmail = normalizeEmail(studentEmail);
             const existingResponse = await fetch(
-                `${REGISTRATIONS_API}?eventId=${selectedEvent.id}&studentEmail=${encodeURIComponent(studentEmail)}`
+                `${REGISTRATIONS_API}?eventId=${encodeURIComponent(selectedEvent.id)}`
             );
 
             if (!existingResponse.ok) {
@@ -199,8 +322,15 @@ export default function Events() {
             }
 
             const existingRegistrations = await existingResponse.json();
+            if (!Array.isArray(existingRegistrations)) {
+                throw new Error("Could not verify existing registration.");
+            }
 
-            if (existingRegistrations.length > 0) {
+            const alreadyRegistered = existingRegistrations.some(registration => (
+                normalizeEmail(registration.studentEmail || "") === normalizedEmail
+            ));
+
+            if (alreadyRegistered) {
                 setRegistrationMessage(
                     "You have already registered for this event."
                 );
@@ -217,7 +347,7 @@ export default function Events() {
                     eventId: selectedEvent.id,
                     eventName: selectedEvent.name,
                     studentName,
-                    studentEmail,
+                    studentEmail: normalizedEmail,
                     registeredAt: new Date().toISOString()
                 })
             });
@@ -225,6 +355,13 @@ export default function Events() {
             if (!response.ok) {
                 throw new Error("Registration failed.");
             }
+
+            const savedRegistration = await response.json();
+            localStorage.setItem("eventStudentEmail", normalizedEmail);
+            setRegistrations(previous => [
+                ...previous.filter(item => String(item.eventId) !== String(selectedEvent.id)),
+                savedRegistration
+            ]);
 
             // Update total registration count
             const updatedCount = selectedEvent.totalRegistrations + 1;
@@ -266,6 +403,7 @@ export default function Events() {
             setRegistrationMessage(
                 "You're registered! See you at the event."
             );
+            await scheduleReminder(selectedEvent, "event-start");
 
         } catch (err) {
             setRegistrationMessage(err.message);
@@ -321,6 +459,43 @@ export default function Events() {
                 </div>
 
             </header>
+
+            <section className="events-list-section registered-events-section">
+                <div className="events-list-heading">
+                    <h2>Your Registered Events</h2>
+                    <span>{registeredEvents.length} events</span>
+                </div>
+                {registeredEvents.length === 0 ? (
+                    <div className="no-events registered-events-empty">
+                        <i className="fa-regular fa-calendar-check"></i>
+                        <h3>No registered events yet</h3>
+                        <p>Events you register for will appear here.</p>
+                    </div>
+                ) : (
+                    <div className="events-grid">
+                        {registeredEvents.map(event => (
+                            <article className="event-card registered-event-card" key={event.id}>
+                                <div className="event-card-top">
+                                    <span className="event-category">{event.category}</span>
+                                    <span className="registration-status open">Registered</span>
+                                </div>
+                                <h3>{event.name}</h3>
+                                <div className="event-details">
+                                    <p><i className="fa-regular fa-calendar"></i><span>{event.day}, {formatDate(event.date)}</span></p>
+                                    <p><i className="fa-regular fa-clock"></i><span>{formatTime(event.startTime)}</span></p>
+                                    <p><i className="fa-solid fa-location-dot"></i><span>{event.location}</span></p>
+                                </div>
+                                <div className="event-actions">
+                                    <button className="remind-btn" onClick={() => handleNotifyClick(event)}>
+                                        <i className="fa-regular fa-bell"></i>
+                                        Notify Me
+                                    </button>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                )}
+            </section>
 
 
             {/* SEARCH AND FILTERS */}
@@ -481,11 +656,17 @@ export default function Events() {
                                         </div>
                                     )}
 
-                                    <div className={`registration-status ${registration.status}`}>
-                                        {registration.message}
+                                    <div className={`registration-status ${registeredEventIds.has(String(event.id)) ? "registered" : registration.status}`}>
+                                        {registeredEventIds.has(String(event.id))
+                                            ? "You have already registered"
+                                            : registration.message}
                                     </div>
 
-                                    {registration.status === "open" ?(
+                                    {registeredEventIds.has(String(event.id)) ? null : event.requiresRegistration && !registrationsLoaded ? (
+                                        <div className="event-actions">
+                                            <button className="remind-btn" disabled>Checking your registration...</button>
+                                        </div>
+                                    ) : registration.status === "open" ?(
                                         <button
                                             className="register-btn"
                                             onClick={() => handleRegisterClick(event)}
@@ -493,11 +674,19 @@ export default function Events() {
                                             Register Now
                                             <i className="fa-solid fa-arrow-right"></i>
                                         </button>
-                                    ) : (
-                                        <div>
-                                            <button>Remind Me</button>
+                                    ) : registration.status === "upcoming" ? (
+                                        <div className="event-actions">
+                                            <button className="remind-btn" onClick={() => handleRegistrationReminderClick(event)}>
+                                                Remind Me When Registration Opens
+                                            </button>
                                         </div>
-                                    )}
+                                    ) : registration.status === "not-required" ? (
+                                        <div className="event-actions">
+                                            <button className="remind-btn" onClick={() => handleNotifyClick(event)}>
+                                                Notify Me
+                                            </button>
+                                        </div>
+                                    ) : null}
 
                                 </article>
 
@@ -510,6 +699,10 @@ export default function Events() {
                 )}
 
             </section>
+
+            {reminderMessage && (
+                <p className="reminder-message" role="status">{reminderMessage}</p>
+            )}
 
             {/* REGISTRATION MODAL */}
 
@@ -598,6 +791,37 @@ export default function Events() {
 
                 </div>
 
+            )}
+
+            {reminderConfirmation && (
+                <div
+                    className="registration-overlay"
+                    onClick={() => setReminderConfirmation(null)}
+                >
+                    <div
+                        className="registration-modal reminder-confirmation-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="reminder-confirmation-title"
+                            onClick={event => event.stopPropagation()}
+                    >
+                        <button
+                            className="close-registration"
+                            aria-label="Close reminder confirmation"
+                            onClick={() => setReminderConfirmation(null)}
+                        >
+                            <i className="fa-solid fa-xmark"></i>
+                        </button>
+                        <i className="fa-regular fa-bell reminder-confirmation-icon"></i>
+                        <h2 id="reminder-confirmation-title">Reminder set</h2>
+                        <p>
+                            {reminderConfirmation.type === "registration-open"
+                                ? `You will be notified when registration opens for ${reminderConfirmation.event.name}.`
+                                : `You will be notified 30 minutes before ${reminderConfirmation.event.name} starts.`}
+                        </p>
+                        <button type="button" onClick={() => setReminderConfirmation(null)}>Got it</button>
+                    </div>
+                </div>
             )}
 
         </main>
