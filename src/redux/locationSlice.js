@@ -7,7 +7,7 @@ export const fetchLocations = createAsyncThunk(
     async (_, { rejectWithValue }) => {
         try {
             const response = await fetch(
-                "http://localhost:3000/locations"
+                "https://campus-navigator-react-production.up.railway.app/locations"
             );
 
             if (!response.ok) {

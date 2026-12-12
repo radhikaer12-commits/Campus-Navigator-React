@@ -7,7 +7,7 @@ function Userfeedback() {
 
     async function loadFeedbacks() {
         try {
-            const response = await fetch("http://localhost:3000/feedbacks");
+            const response = await fetch("https://campus-navigator-react-production.up.railway.app/feedbacks");
             if (!response.ok) throw new Error("Feedback request failed");
             const savedFeedbacks = await response.json();
             setFeedbacks(Array.isArray(savedFeedbacks) ? savedFeedbacks : []);
@@ -41,7 +41,7 @@ function Userfeedback() {
     async function handleDelete(id) {
         try {
             const response = await fetch(
-                `http://localhost:3000/feedbacks/${encodeURIComponent(id)}`,
+                `https://campus-navigator-react-production.up.railway.app/feedbacks/${encodeURIComponent(id)}`,
                 { method: "DELETE" }
             );
             if (!response.ok) throw new Error("Could not delete feedback");
