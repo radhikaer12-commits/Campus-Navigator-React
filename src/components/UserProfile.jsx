@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../Context/AuthContext';
 
-const USERS_URL = 'http://localhost:3000/users';
+const USERS_URL = 'https://campus-navigator-react-production.up.railway.app/users';
 
 export default function UserProfile() {
     const { userId } = useParams();

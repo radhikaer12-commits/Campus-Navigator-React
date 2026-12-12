@@ -14,7 +14,7 @@ import {
 } from "recharts";
 import "./adminGraphs.css";
 
-const API_URL = "http://localhost:3000";
+const API_URL = "https://campus-navigator-react-production.up.railway.app";
 
 const CATEGORIES = [
     { key: "academic", label: "Academic" },
