@@ -513,9 +513,12 @@ canvas {
     .user-profile-page {
         min-height: 100dvh;
         padding: 12px;
+        align-items: center;
     }
 
     .user-profile-card {
+        width: min(100%, 600px);
+        margin: 0 auto;
         padding: 16px;
     }
 
