@@ -31,6 +31,7 @@ import "./components/responsive.css";
 
 import FoodOutletBrowser from "./components/FoodOutletBrowser";
 import Events from "./components/Events";
+import EventsCalendar from "./components/EventsCalendar";
 import EventsLayout from "./components/EventsLayout";
 import EventRegistration from "./components/EventRegistration";
 import MyRegistrations from "./components/MyRegistrations";
@@ -67,14 +68,55 @@ function App() {
       }
 
       const now = Date.now();
-      const remaining = reminders.filter(reminder => {
-        if (reminder.dueAt > now) return reminder.expiresAt > now;
-        if (reminder.expiresAt <= now) return false;
+      let changed = false;
+      const dueReminders = [];
+      const updatedReminders = reminders.map(reminder => {
+        if (reminder.triggered || reminder.expired) return reminder;
 
+        // Older event-start reminders used a 30-minute lead time; don't send a stale message.
+        if (reminder.type === "event-start" && reminder.version !== 2) {
+          changed = true;
+          return { ...reminder, expired: true };
+        }
+
+        const dueAt = Number(reminder.dueAt);
+        const expiresAt = Number(reminder.expiresAt);
+        if (!Number.isFinite(dueAt) || !Number.isFinite(expiresAt)) {
+          changed = true;
+          return { ...reminder, expired: true };
+        }
+        if (now >= expiresAt) {
+          changed = true;
+          return { ...reminder, expired: true, expiredAt: new Date(now).toISOString() };
+        }
+        if (now < dueAt) return reminder;
+        if (reminder.type === "event-start" && now - dueAt > 5_000) {
+          changed = true;
+          return { ...reminder, expired: true, expiredAt: new Date(now).toISOString() };
+        }
+
+        changed = true;
+        dueReminders.push(reminder);
+        return { ...reminder, triggered: true, triggeredAt: new Date(now).toISOString() };
+      });
+
+      // Mark due reminders before creating notifications so refreshes cannot send them twice.
+      if (changed) {
+        localStorage.setItem(remindersKey, JSON.stringify(updatedReminders));
+      }
+
+      dueReminders.forEach(reminder => {
         const message = reminder.type === "registration-open"
-          ? `Registrations for ${reminder.eventName} are now open.`
-          : `You have ${reminder.eventName} to attend in 30 minutes.`;
-        saveNotification(message, User);
+          ? `Registrations for ${reminder.eventName} are now open!`
+          : `You have ${reminder.eventName} at ${reminder.location} in 5 minutes!`;
+        const action = reminder.type === "registration-open"
+          ? {
+              label: "Register Now",
+              to: `/events/registeringuser?eventId=${encodeURIComponent(reminder.eventId)}`
+            }
+          : { label: "View Event", to: "/events/exploreevents" };
+
+        saveNotification(message, User, action);
         if ("Notification" in window && Notification.permission === "granted") {
           try {
             new Notification("Campus event reminder", { body: message });
@@ -82,16 +124,15 @@ function App() {
             // Keep the in-app notification if browser notifications are unavailable.
           }
         }
-        return false;
       });
 
-      if (remaining.length !== reminders.length) {
-        localStorage.setItem(remindersKey, JSON.stringify(remaining));
+      if (changed) {
+        window.dispatchEvent(new Event("campus-event-reminders-updated"));
       }
     };
 
     checkReminders();
-    const timer = window.setInterval(checkReminders, 15000);
+    const timer = window.setInterval(checkReminders, 1000);
     const checkOnReturn = () => {
       if (document.visibilityState === "visible") checkReminders();
     };
@@ -117,6 +158,7 @@ function App() {
         <Route path="exploreevents" element={<Events />} />
         <Route path="registeringuser" element={<EventRegistration />} />
         <Route path="my-registrations" element={<MyRegistrations />} />
+        <Route path="calendar" element={<EventsCalendar />} />
       </Route>
 
       <Route

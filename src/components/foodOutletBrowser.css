@@ -6,7 +6,7 @@
     min-height: 100vh;
     min-height: 100dvh;
     margin: 0 auto;
-    padding: 20px 16px 40px;
+    padding: 20px var(--page-gutter) 40px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -86,7 +86,8 @@
 /* Outlet Details Card */
 .outlet-details {
     width: 100%;
-    padding: 20px;
+    padding: var(--card-padding);
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -103,12 +104,13 @@
 }
 
 .outlet-stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 12px;
 }
 
 .outlet-stats > div {
+    flex: 1 1 125px;
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -242,6 +244,7 @@
 }
 
 .menu-filters label {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -252,14 +255,14 @@
 
 .menu-filters select {
     width: 100%;
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background-color: var(--surface);
     color: var(--text-primary);
     font-family: inherit;
-    font-size: 0.9rem;
+    font-size: 1rem;
     cursor: pointer;
 }
 
@@ -306,7 +309,7 @@
 /* Menu Items Grid */
 .menu-items {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
     gap: 14px;
 }
 
@@ -322,11 +325,13 @@
 }
 
 .menu-item-card {
-    padding: 16px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 14px;
+    min-width: 0;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: clamp(76px, 26%, 104px) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 14px;
+    overflow-wrap: anywhere;
     background-color: var(--surface-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -351,15 +356,15 @@
 }
 
 .menu-item-image {
-    flex: 0 0 104px;
-    width: 104px;
-    height: 88px;
+    grid-row: span 2;
+    width: 100%;
+    aspect-ratio: 1;
     border-radius: var(--radius-sm);
     object-fit: cover;
     background: var(--surface-hover);
 }
 
-.menu-item-card > div:first-child {
+.menu-item-card > div:not(.menu-item-action) {
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -405,8 +410,9 @@
 }
 
 .menu-item-action {
-    flex: 0 0 auto;
-    padding: 6px 12px;
+    justify-self: start;
+    align-self: end;
+    padding: 4px 10px;
     border-radius: var(--radius-sm);
     background-color: var(--surface);
     border: 1px solid var(--border);
@@ -452,14 +458,19 @@
     z-index: 3000;
     display: grid;
     place-items: center;
-    padding: 20px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
     background: rgb(15 23 42 / 65%);
 }
 
 .food-order-dialog {
     position: relative;
     width: min(100%, 440px);
-    padding: 32px 24px 24px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    overflow-wrap: anywhere;
+    padding: 32px var(--card-padding) var(--card-padding);
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--surface-elevated);
@@ -510,19 +521,6 @@
     color: var(--text-secondary);
 }
 
-@media (max-width: 420px) {
-    .menu-item-image {
-        flex-basis: 82px;
-        width: 82px;
-        height: 78px;
-    }
-
-    .menu-item-card {
-        gap: 10px;
-        padding: 12px;
-    }
-}
-
 .food-order-dialog > a {
     display: inline-flex;
     align-items: center;
@@ -535,16 +533,13 @@
 .food-order-dialog .order-now-btn {
     display: flex;
     width: 100%;
+    min-width: 0;
 }
 
 /* Tablet */
 @media (min-width: 601px) {
     .food-browser {
         padding: 28px 24px 48px;
-    }
-
-    .outlet-details {
-        padding: 28px;
     }
 
     .menu-filters {
@@ -566,8 +561,11 @@
     }
 
     .menu-items {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px;
+    }
+
+    .menu-item-card {
+        padding: 16px;
     }
 }
 
@@ -598,7 +596,6 @@
     }
 
     .menu-items {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 18px;
     }
 }

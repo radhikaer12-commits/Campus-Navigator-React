@@ -9,18 +9,6 @@ canvas {
     display: none;
 }
 
-.modal {
-    width: min(760px, calc(100vw - 32px));
-    min-width: 0;
-    min-height: 0;
-    max-height: 90dvh;
-    overflow-y: auto;
-}
-
-.modal-body {
-    min-width: 0;
-}
-
 @media (max-width: 1023px) {
     header {
         position: relative;
@@ -59,7 +47,7 @@ canvas {
 
     #current-location-container {
         order: 3;
-        max-width: min(48vw, 190px);
+        max-width: 320px;
         min-height: 42px;
         overflow-x: auto;
     }
@@ -98,7 +86,7 @@ canvas {
 
     #campus-nav-links button,
     #campus-nav-links.searching button {
-        flex: 1 1 92px;
+        flex: 1 1 84px;
         min-height: 40px;
         padding: 6px 5px;
         font-size: 0.84rem;
@@ -119,14 +107,6 @@ canvas {
         width: 100%;
     }
 
-    .campus-map-layout {
-        width: 100%;
-        height: clamp(300px, 58dvh, 720px);
-        min-height: 300px;
-        flex: 0 0 auto;
-        overflow: visible;
-    }
-
     .campus-map-layout > .react-transform-wrapper,
     .campus-map-layout > .react-transform-wrapper > .react-transform-component {
         flex: 1 1 auto;
@@ -145,7 +125,9 @@ canvas {
         gap: 6px;
         max-width: calc(100vw - 16px);
         padding: 0;
+        border: 0;
         background: transparent;
+        box-shadow: none;
     }
 
     #map-theme-btn,
@@ -202,12 +184,13 @@ canvas {
         flex-direction: column;
         width: 100%;
         min-height: 44px;
+        padding-bottom: env(safe-area-inset-bottom);
         max-height: 82dvh;
         overflow: hidden;
         border: 1px solid var(--border);
         border-radius: 12px 12px 0 0;
         background: var(--surface);
-        z-index: 1000002;
+        z-index: 1100;
         pointer-events: none;
     }
 
@@ -256,18 +239,12 @@ canvas {
     }
 
     .navigationUI.active {
-        position: fixed;
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        z-index: 200;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: center;
         gap: 8px;
         padding: 10px;
-        border-radius: 10px;
     }
 
     .navigationUI.active > p {
@@ -284,27 +261,6 @@ canvas {
         flex-wrap: wrap;
         gap: 8px;
         padding-top: 8px;
-    }
-
-    .modal-overlay {
-        align-items: flex-start;
-        overflow-y: auto;
-        padding: 12px;
-    }
-
-    .modal {
-        width: 100%;
-        min-width: 0;
-        max-width: 760px;
-        min-height: 0;
-        max-height: calc(100dvh - 24px);
-        overflow-y: auto;
-        padding: 16px;
-    }
-
-    .modal-body {
-        min-width: 0;
-        overflow-wrap: anywhere;
     }
 
     .admin-main {
@@ -403,9 +359,11 @@ canvas {
         right: 8px;
         z-index: 1001;
         flex-direction: column;
+        flex-wrap: nowrap;
         align-items: stretch;
+        justify-content: flex-start;
         gap: 2px;
-        max-height: min(70dvh, 520px);
+        max-height: min(55dvh, 480px);
         padding: 8px;
         overflow-y: auto;
         background: var(--surface);
@@ -429,8 +387,10 @@ canvas {
         padding: 10px 12px;
     }
 
-    .campus-map-layout {
-        height: clamp(300px, calc(100dvh - 280px), 720px);
+    #search-nav-group.search-closed {
+        flex: 0 0 44px;
+        width: 44px;
+        order: 1;
     }
 
     #current-location-container {
@@ -449,111 +409,6 @@ canvas {
         min-width: 0;
         width: auto;
         max-width: none;
-        overflow: visible;
-        text-overflow: clip;
-        white-space: normal;
-        overflow-wrap: anywhere;
-    }
-
-    .admin-header {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 10px;
-    }
-
-    .admin-header h3 {
-        grid-column: 1 / -1;
-        font-size: 1rem;
-        overflow-wrap: anywhere;
-    }
-
-    .admin-logout-btn {
-        min-width: 0;
-        min-height: 42px;
-        padding: 8px;
-        white-space: normal;
-    }
-
-    .admin-sidebar {
-        gap: 6px;
-        padding: 8px;
-    }
-
-    .admin-sidebar a {
-        flex: 0 0 auto;
-    }
-
-    .admin-nav-item {
-        min-height: 42px;
-        padding: 7px 9px;
-    }
-
-    .admin-nav-item p {
-        font-size: 0.8rem;
-    }
-
-    .admin-footer {
-        flex-wrap: wrap;
-        padding: 10px;
-    }
-
-    #main-container {
-        justify-content: flex-start;
-        min-height: 100dvh;
-        padding: 64px 12px 20px;
-    }
-
-    #login-container,
-    #signup-container {
-        max-width: 520px;
-        padding: 16px;
-    }
-
-    .user-profile-page {
-        min-height: 100dvh;
-        padding: 12px;
-        align-items: center;
-    }
-
-    .user-profile-card {
-        width: min(100%, 600px);
-        margin: 0 auto;
-        padding: 16px;
-    }
-
-    .user-profile-header,
-    .user-profile-details-header {
-        align-items: flex-start;
-        flex-wrap: wrap;
-    }
-
-    .user-profile-actions {
-        width: 100%;
-    }
-
-    .user-profile-btn {
-        min-height: 42px;
-        max-width: 100%;
-        overflow-wrap: anywhere;
-    }
-
-    .user-profile-warning .user-profile-actions {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .campus-legend {
-        padding: 12px;
-    }
-
-    .legend-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .legend-item,
-    .legend-details {
-        padding: 12px;
     }
 
     .toast {
@@ -562,32 +417,6 @@ canvas {
         right: 10px;
         width: calc(100vw - 20px);
         max-width: 420px;
-    }
-
-    #current-location-btn {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .modal-title {
-        align-items: center;
-        gap: 10px;
-    }
-
-    .modal-title h2 {
-        min-width: 0;
-        font-size: clamp(1.1rem, 5vw, 1.5rem);
-        overflow-wrap: anywhere;
-    }
-
-    #login-container form input,
-    #signup-container form input,
-    #signup-container form select,
-    #signup-container form textarea {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
     }
 
     #mobile-menu {
@@ -601,62 +430,6 @@ canvas {
         max-height: calc(100dvh - 80px);
     }
 
-    .feedback-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-        gap: 10px;
-        width: 100%;
-        margin-top: 12px;
-    }
-
-    .feedback-card {
-        min-width: 0;
-        padding: 12px;
-        overflow-wrap: anywhere;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 8px;
-    }
-
-    .feedback-card p + p {
-        margin-top: 6px;
-    }
-
-    .feedback-header {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 8px 14px;
-    }
-
-    .feedback-page > header {
-        padding: 12px;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
-    }
-
-    .feedback-content {
-        width: 100%;
-        min-width: 0;
-        padding: 12px;
-    }
-
-    .feedback-page form,
-    .feedback-page textarea {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-    }
-
-    .feedback-page textarea {
-        resize: vertical;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-    .campus-map-layout {
-        height: clamp(300px, calc(100dvh - 140px), 720px);
-    }
 }
 
 @media (max-width: 420px) {
@@ -666,17 +439,6 @@ canvas {
         font-size: clamp(2rem, 9vw, 2.6rem);
         letter-spacing: -1px;
         overflow-wrap: anywhere;
-    }
-
-    #landing-tagline {
-        max-width: calc(100vw - 32px);
-        letter-spacing: 1.5px;
-    }
-
-    #campus-nav-links button,
-    #campus-nav-links.searching button {
-        flex-basis: calc(50% - 4px);
-        font-size: 0.78rem;
     }
 
     #admin-dashboard-btn {
@@ -694,9 +456,6 @@ canvas {
         font-size: 18px;
     }
 
-    .user-profile-warning .user-profile-actions {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (hover: none) {

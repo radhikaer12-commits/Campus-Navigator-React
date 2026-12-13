@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 import { saveNotification } from "../utils/getNotifications";
 import { apiUrl } from "../utils/api";
@@ -27,9 +27,11 @@ export default function EventRegistration() {
     const { User } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+    const queryEventId = searchParams.get("eventId");
     const [event, setEvent] = useState(location.state?.event || null);
     const [name, setName] = useState("");
-    const eventId = location.state?.event?.id || sessionStorage.getItem("pendingEventRegistration");
+    const eventId = location.state?.event?.id || queryEventId || sessionStorage.getItem("pendingEventRegistration");
     const [loading, setLoading] = useState(() => !location.state?.event && Boolean(eventId));
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");

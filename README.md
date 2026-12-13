@@ -2,9 +2,9 @@
 
 ## Events API configuration
 
-Set `VITE_API_BASE_URL` in Vercel to the base URL of the Railway JSON Server, without a trailing slash. `.env.example` shows the current Railway URL used as the local fallback.
+Set `VITE_API_URL` in Vercel to the base URL of the Railway JSON Server, without a trailing slash. `.env.example` shows the current Railway URL used as the local fallback. `VITE_API_BASE_URL` remains supported for existing deployments.
 
-The Events tabs are `/events/exploreevents` and `/events/my-registrations`. Opening `/events` redirects to Explore Events. Registration uses `/events/registeringuser`. Vercel's `vercel.json` rewrite sends refreshed nested routes to the React app.
+The Events routes are `/events/exploreevents`, `/events/my-registrations`, and `/events/calendar`. Opening `/events` redirects to Explore Events. Registration uses `/events/registeringuser`. Vercel's `vercel.json` rewrite sends refreshed nested routes to the React app.
 
 ## Expired event cleanup on Railway
 

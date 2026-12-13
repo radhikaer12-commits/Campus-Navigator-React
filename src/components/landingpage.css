@@ -83,12 +83,14 @@
 .landing-final {
     position: absolute;
     inset: 0;
-    padding: 0 20px;
+    padding: 16px var(--page-gutter);
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    justify-content: safe center;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     color: var(--text-on-dark);
     text-align: center;
     opacity: 0;
@@ -125,7 +127,7 @@
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     font-weight: 600;
     font-size: clamp(12px, 2.2vw, 18px);
-    letter-spacing: 2.5px;
+    letter-spacing: clamp(1.5px, 0.35vw, 2.5px);
     line-height: 1.5;
 }
 
@@ -170,6 +172,7 @@
 
 #landing-explore-btn {
     display: inline-flex;
+    min-height: 44px;
     align-items: center;
     justify-content: center;
     margin-top: 8px;
@@ -205,8 +208,9 @@
 
 #landing-skip-btn {
     position: fixed;
-    bottom: 0;
-    right: 0;
+    bottom: env(safe-area-inset-bottom);
+    right: env(safe-area-inset-right);
+    min-height: 44px;
     z-index: 10000;
 
     display: inline-flex;
@@ -285,6 +289,11 @@
 ======================================== */
 
 @media (min-width: 601px) {
+    .welcome-text,
+    .landing-final {
+        gap: 12px;
+    }
+
     #landing-skip-btn {
         margin: 20px;
         padding: 11px 20px;

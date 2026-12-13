@@ -117,13 +117,15 @@
     outline: none;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    font-size: 0.9375rem;
+    font-size: 1rem;
+    min-height: 44px;
     color: var(--text-primary);
     padding: 10px 12px;
 }
 
 #search:focus {
     border-color: var(--text-accent);
+    box-shadow: var(--focus-ring);
 }
 
 #search::placeholder {
@@ -164,7 +166,7 @@
     left: 0;
     right: 0;
     width: 100%;
-    min-width: 240px;
+    overflow-wrap: anywhere;
     max-width: calc(100vw - 24px);
     max-height: 45dvh;
     overflow-y: auto;
@@ -257,6 +259,6 @@
 
     #search-results,
     .recent-searches {
-        max-height: 320px;
+        max-height: min(45dvh, 320px);
     }
 }

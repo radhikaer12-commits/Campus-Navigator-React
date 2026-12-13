@@ -8,8 +8,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 64px 16px 24px;
+    justify-content: flex-start;
+    padding: 72px var(--page-gutter) 24px;
     background-color: var(--surface);
     color: var(--text-primary);
     position: relative;
@@ -19,8 +19,8 @@
     position: absolute;
     top: 16px;
     left: 16px;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -45,7 +45,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
-    padding: 20px;
+    padding: var(--card-padding);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -85,13 +85,15 @@
     padding: 10px 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    font-size: 0.95rem;
+    min-height: 44px;
+    font-size: 1rem;
     background-color: var(--surface);
     color: var(--text-primary);
 }
 
 #login-container form input::placeholder,
 #signup-container form input::placeholder {
+    font-size: clamp(0.8125rem, 4vw, 1rem);
     color: var(--text-muted);
 }
 
@@ -150,6 +152,7 @@
 .radio-group label {
     display: inline-flex;
     align-items: center;
+    min-height: 40px;
     gap: 6px;
     cursor: pointer;
 }
@@ -190,7 +193,7 @@
 }
 
 .auth-error {
-    color: #b42318;
+    color: var(--danger);
     font-size: 0.875rem;
 }
 
@@ -241,7 +244,7 @@
 .user-profile-page {
     min-height: 100vh;
     min-height: 100dvh;
-    padding: 16px;
+    padding: var(--page-gutter);
     background-color: var(--surface);
     color: var(--text-primary);
     display: flex;
@@ -257,7 +260,7 @@
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-md);
-    padding: 20px;
+    padding: var(--card-padding);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -265,6 +268,7 @@
 
 .user-profile-header {
     display: flex;
+    flex-wrap: wrap;
     flex-direction: column;
     gap: 12px;
     padding-bottom: 14px;
@@ -284,6 +288,8 @@
 }
 
 .user-profile-btn {
+    min-height: 44px;
+    overflow-wrap: anywhere;
     padding: 8px 14px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
@@ -331,6 +337,11 @@
     gap: 10px;
 }
 
+.user-profile-warning .user-profile-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+}
+
 .user-profile-details {
     display: flex;
     flex-direction: column;
@@ -339,6 +350,7 @@
 
 .user-profile-details-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -362,12 +374,13 @@
 
 .user-profile-edit-form input {
     width: 100%;
+    min-height: 44px;
     padding: 9px 12px;
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
     background-color: var(--surface-elevated);
     color: var(--text-primary);
-    font-size: 0.9rem;
+    font-size: 1rem;
 }
 
 .user-profile-info {
@@ -399,12 +412,13 @@
     border-radius: 50%;
     border: 1px solid var(--border, #C8D1CB);
     background-color: var(--surface, #F5F7F4);
-    color: #315c45;
+    color: var(--text-accent);
     font-size: 2rem;
     font-weight: 600;
 }
 
 .user-profile-fields {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -430,6 +444,7 @@
 
 @media (min-width: 768px) {
     #main-container {
+        justify-content: center;
         padding: 32px 24px;
     }
 
@@ -438,17 +453,8 @@
         left: 24px;
     }
 
-    #login-container,
-    #signup-container {
-        padding: 28px;
-    }
-
     .user-profile-page {
         padding: 32px 24px;
-    }
-
-    .user-profile-card {
-        padding: 28px;
     }
 
     .user-profile-header {

@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { getCampusDateString, getRegistrationStatus, isRegistrationClosingSoon } from "../utils/eventUtils";
+import { getCampusDateString, getRegistrationStatus, isRegistrationClosingSoon, parseEventTimestamp } from "../utils/eventUtils";
 
 const baseEvent = {
     requiresRegistration: true,
@@ -19,4 +19,11 @@ it("shows a closing-soon tag only for open, not-full events closing within three
 it("closes registration at capacity and uses the India campus date", () => {
     expect(getRegistrationStatus({ ...baseEvent, totalRegistrations: 3 }).status).toBe("full");
     expect(getCampusDateString()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+});
+
+it("parses registration times as India time, including the existing date formats", () => {
+    const isoTime = "2026-12-01T09:00:00+05:30";
+    expect(parseEventTimestamp(isoTime)).toBe(Date.parse(isoTime));
+    expect(parseEventTimestamp("01-12-2026 09:00:00")).toBe(Date.parse(isoTime));
+    expect(parseEventTimestamp("2026-12-01T09:00:00")).toBe(Date.parse(isoTime));
 });

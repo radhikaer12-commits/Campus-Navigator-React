@@ -4,14 +4,14 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 import { getProfileStorageKey } from "../utils/profileStorage";
 import { apiUrl } from "../utils/api";
-import { getCampusDateString, getCurrentTimestamp, getRegistrationStatus, isRegistrationClosingSoon } from "../utils/eventUtils";
+import { getCampusDateString, getCurrentTimestamp, getRegistrationStatus, isRegistrationClosingSoon, parseEventTimestamp } from "../utils/eventUtils";
 import "./Events.css";
 
 const EVENTS_API = apiUrl("events");
 const REGISTRATIONS_API = apiUrl("registrations");
 
 function formatDate(date) {
-    return new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
+    return date.toLocaleDateString("en-IN", {
         day: "numeric",
         month: "long",
         year: "numeric"
@@ -34,7 +34,7 @@ function formatTime(time) {
 }
 
 function getEventStartAt(event) {
-    return new Date(`${event.date}T${event.startTime || "00:00"}:00`).getTime();
+    return new Date(`${event.date}T${event.startTime || "00:00"}:00+05:30`).getTime();
 }
 
 function readReminders(key) {
@@ -58,7 +58,7 @@ export default function Events() {
 
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState("");
-    const [sortBy, setSortBy] = useState("date");
+    const [registrationFilter, setRegistrationFilter] = useState("all");
 
     const [reminderMessage, setReminderMessage] = useState("");
     const [registrations, setRegistrations] = useState([]);
@@ -100,31 +100,40 @@ export default function Events() {
             try { await Notification.requestPermission(); } catch { /* In-app reminder still works. */ }
         }
 
+        const eventStartAt = getEventStartAt(event);
+        const registrationOpenAt = parseEventTimestamp(event.registrationOpenAt);
         const dueAt = type === "registration-open"
-            ? new Date(event.registrationOpenAt).getTime()
-            : getEventStartAt(event) - 30 * 60 * 1000;
+            ? registrationOpenAt
+            : eventStartAt - 5 * 60 * 1000;
         const expiresAt = type === "registration-open"
-            ? new Date(event.registrationCloseAt).getTime()
-            : dueAt + 30 * 60 * 1000;
+            ? parseEventTimestamp(event.registrationCloseAt)
+            : eventStartAt;
 
         if (!Number.isFinite(dueAt) || !Number.isFinite(expiresAt) || dueAt <= getCurrentTimestamp()) {
             setReminderMessage(type === "registration-open"
                 ? "Registration has already opened."
-                : "This event starts in less than 30 minutes or has already started.");
+                : "This event starts in less than 5 minutes or has already started.");
             return false;
         }
 
         const current = readReminders(remindersKey);
         const reminderId = `${event.id}:${type}`;
-        const next = current.filter(item => item.id !== reminderId);
+        if (current.some(item => item.id === reminderId)) {
+            setReminderMessage("A reminder for this event is already saved or has already been sent.");
+            return false;
+        }
+        const next = [...current];
         next.push({
             id: reminderId,
             eventId: event.id,
             eventName: event.name,
+            location: event.location,
             type,
             dueAt,
             expiresAt,
-            sent: false
+            version: 2,
+            triggered: false,
+            expired: false
         });
         localStorage.setItem(remindersKey, JSON.stringify(next));
         setReminderMessage("");
@@ -195,6 +204,15 @@ export default function Events() {
         const today = getCampusDateString();
         let result = events.filter(event => event.date >= today);
 
+        if (registrationFilter !== "all") {
+            result = result.filter(event => {
+                const status = getRegistrationStatus(event).status;
+                if (registrationFilter === "open") return status === "open";
+                if (registrationFilter === "closed") return status === "closed";
+                return registrationFilter === "not-required" && !event.requiresRegistration;
+            });
+        }
+
         if (selectedCategory !== "All") {
             result = result.filter(
                 event => event.category === selectedCategory
@@ -212,21 +230,11 @@ export default function Events() {
             );
         }
 
-        if (sortBy === "date") {
-            result.sort(
-                (a, b) => new Date(a.date) - new Date(b.date)
-            );
-        } else if (sortBy === "name") {
-            result.sort((a, b) => a.name.localeCompare(b.name));
-        } else if (sortBy === "popular") {
-            result.sort(
-                (a, b) => b.totalRegistrations - a.totalRegistrations
-            );
-        }
+        result.sort((a, b) => new Date(a.date) - new Date(b.date));
 
         return result;
 
-    }, [events, selectedCategory, searchQuery, sortBy]);
+    }, [events, selectedCategory, searchQuery, registrationFilter]);
 
     const handleRegisterClick = event => {
         sessionStorage.setItem("pendingEventRegistration", String(event.id));
@@ -256,7 +264,7 @@ export default function Events() {
 
     return (
 
-        <main className="events-page">
+        <main className="events-page events-explore">
 
             {/* PAGE HEADER */}
 
@@ -275,9 +283,14 @@ export default function Events() {
                     </p>
                 </div>
 
-                <div className="events-header-icon">
-                    <i className="fa-solid fa-calendar-days"></i>
-                </div>
+                <button
+                    className="events-calendar-button"
+                    type="button"
+                    onClick={() => navigate("/events/calendar")}
+                >
+                    <i className="fa-regular fa-calendar-days" aria-hidden="true"></i>
+                    Calendar
+                </button>
 
             </header>
 
@@ -286,10 +299,11 @@ export default function Events() {
             <section className="events-controls">
 
                 <div className="events-search">
-                    <i className="fa-solid fa-magnifying-glass"></i>
+                    <i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
 
                     <input
-                        type="text"
+                        type="search"
+                        aria-label="Search events, organizers, locations"
                         placeholder="Search events, organizers, locations..."
                         value={searchQuery}
                         onChange={e => setSearchQuery(e.target.value)}
@@ -297,32 +311,30 @@ export default function Events() {
                 </div>
 
                 <div className="events-filter-row">
-
-                    <div className="event-categories">
-                        {categories.map(category => (
-                            <button
-                                key={category}
-                                className={
-                                    selectedCategory === category
-                                        ? "selected"
-                                        : ""
-                                }
-                                onClick={() => setSelectedCategory(category)}
-                            >
-                                {category}
-                            </button>
-                        ))}
-                    </div>
-
+                    <i className="fa-solid fa-sliders" aria-hidden="true"></i>
                     <select
-                        value={sortBy}
-                        onChange={e => setSortBy(e.target.value)}
+                        aria-label="Filter by registration"
+                        value={registrationFilter}
+                        onChange={e => setRegistrationFilter(e.target.value)}
                     >
-                        <option value="date">Sort by Date</option>
-                        <option value="name">Sort by Name</option>
-                        <option value="popular">Most Popular</option>
+                        <option value="all">All Events</option>
+                        <option value="open">Open Events</option>
+                        <option value="closed">Closed Events</option>
+                        <option value="not-required">No Registration</option>
                     </select>
 
+                </div>
+
+                <div className="event-categories" role="group" aria-label="Event categories">
+                    {categories.map(category => (
+                        <button
+                            key={category}
+                            aria-pressed={selectedCategory === category}
+                            onClick={() => setSelectedCategory(category)}
+                        >
+                            {category}
+                        </button>
+                    ))}
                 </div>
 
             </section>
@@ -333,7 +345,7 @@ export default function Events() {
 
                 <div className="events-list-heading">
                     <h2>Explore Events</h2>
-                    <span>{filteredEvents.length} events found</span>
+                    <span aria-live="polite">{filteredEvents.length} {filteredEvents.length === 1 ? "event" : "events"} found</span>
                 </div>
 
                 {filteredEvents.length === 0 ? (
@@ -341,7 +353,7 @@ export default function Events() {
                     <div className="no-events">
                         <i className="fa-regular fa-calendar-xmark"></i>
                         <h3>No events found</h3>
-                        <p>Try changing your search or category filter.</p>
+                        <p>Try changing your search or filters.</p>
                     </div>
 
                 ) : (
@@ -351,6 +363,7 @@ export default function Events() {
                         {filteredEvents.map(event => {
 
                             const registration = getRegistrationStatus(event);
+                            const eventDate = new Date(event.date + "T00:00:00");
 
                             return (
 
@@ -359,19 +372,21 @@ export default function Events() {
                                     key={event.id}
                                 >
 
-                                    <div className="event-card-top">
-
-                                        <span className="event-category">
-                                            {event.category}
-                                        </span>
-
-                                        <span className="event-subcategory">
-                                            {event.subcategory}
-                                        </span>
-
+                                    <div className="event-card-heading">
+                                        <div>
+                                            <div className="event-card-top">
+                                                <span className="event-category" data-category={event.category}>
+                                                    {event.category}
+                                                </span>
+                                                <span className="event-subcategory">{event.subcategory}</span>
+                                            </div>
+                                            <h3>{event.name}</h3>
+                                        </div>
+                                        <time className="event-date-tile" dateTime={event.date} aria-hidden="true">
+                                            {eventDate.toLocaleDateString("en-IN", { month: "short" })}
+                                            <strong>{eventDate.getDate()}</strong>
+                                        </time>
                                     </div>
-
-                                    <h3>{event.name}</h3>
 
                                     {isRegistrationClosingSoon(event) && (
                                         <span className="registration-closing-soon">Registrations closing soon!</span>
@@ -386,7 +401,7 @@ export default function Events() {
                                         <p>
                                             <i className="fa-regular fa-calendar"></i>
                                             <span>
-                                                {event.day}, {formatDate(event.date)}
+                                                {event.day}, {formatDate(eventDate)}
                                             </span>
                                         </p>
 
@@ -414,7 +429,7 @@ export default function Events() {
                                     {event.requiresRegistration && (
                                         <div className="event-capacity">
 
-                                            <div>
+                                            <div className="event-capacity-header">
                                                 <span>Registrations</span>
 
                                                 <strong>
@@ -521,7 +536,7 @@ export default function Events() {
                         <p>
                             {reminderConfirmation.type === "registration-open"
                                 ? `You will be notified when registration opens for ${reminderConfirmation.event.name}.`
-                                : `You will be notified 30 minutes before ${reminderConfirmation.event.name} starts.`}
+                                : `You will be notified 5 minutes before ${reminderConfirmation.event.name} starts.`}
                         </p>
                         <button type="button" onClick={() => setReminderConfirmation(null)}>Got it</button>
                     </div>

@@ -1,5 +1,8 @@
 :root,
 [data-theme="campus"] {
+    color-scheme: light;
+    --page-gutter: clamp(14px, 4vw, 32px);
+    --card-padding: clamp(16px, 4vw, 28px);
     /* BACKGROUND / SURFACES */
     --surface: #F5F7F4;
     --surface-elevated: #FFFFFF;
@@ -86,6 +89,7 @@
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     /* BACKGROUND / SURFACES */
     --surface: #171C19;
     --surface-elevated: #1F2722;
@@ -358,6 +362,23 @@ body {
     line-height: 1.5;
 }
 
+:where(input, select, textarea, button) {
+    min-width: 0;
+    max-width: 100%;
+    font-family: inherit;
+    accent-color: var(--btn-primary-bg);
+}
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--text-accent);
+    outline-offset: 2px;
+}
+
+:where(h1, h2, h3, h4) {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
 button {
     padding: 8px 12px;
     cursor: pointer;
@@ -378,7 +399,7 @@ header {
     z-index: 1000;
 }
 
-nav {
+header > nav {
     width: 100%;
     max-width: 100%;
     min-width: 0;
@@ -396,16 +417,15 @@ nav {
     border-bottom: 1px solid var(--border);
 }
 
-nav > * {
+header > nav > * {
     min-width: 0;
 }
 
-nav #logo,
-nav button {
+header > nav button {
     color: var(--text-primary);
 }
 
-nav button:hover {
+header > nav button:hover {
     background-color: var(--surface-hover);
 }
 
@@ -497,7 +517,7 @@ nav button:hover {
     font-size: clamp(0.82rem, 1vw, 0.95rem);
     font-weight: 500;
     line-height: 1.2;
-    white-space: nowrap;
+    white-space: normal;
     transition: font-size 0.2s ease, padding 0.2s ease, background-color 0.2s ease;
 }
 
@@ -640,6 +660,27 @@ nav button:hover {
     border-radius: var(--radius-md);
 }
 
+#left-panel-container > button:first-child,
+#left-panel-toggle-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+#left-panel-toggle-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 30;
+    box-shadow: var(--shadow-md);
+}
+
 /* =================================
    MAIN / MAP LAYOUT
 ================================= */
@@ -741,12 +782,25 @@ main {
     display: flex;
     justify-content: space-evenly;
 }
-#left-panel-toggle-btn{
-    z-index: 1000000000;
-}
 /* =================================
    RESPONSIVE
 ================================= */
+
+/* Let the map fill the space left by the header and the bottom drawer. */
+#root > div:has(> main.campus-map-layout) {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+}
+
+main.campus-map-layout {
+    flex: 1 0 260px;
+}
+
+main.campus-map-layout:has(> #info-panel) {
+    margin-bottom: calc(46px + env(safe-area-inset-bottom));
+}
 
 @media (min-width: 768px) {
     #filters-container {
@@ -757,10 +811,20 @@ main {
 /* Desktop layout */
 @media (min-width: 1024px) {
     #root > div:has(> main.campus-map-layout) {
-        display: flex;
-        flex-direction: column;
-        height: 100dvh;
         overflow: hidden;
+    }
+
+    main.campus-map-layout:has(> #info-panel) {
+        margin-bottom: 0;
+    }
+
+    #left-panel-toggle-btn {
+        top: 16px;
+        left: 16px;
+    }
+
+    #left-panel-container > button:first-child {
+        width: 100%;
     }
 
     main.campus-map-layout {

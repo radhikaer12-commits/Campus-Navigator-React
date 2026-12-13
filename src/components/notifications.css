@@ -33,8 +33,15 @@
     color: var(--heading);
 }
 
+#notification-header h2 {
+    font-size: 1rem;
+    line-height: 1.35;
+}
+
 #notification-content {
+    min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -58,23 +65,59 @@
     background: var(--text-muted);
 }
 
-#notification-content div {
-    display: flex;
-    padding: 10px 12px;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 6px;
-    background-color: var(--map-surface);
+.notification-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--surface);
     color: var(--text-primary);
     border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.notification-icon {
+    color: var(--text-accent);
+}
+
+.notification-details span {
+    display: block;
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.notification-view-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 8px;
+    min-height: 36px;
+    padding: 6px 12px;
     border-radius: var(--radius-sm);
-    font-size: 0.85rem;
-    cursor: pointer;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.notification-view-link:hover {
+    background: var(--btn-primary-hover);
+}
+
+.no-notifications {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 20px 0;
+    color: var(--text-muted);
 }
 
 #notification-header button {
-    width: 30px;
-    height: 30px;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
     padding: 0;
     display: inline-flex;
     align-items: center;
@@ -141,7 +184,7 @@
 @media (min-width: 601px) {
     #notification-container {
         width: 340px;
-        max-height: 480px;
+        max-height: min(65dvh, 480px);
     }
 
     #map-theme-btn,

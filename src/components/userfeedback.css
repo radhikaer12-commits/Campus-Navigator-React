@@ -1,5 +1,4 @@
 .user-feedback-page {
-    padding: 25px;
     color: var(--text-primary);
 }
 
@@ -25,7 +24,7 @@
 .feedback-count {
     padding: 12px 18px;
     background: var(--academic);
-    color: var(--academic_stroke);
+    color: var(--text-primary);
     border: 1px solid var(--academic_stroke);
     border-radius: 8px;
     font-weight: 600;
@@ -38,7 +37,8 @@
 }
 
 .admin-feedback-card {
-    padding: 22px;
+    padding: var(--card-padding);
+    overflow-wrap: anywhere;
     border: 1px solid var(--admin-border);
     border-radius: 12px;
     background: var(--admin-surface);
@@ -47,6 +47,7 @@
 
 .admin-feedback-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-start;
     gap: 12px;
@@ -91,7 +92,7 @@
 }
 
 .admin-rating {
-    color: var(--parking);
+    color: var(--admin-accent);
     font-size: 20px;
     display: inline-flex;
     gap: 2px;
@@ -102,6 +103,7 @@
 }
 
 .delete-feedback-btn {
+    min-height: 44px;
     padding: 8px 13px;
     border: 1px solid var(--admin-border);
     border-radius: 6px;
@@ -117,14 +119,4 @@
     border: 1px solid var(--admin-border);
     border-radius: 12px;
     color: var(--text-secondary);
-}
-
-@media (max-width: 600px) {
-    .user-feedback-page {
-        padding: 15px;
-    }
-
-    .admin-feedback-card {
-        padding: 15px;
-    }
 }
