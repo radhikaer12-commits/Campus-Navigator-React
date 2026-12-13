@@ -1,19 +1,33 @@
-import { afterEach, expect, it } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { expect, test } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import Notifications from "../components/Notifications";
 
-afterEach(() => localStorage.clear());
+test("a user can see and clear their notifications", async () => {
+    const user = { id: "basic-test-user", role: "student" };
+    const storageKey = "profile-student-basic-test-user-campus-notifications";
+    localStorage.setItem(
+        storageKey,
+        JSON.stringify([
+            {
+                id: "notification-1",
+                message: "Library has been set as your current location!",
+                dateTime: "9 Dec 2026, 10:00 am",
+                read: false
+            }
+        ])
+    );
 
-it("renders the saved notification View action as in-app navigation", () => {
-    localStorage.setItem("profile-user-student-1-campus-notifications", JSON.stringify([{
-        id: "notice-1", message: "Registration confirmed", dateTime: "Today", read: false,
-        action: { label: "View", to: "/events/my-registrations" }
-    }]));
-    render(<MemoryRouter initialEntries={["/"]}><Routes>
-        <Route path="/" element={<Notifications User={{ id: "student-1" }} />} />
-        <Route path="/events/my-registrations" element={<p>My registrations route</p>} />
-    </Routes></MemoryRouter>);
-    fireEvent.click(screen.getByRole("link", { name: "View" }));
-    expect(screen.getByText("My registrations route")).toBeInTheDocument();
+    render(<Notifications User={user} />);
+
+    expect(screen.getByText("Library has been set as your current location!"))
+        .toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Clear all notifications" }));
+
+    expect(screen.queryByText("Library has been set as your current location!"))
+        .not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear all notifications" }))
+        .toBeDisabled();
+    
 });
