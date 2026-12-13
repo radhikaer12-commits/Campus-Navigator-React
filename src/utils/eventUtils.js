@@ -8,32 +8,30 @@ export function getRegistrationStatus(event) {
         };
     }
 
-    const now = new Date();
+    const now = Date.now();
+    const opensAt = event.registrationOpenAt ? new Date(event.registrationOpenAt).getTime() : NaN;
+    const closesAt = event.registrationCloseAt ? new Date(event.registrationCloseAt).getTime() : NaN;
+    const rawCapacity = event.maxRegistrations ?? event.registrationCapacity;
+    const capacity = rawCapacity === null || rawCapacity === undefined || rawCapacity === ""
+        ? Infinity
+        : Number(rawCapacity);
+    const count = Math.max(0, Number(event.totalRegistrations) || 0);
 
-    const opensAt = new Date(event.registrationOpenAt);
-    const closesAt = new Date(event.registrationCloseAt);
+    if (Number.isFinite(capacity) && count >= capacity) {
+        return { status: "full", message: "Registrations Full" };
+    }
 
-    if (now < opensAt) {
+    if (Number.isFinite(opensAt) && now < opensAt) {
         return {
             status: "upcoming",
             message: "Registrations opening soon"
         };
     }
 
-    if (now > closesAt) {
+    if (!Number.isFinite(closesAt) || now > closesAt) {
         return {
             status: "closed",
             message: "Uh oh! Registrations have closed."
-        };
-    }
-
-    if (
-        event.registrationCapacity !== null &&
-        event.totalRegistrations >= event.registrationCapacity
-    ) {
-        return {
-            status: "full",
-            message: "All registration slots are filled."
         };
     }
 
@@ -41,4 +39,26 @@ export function getRegistrationStatus(event) {
         status: "open",
         message: "Registrations are open!"
     };
+}
+
+export function getCampusDateString(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).formatToParts(date);
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return `${values.year}-${values.month}-${values.day}`;
+}
+
+export function getCurrentTimestamp() {
+    return Date.now();
+}
+
+export function isRegistrationClosingSoon(event, now = Date.now()) {
+    const status = getRegistrationStatus(event).status;
+    if (!event.requiresRegistration || status === "full" || status === "closed") return false;
+    const closesAt = new Date(event.registrationCloseAt).getTime();
+    return Number.isFinite(closesAt) && closesAt >= now && closesAt - now <= 3 * 24 * 60 * 60 * 1000;
 }

@@ -1,5 +1,15 @@
 # React + Vite
 
+## Events API configuration
+
+Set `VITE_API_BASE_URL` in Vercel to the base URL of the Railway JSON Server, without a trailing slash. `.env.example` shows the current Railway URL used as the local fallback.
+
+The Events tabs are `/events/exploreevents` and `/events/my-registrations`. Opening `/events` redirects to Explore Events. Registration uses `/events/registeringuser`. Vercel's `vercel.json` rewrite sends refreshed nested routes to the React app.
+
+## Expired event cleanup on Railway
+
+The `cleanup:expired` script deletes only event records whose `date` is before today's date in Asia/Kolkata. It leaves registrations and all other data alone. To schedule it, create a **separate Railway cron service** from this repository, set its config file to `railway.cleanup.json`, and provide `API_BASE_URL` with the JSON Server base URL. The config runs it daily at 01:00 India time. Do not apply this cron config to the JSON Server API service.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

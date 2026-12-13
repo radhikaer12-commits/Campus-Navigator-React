@@ -6,7 +6,7 @@ export default function Profile() {
     const [isloggingin, setloggingin] = useState(true);
     const [loginId, setLoginId] = useState("");
     const { setUser } = useAuth();
-    const { visitorsMode, setVisitorsMode } = useAuth();
+    const { setVisitorsMode } = useAuth();
     const [authError, setAuthError] = useState('');
 
     const handleLogin = async (event) => {
@@ -30,9 +30,10 @@ export default function Profile() {
             }
 
             setUser(loggedInUser);
+            const pendingEvent = sessionStorage.getItem("pendingEventRegistration");
             navigate(loggedInUser.role === 'admin'
                 ? '/admin/userfeedback'
-                : '/campus-navigator');
+                : pendingEvent ? '/events/registeringuser' : '/campus-navigator');
         } catch {
             setAuthError('Could not connect to the account database. Start the JSON server and try again.');
         }

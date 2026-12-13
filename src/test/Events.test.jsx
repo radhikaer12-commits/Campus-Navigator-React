@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 
 vi.mock("../Context/AuthContext", () => ({
     useAuth: () => ({ User: null })
@@ -36,7 +37,7 @@ it("schedules a reminder for an event that does not require registration", async
         json: async () => String(url).endsWith("/events") ? [event] : []
     })));
 
-    render(<Events />);
+    render(<MemoryRouter><Events /></MemoryRouter>);
     fireEvent.click(await screen.findByRole("button", { name: "Notify Me" }));
 
     expect(await screen.findByRole("dialog")).toHaveTextContent(

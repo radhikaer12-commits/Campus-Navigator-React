@@ -741,7 +741,9 @@ main {
     display: flex;
     justify-content: space-evenly;
 }
-
+#left-panel-toggle-btn{
+    z-index: 1000000000;
+}
 /* =================================
    RESPONSIVE
 ================================= */

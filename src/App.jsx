@@ -4,7 +4,7 @@ import { getProfileStorageKey } from "./utils/profileStorage";
 import { saveNotification } from "./utils/getNotifications";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
-import { Routes, Route } from "react-router-dom"
+import { Routes, Route, Navigate } from "react-router-dom"
 import { CampusLegend } from "./components/CampusLegend";
 import Admin from "./components/Admin";
 import Userfeedback from "./components/Userfeedback";
@@ -31,6 +31,9 @@ import "./components/responsive.css";
 
 import FoodOutletBrowser from "./components/FoodOutletBrowser";
 import Events from "./components/Events";
+import EventsLayout from "./components/EventsLayout";
+import EventRegistration from "./components/EventRegistration";
+import MyRegistrations from "./components/MyRegistrations";
 const AdminGraphs = lazy(() => import("./components/AdminGraphs"));
 
 
@@ -109,7 +112,12 @@ function App() {
         path="/food-outlet/:outletId"
         element={<FoodOutletBrowser />}
       />
-      <Route path="/events" element={<Events />} />
+      <Route path="/events" element={<EventsLayout />}>
+        <Route index element={<Navigate to="exploreevents" replace />} />
+        <Route path="exploreevents" element={<Events />} />
+        <Route path="registeringuser" element={<EventRegistration />} />
+        <Route path="my-registrations" element={<MyRegistrations />} />
+      </Route>
 
       <Route
         path="/campuslegend"

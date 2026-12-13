@@ -7,6 +7,7 @@
     "dev": "vite",
     "server": "json-server db.json --port 3000",
     "server:events": "json-server events.json --port 3002",
+    "cleanup:expired": "node scripts/cleanupExpiredEvents.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

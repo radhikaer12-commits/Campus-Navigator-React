@@ -1,53 +1,14 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 import { getProfileStorageKey } from "../utils/profileStorage";
+import { apiUrl } from "../utils/api";
+import { getCampusDateString, getCurrentTimestamp, getRegistrationStatus, isRegistrationClosingSoon } from "../utils/eventUtils";
 import "./Events.css";
 
-const EVENTS_API = "https://campus-navigator-react-production.up.railway.app/events";
-const REGISTRATIONS_API = "https://campus-navigator-react-production.up.railway.app/registerations";
-
-function getRegistrationStatus(event) {
-    if (!event.requiresRegistration) {
-        return {
-            status: "not-required",
-            message: "No registration required"
-        };
-    }
-
-    const now = new Date();
-    const opensAt = new Date(event.registrationOpenAt);
-    const closesAt = new Date(event.registrationCloseAt);
-
-    if (now < opensAt) {
-        return {
-            status: "upcoming",
-            message: "Registrations opening soon"
-        };
-    }
-
-    if (now > closesAt) {
-        return {
-            status: "closed",
-            message: "Uh oh! Registrations have closed."
-        };
-    }
-
-    if (
-        event.registrationCapacity !== null &&
-        event.totalRegistrations >= event.registrationCapacity
-    ) {
-        return {
-            status: "full",
-            message: "All registration slots are filled."
-        };
-    }
-
-    return {
-        status: "open",
-        message: "Registrations are open!"
-    };
-}
+const EVENTS_API = apiUrl("events");
+const REGISTRATIONS_API = apiUrl("registrations");
 
 function formatDate(date) {
     return new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
@@ -85,46 +46,32 @@ function readReminders(key) {
     }
 }
 
-function normalizeEmail(email) {
-    return email.trim().toLowerCase();
-}
-
 export default function Events() {
 
     const { User } = useAuth();
+    const navigate = useNavigate();
 
     const [events, setEvents] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [retryCount, setRetryCount] = useState(0);
 
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [searchQuery, setSearchQuery] = useState("");
     const [sortBy, setSortBy] = useState("date");
 
-    const [selectedEvent, setSelectedEvent] = useState(null);
-
-    const [studentName, setStudentName] = useState("");
-    const [studentEmail, setStudentEmail] = useState("");
-
-    const [registering, setRegistering] = useState(false);
-    const [registrationMessage, setRegistrationMessage] = useState("");
     const [reminderMessage, setReminderMessage] = useState("");
     const [registrations, setRegistrations] = useState([]);
-    const [registrationsLoaded, setRegistrationsLoaded] = useState(false);
+    const [registrationsLoaded, setRegistrationsLoaded] = useState(() => !User?.email);
     const [reminderConfirmation, setReminderConfirmation] = useState(null);
 
-    const registrationEmail = User?.email || localStorage.getItem("eventStudentEmail") || "";
+    const registrationEmail = User?.email || "";
     const remindersKey = getProfileStorageKey("event-reminders", User);
 
     useEffect(() => {
-        if (!registrationEmail) {
-            setRegistrations([]);
-            setRegistrationsLoaded(true);
-            return;
-        }
+        if (!registrationEmail) return;
 
         let cancelled = false;
-        setRegistrationsLoaded(false);
         fetch(REGISTRATIONS_API)
             .then(response => {
                 if (!response.ok) throw new Error("Could not load registrations.");
@@ -132,9 +79,8 @@ export default function Events() {
             })
             .then(data => {
                 if (!cancelled) {
-                    const email = normalizeEmail(registrationEmail);
                     setRegistrations(Array.isArray(data)
-                        ? data.filter(registration => normalizeEmail(registration.studentEmail || "") === email)
+                        ? data.filter(registration => !registration.withdrawnAt && String(registration.studentEmail || "").trim().toLowerCase() === registrationEmail.trim().toLowerCase())
                         : []);
                 }
             })
@@ -144,13 +90,9 @@ export default function Events() {
         return () => { cancelled = true; };
     }, [registrationEmail]);
 
-    const registeredEvents = useMemo(() => {
-        const eventIds = new Set(registrations.map(registration => String(registration.eventId)));
-        return events.filter(event => eventIds.has(String(event.id)));
-    }, [events, registrations]);
     const registeredEventIds = useMemo(
-        () => new Set(registeredEvents.map(event => String(event.id))),
-        [registeredEvents]
+        () => new Set(registrations.map(registration => String(registration.eventId))),
+        [registrations]
     );
 
     const scheduleReminder = async (event, type) => {
@@ -165,7 +107,7 @@ export default function Events() {
             ? new Date(event.registrationCloseAt).getTime()
             : dueAt + 30 * 60 * 1000;
 
-        if (!Number.isFinite(dueAt) || !Number.isFinite(expiresAt) || dueAt <= Date.now()) {
+        if (!Number.isFinite(dueAt) || !Number.isFinite(expiresAt) || dueAt <= getCurrentTimestamp()) {
             setReminderMessage(type === "registration-open"
                 ? "Registration has already opened."
                 : "This event starts in less than 30 minutes or has already started.");
@@ -213,6 +155,7 @@ export default function Events() {
     // Fetch events
     useEffect(() => {
 
+        let cancelled = false;
         const fetchEvents = async () => {
             try {
                 setLoading(true);
@@ -225,18 +168,18 @@ export default function Events() {
                 }
 
                 const data = await response.json();
-                setEvents(data);
+                if (!cancelled) setEvents(Array.isArray(data) ? data : []);
 
             } catch (err) {
-                setError(err.message);
+                if (!cancelled) setError(err.message);
             } finally {
-                setLoading(false);
+                if (!cancelled) setLoading(false);
             }
         };
 
         fetchEvents();
-
-    }, []);
+        return () => { cancelled = true; };
+    }, [retryCount]);
 
     // Get unique categories
     const categories = useMemo(() => {
@@ -249,7 +192,8 @@ export default function Events() {
     // Search, filter and sort events
     const filteredEvents = useMemo(() => {
 
-        let result = [...events];
+        const today = getCampusDateString();
+        let result = events.filter(event => event.date >= today);
 
         if (selectedCategory !== "All") {
             result = result.filter(
@@ -284,132 +228,9 @@ export default function Events() {
 
     }, [events, selectedCategory, searchQuery, sortBy]);
 
-    // Open registration form
-    const handleRegisterClick = (event) => {
-        setSelectedEvent(event);
-        setStudentName("");
-        setStudentEmail("");
-        setRegistrationMessage("");
-    };
-
-    // Submit registration
-    const handleRegistration = async (e) => {
-        e.preventDefault();
-
-        if (!selectedEvent) return;
-
-        const currentStatus = getRegistrationStatus(selectedEvent);
-
-        if (currentStatus.status !== "open") {
-            setRegistrationMessage(
-                currentStatus.message
-            );
-            return;
-        }
-
-        try {
-            setRegistering(true);
-            setRegistrationMessage("");
-
-            // Check for duplicate registration
-            const normalizedEmail = normalizeEmail(studentEmail);
-            const existingResponse = await fetch(
-                `${REGISTRATIONS_API}?eventId=${encodeURIComponent(selectedEvent.id)}`
-            );
-
-            if (!existingResponse.ok) {
-                throw new Error("Could not verify existing registration.");
-            }
-
-            const existingRegistrations = await existingResponse.json();
-            if (!Array.isArray(existingRegistrations)) {
-                throw new Error("Could not verify existing registration.");
-            }
-
-            const alreadyRegistered = existingRegistrations.some(registration => (
-                normalizeEmail(registration.studentEmail || "") === normalizedEmail
-            ));
-
-            if (alreadyRegistered) {
-                setRegistrationMessage(
-                    "You have already registered for this event."
-                );
-                return;
-            }
-
-            // Save registration
-            const response = await fetch(REGISTRATIONS_API, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    eventId: selectedEvent.id,
-                    eventName: selectedEvent.name,
-                    studentName,
-                    studentEmail: normalizedEmail,
-                    registeredAt: new Date().toISOString()
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error("Registration failed.");
-            }
-
-            const savedRegistration = await response.json();
-            localStorage.setItem("eventStudentEmail", normalizedEmail);
-            setRegistrations(previous => [
-                ...previous.filter(item => String(item.eventId) !== String(selectedEvent.id)),
-                savedRegistration
-            ]);
-
-            // Update total registration count
-            const updatedCount = selectedEvent.totalRegistrations + 1;
-
-            const updateResponse = await fetch(
-                `${EVENTS_API}/${selectedEvent.id}`,
-                {
-                    method: "PATCH",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        totalRegistrations: updatedCount
-                    })
-                }
-            );
-
-            if (!updateResponse.ok) {
-                throw new Error("Registration saved, but count update failed.");
-            }
-
-            // Update frontend state
-            setEvents(prev =>
-                prev.map(event =>
-                    event.id === selectedEvent.id
-                        ? {
-                            ...event,
-                            totalRegistrations: updatedCount
-                        }
-                        : event
-                )
-            );
-
-            setSelectedEvent(prev => ({
-                ...prev,
-                totalRegistrations: updatedCount
-            }));
-
-            setRegistrationMessage(
-                "You're registered! See you at the event."
-            );
-            await scheduleReminder(selectedEvent, "event-start");
-
-        } catch (err) {
-            setRegistrationMessage(err.message);
-        } finally {
-            setRegistering(false);
-        }
+    const handleRegisterClick = event => {
+        sessionStorage.setItem("pendingEventRegistration", String(event.id));
+        navigate("/events/registeringuser", { state: { event } });
     };
 
     if (loading) {
@@ -426,7 +247,7 @@ export default function Events() {
             <div className="events-error">
                 <h2>Unable to load events</h2>
                 <p>{error}</p>
-                <button onClick={() => window.location.reload()}>
+                <button onClick={() => setRetryCount(count => count + 1)}>
                     Try Again
                 </button>
             </div>
@@ -459,44 +280,6 @@ export default function Events() {
                 </div>
 
             </header>
-
-            <section className="events-list-section registered-events-section">
-                <div className="events-list-heading">
-                    <h2>Your Registered Events</h2>
-                    <span>{registeredEvents.length} events</span>
-                </div>
-                {registeredEvents.length === 0 ? (
-                    <div className="no-events registered-events-empty">
-                        <i className="fa-regular fa-calendar-check"></i>
-                        <h3>No registered events yet</h3>
-                        <p>Events you register for will appear here.</p>
-                    </div>
-                ) : (
-                    <div className="events-grid">
-                        {registeredEvents.map(event => (
-                            <article className="event-card registered-event-card" key={event.id}>
-                                <div className="event-card-top">
-                                    <span className="event-category">{event.category}</span>
-                                    <span className="registration-status open">Registered</span>
-                                </div>
-                                <h3>{event.name}</h3>
-                                <div className="event-details">
-                                    <p><i className="fa-regular fa-calendar"></i><span>{event.day}, {formatDate(event.date)}</span></p>
-                                    <p><i className="fa-regular fa-clock"></i><span>{formatTime(event.startTime)}</span></p>
-                                    <p><i className="fa-solid fa-location-dot"></i><span>{event.location}</span></p>
-                                </div>
-                                <div className="event-actions">
-                                    <button className="remind-btn" onClick={() => handleNotifyClick(event)}>
-                                        <i className="fa-regular fa-bell"></i>
-                                        Notify Me
-                                    </button>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                )}
-            </section>
-
 
             {/* SEARCH AND FILTERS */}
 
@@ -590,6 +373,10 @@ export default function Events() {
 
                                     <h3>{event.name}</h3>
 
+                                    {isRegistrationClosingSoon(event) && (
+                                        <span className="registration-closing-soon">Registrations closing soon!</span>
+                                    )}
+
                                     <p className="event-description">
                                         {event.description}
                                     </p>
@@ -680,6 +467,12 @@ export default function Events() {
                                                 Remind Me When Registration Opens
                                             </button>
                                         </div>
+                                    ) : registration.status === "full" || registration.status === "closed" ? (
+                                        <div className="event-actions">
+                                            <button className="remind-btn" disabled>
+                                                {registration.status === "full" ? "Registrations Full" : "Registration Closed"}
+                                            </button>
+                                        </div>
                                     ) : registration.status === "not-required" ? (
                                         <div className="event-actions">
                                             <button className="remind-btn" onClick={() => handleNotifyClick(event)}>
@@ -702,95 +495,6 @@ export default function Events() {
 
             {reminderMessage && (
                 <p className="reminder-message" role="status">{reminderMessage}</p>
-            )}
-
-            {/* REGISTRATION MODAL */}
-
-            {selectedEvent && (
-
-                <div
-                    className="registration-overlay"
-                    onClick={() => setSelectedEvent(null)}
-                >
-
-                    <div
-                        className="registration-modal"
-                        onClick={e => e.stopPropagation()}
-                    >
-
-                        <button
-                            className="close-registration"
-                            onClick={() => setSelectedEvent(null)}
-                        >
-                            <i className="fa-solid fa-xmark"></i>
-                        </button>
-
-                        <span className="events-eyebrow">
-                            EVENT REGISTRATION
-                        </span>
-
-                        <h2>{selectedEvent.name}</h2>
-
-                        <p>
-                            {selectedEvent.day}, {formatDate(selectedEvent.date)}
-                        </p>
-
-                        <form onSubmit={handleRegistration}>
-
-                            <label>
-                                Student Name
-
-                                <input
-                                    type="text"
-                                    value={studentName}
-                                    onChange={e => setStudentName(e.target.value)}
-                                    placeholder="Enter your name"
-                                    required
-                                />
-                            </label>
-
-                            <label>
-                                College Email
-
-                                <input
-                                    type="email"
-                                    value={studentEmail}
-                                    onChange={e => setStudentEmail(e.target.value)}
-                                    placeholder="Enter your email"
-                                    required
-                                />
-                            </label>
-
-                            {registrationMessage && (
-                                <p className="registration-message">
-                                    {registrationMessage}
-                                </p>
-                            )}
-
-                            {registrationMessage.startsWith("You're registered!") ? (
-                                <button
-                                    type="button"
-                                    onClick={() => setSelectedEvent(null)}
-                                >
-                                    Done
-                                </button>
-                            ) : (
-                                <button
-                                    type="submit"
-                                    disabled={registering}
-                                >
-                                    {registering
-                                        ? "Registering..."
-                                        : "Confirm Registration"}
-                                </button>
-                            )}
-
-                        </form>
-
-                    </div>
-
-                </div>
-
             )}
 
             {reminderConfirmation && (

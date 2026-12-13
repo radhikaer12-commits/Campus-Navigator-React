@@ -1,6 +1,7 @@
 
 import { getCurrentDateTime } from "./dateTime";
 import { getProfileStorageKey } from "./profileStorage";
+import { apiUrl } from "./api";
 
 function notifyChanged() {
     window.dispatchEvent(new Event("campus-notifications-updated"));
@@ -18,7 +19,7 @@ export function getNotificationCount(user) {
     ).length;
 }
 
-export function saveNotification(message, user) {
+export function saveNotification(message, user, action = null) {
     if (!message) return;
 
     const storageKey = getProfileStorageKey("campus-notifications", user);
@@ -28,7 +29,8 @@ export function saveNotification(message, user) {
         id: `${Date.now()}-${Math.random()}`,
         message,
         dateTime: getCurrentDateTime(),
-        read: false
+        read: false,
+        ...(action ? { action } : {})
     };
 
     notifications.unshift(notification);
@@ -38,7 +40,7 @@ export function saveNotification(message, user) {
         JSON.stringify(notifications.slice(0, 50))
     );
 
-    fetch("http://localhost:3000/notifications", {
+    fetch(apiUrl("notifications"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

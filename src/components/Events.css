@@ -506,6 +506,92 @@
     color: var(--success);
 }
 
+.events-route-shell {
+    min-height: 100%;
+    background: var(--surface);
+}
+
+.events-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 16px 14px 0;
+    background: var(--surface);
+}
+
+.events-tabs a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    background: var(--surface-elevated);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.events-tabs a.active,
+.events-tabs a[aria-current="page"] {
+    border-color: var(--btn-primary-bg);
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+}
+
+.registration-closing-soon {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 12px;
+    padding: 6px 10px;
+    border-radius: var(--radius-full);
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 0.75rem;
+    font-weight: 750;
+}
+
+.registration-page-card {
+    margin: 0 auto 20px;
+}
+
+.registration-card h2 {
+    margin: 0 0 12px;
+    color: var(--heading);
+}
+
+.registrations-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+}
+
+.withdraw-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 16px;
+    border: 1px solid var(--danger-border);
+    border-radius: var(--radius-md);
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.events-empty-state {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-elevated);
+    text-align: center;
+}
+
+.notification-view-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
 
 /* =========================================
    EVENT ACTIONS

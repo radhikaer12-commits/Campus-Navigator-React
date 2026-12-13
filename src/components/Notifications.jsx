@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import {
     getNotifications,
     clearNotifications} from "../utils/getNotifications";
+import { Link } from "react-router-dom";
 
 export default function Notifications({ User }) {
     const [notifications, setNotifications] = useState(
@@ -68,6 +69,11 @@ export default function Notifications({ User }) {
                             <div className="notification-details">
                                 <p>{notification.message}</p>
                                 <span>{notification.dateTime}</span>
+                                {notification.action?.to && (
+                                    <Link className="notification-view-link" to={notification.action.to}>
+                                        {notification.action.label || "View"}
+                                    </Link>
+                                )}
                             </div>
                         </div>
                     ))
