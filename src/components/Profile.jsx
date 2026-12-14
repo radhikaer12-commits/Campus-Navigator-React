@@ -37,6 +37,7 @@ export default function Profile() {
             setAuthError('Could not connect to the account database. Start the JSON server and try again.');
         }
     };
+    
     const [universityId, setUniversityId] = useState('');
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');

@@ -246,7 +246,7 @@
         opacity 0.3s ease;
 
     animation: landing-skip-btn-fadein 1s ease-in forwards,
-        landing-skip-btn-fadeout 1s ease-in 5s forwards;
+        landing-skip-btn-fadeout 1s ease-in 7s forwards;
 }
 
 #landing-skip-btn:hover {
