@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { useAuth } from "./Context/AuthContext";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
 import { Routes, Route, Navigate, useParams } from "react-router-dom"
