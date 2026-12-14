@@ -8,7 +8,7 @@ function SearchBar({ search, setSearch, setSelectedLocation, setIsInfoOpen, isFo
 }) {
     const locations = useSelector(state => state.locations.items);
     const query = search.trim().toLowerCase();
-    let matches = [];
+    let matches;
     const [recentSearches, setRecentSearches] = useState([]);
     const [showRecentSearches, setShowRecentSearches] = useState(false);
     if (isFood) {

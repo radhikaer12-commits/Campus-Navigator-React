@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
 import { saveNotification } from "../utils/getNotifications";
 import { apiUrl } from "../utils/api";
@@ -27,11 +27,9 @@ export default function EventRegistration() {
     const { User } = useAuth();
     const location = useLocation();
     const navigate = useNavigate();
-    const [searchParams] = useSearchParams();
-    const queryEventId = searchParams.get("eventId");
     const [event, setEvent] = useState(location.state?.event || null);
     const [name, setName] = useState("");
-    const eventId = location.state?.event?.id || queryEventId || sessionStorage.getItem("pendingEventRegistration");
+    const eventId = location.state?.event?.id || sessionStorage.getItem("pendingEventRegistration");
     const [loading, setLoading] = useState(() => !location.state?.event && Boolean(eventId));
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -155,13 +153,13 @@ export default function EventRegistration() {
                 </div>
             </header>
             {!User ? (
-                <section className="registration-modal registration-page-card">
+                <section className="registration-page-card">
                     <h2>Log in to register</h2>
                     <p>Your selected event will be saved while you log in.</p>
                     <Link className="register-btn" to="/users/">Go to Login</Link>
                 </section>
             ) : event ? (
-                <section className="registration-modal registration-page-card">
+                <section className="registration-page-card">
                     <p><strong>{event.name}</strong></p>
                     <p>{formatDate(event.date)} · {event.startTime}–{event.endTime} · {event.location}</p>
                     <form onSubmit={handleSubmit}>
@@ -172,7 +170,7 @@ export default function EventRegistration() {
                     </form>
                 </section>
             ) : (
-                <section className="registration-modal registration-page-card">
+                <section className="registration-page-card">
                     <p role="alert">{error || "Select an event from the Events page to register."}</p>
                     <Link to="/events">Return to Events</Link>
                 </section>

@@ -1,6 +1,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { filterFoodItems } from "../utils/foodUtils";
 import "./foodOutletBrowser.css";
 
 const FOOD_API = "https://campus-navigator-react-production.up.railway.app/foodOutlets";
@@ -126,12 +127,7 @@ export default function FoodOutletBrowser() {
             image: details.image || SAMPLE_FOOD_IMAGE
         }));
 
-        // Veg / Non-veg filter
-        if (foodFilter === "veg") {
-            items = items.filter(item => item.isVeg);
-        } else if (foodFilter === "nonveg") {
-            items = items.filter(item => !item.isVeg);
-        }
+        items = filterFoodItems(items, foodFilter);
 
         // Category filter
         if (categoryFilter !== "all") {
@@ -200,15 +196,6 @@ export default function FoodOutletBrowser() {
 
     // Order button
     const handleOrderNow = () => {
-
-        if (
-            !UCAMPUS_URL ||
-            UCAMPUS_URL === "YOUR_UCAMPUS_APP_URL"
-        ) {
-            alert("Please configure the uCampus app URL first.");
-            return;
-        }
-
         window.open(
             UCAMPUS_URL,
             "_blank",

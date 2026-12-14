@@ -42,7 +42,6 @@ export default function Notifications({ User }) {
                 <button
                     type="button"
                     onClick={handleClear}
-                    title="Clear all notifications"
                     aria-label="Clear all notifications"
                     disabled={notifications.length === 0}
                 >

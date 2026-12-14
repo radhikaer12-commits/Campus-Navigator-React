@@ -1,28 +1,18 @@
 import { useState } from "react";
 import SearchBar from "./SearchBar";
-import SearchFilters from "./SearchFilters";
-import MapThemePalette from "./MapThemePalette";
-import Filters from "./Filters";
 import MyLocation from "./MyLocation";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
-import Events from "./Events";
 
 function Header({
     search, setSearch, setSelectedLocation, onTheme, setIsInfoOpen, darkMode, onHowToUse,
-    setMenuOpen, onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
+    onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
     setSearchBar, isSearchBar
 }) {
-    const { User, setUser } = useAuth();
+    const { User, visitorsMode } = useAuth();
     const [isFood, setOnFood] = useState(false);
     const [mobileNavOpen, setMobileNavOpen] = useState(false);
-    const { visitorsMode, setVisitorsMode } = useAuth();
     const navigate = useNavigate();
-    function handleHowToUse() {
-        setMobileNavOpen(false);
-        setMenuOpen(false);
-        onHowToUse();
-    }
     function handleMobileNavAction(action) {
         return () => {
             setMobileNavOpen(false);
@@ -65,7 +55,7 @@ function Header({
                     </div>
                     <div id="campus-nav-links" className={`${isSearchBar ? 'searching' : ''} ${mobileNavOpen ? 'mobile-open' : ''}`}>
                         <button onClick={handleMobileNavAction(() => navigate('/'))}>Home</button>
-                        <button onClick={handleHowToUse}>How to Use</button>
+                        <button onClick={handleMobileNavAction(onHowToUse)}>How to Use</button>
                         <button id="recent-locations-btn" onClick={handleMobileNavAction(onRecent)}>Recent Locations</button>
                         <button onClick={handleMobileNavAction(onLegend)}>Campus Legend</button>
                         <button onClick={handleMobileNavAction(onTheme)}>{darkMode ? 'Light Mode' : 'Dark Mode'}</button>

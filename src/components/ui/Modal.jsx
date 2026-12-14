@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default function Modal({ onClose, title, children }) {
     return (
         <div className='modal-overlay'>

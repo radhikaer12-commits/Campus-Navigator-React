@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import Map from "./Map";
 import { useSelector, useDispatch } from "react-redux";
-import { fetchLocations, setSelectedLocation } from "../redux/locationSlice";
+import { fetchLocations, setSelectedLocation } from "../redux/locationsSlice";
 import { useAuth } from "../Context/AuthContext";
 import { getProfileStorageKey } from "../utils/profileStorage";
 
@@ -27,9 +27,9 @@ export default function MapInformation() {
     const recentLocationsKey = getProfileStorageKey("recentLocations", User);
 
     const selectedLocation = useSelector(
-        (state) => state.location.selectedLocation
+        (state) => state.locations.selectedLocation
     );
-    const locations = useSelector((state) => state.location.items);
+    const locations = useSelector((state) => state.locations.items);
 
     const [editingId, setEditingId] = useState(null);
     const [saving, setSaving] = useState(false);

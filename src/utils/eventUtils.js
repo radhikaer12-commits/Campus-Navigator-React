@@ -55,23 +55,13 @@ export function parseEventTimestamp(value) {
 }
 
 export function getCampusDateString(date = new Date()) {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Asia/Kolkata",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-    }).formatToParts(date);
-    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
-    return `${values.year}-${values.month}-${values.day}`;
-}
-
-export function getCurrentTimestamp() {
-    return Date.now();
+    // Match the YYYY-MM-DD dates stored with each event.
+    return date.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
 
 export function isRegistrationClosingSoon(event, now = Date.now()) {
-    const status = getRegistrationStatus(event).status;
-    if (!event.requiresRegistration || status === "full" || status === "closed") return false;
+    if (getRegistrationStatus(event).status !== "open") return false;
     const closesAt = parseEventTimestamp(event.registrationCloseAt);
-    return Number.isFinite(closesAt) && closesAt >= now && closesAt - now <= 3 * 24 * 60 * 60 * 1000;
+    const threeDays = 3 * 24 * 60 * 60 * 1000;
+    return closesAt >= now && closesAt - now <= threeDays;
 }
