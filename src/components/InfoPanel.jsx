@@ -4,10 +4,10 @@ import { useSelector } from "react-redux";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-function InfoPanel({ isInfoOpen, setIsInfoOpen,setCurrentLocation, handleNavigationUI,setToastActive,setToastContent, currentLocationKey = "currentLocation" }) {
+function InfoPanel({ isInfoOpen, setIsInfoOpen, setCurrentLocation, handleNavigationUI, setToastActive, setToastContent }) {
 
     const selectedLocation = useSelector(
-        state => state.location.selectedLocation
+        state => state.locations.selectedLocation
     );
 
     const [viewingOutlets, setViewingOutlets] = useState(false);

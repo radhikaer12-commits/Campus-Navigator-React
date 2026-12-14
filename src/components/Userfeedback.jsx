@@ -11,7 +11,7 @@ function Userfeedback() {
             if (!response.ok) throw new Error("Feedback request failed");
             const savedFeedbacks = await response.json();
             setFeedbacks(Array.isArray(savedFeedbacks) ? savedFeedbacks : []);
-        } catch (error) {
+        } catch {
             try {
                 const savedFeedbacks = JSON.parse(
                     localStorage.getItem("user-feedbacks") || "[]"

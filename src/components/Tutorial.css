@@ -11,10 +11,6 @@
     background: var(--overlay-backdrop);
 }
 
-#tutorial-overlay ~ * {
-    pointer-events: none;
-}
-
 /* ========================================
    HIGHLIGHT
 ======================================== */
@@ -40,15 +36,7 @@
         height 0.3s ease;
 }
 
-.tutorial-highlight #tutorial-highlight-overlay {
-    background: var(--surface);
-}
-
-/* ========================================
-   TOOLTIP
-======================================== */
-
-.tutorial-tooltip {
+.tutorial-panel {
     position: fixed;
     z-index: 10001;
     width: min(360px, calc(100vw - 24px));
@@ -63,13 +51,9 @@
     line-height: 1.5;
     text-align: left;
 
-    pointer-events: auto;
-
     left: 50%;
     bottom: 20px;
     transform: translateX(-50%);
-
-    animation: tutorialTooltipIn 0.25s ease;
 }
 
 .tutorial-step-count {
@@ -79,14 +63,14 @@
     color: var(--text-muted);
 }
 
-.tutorial-tooltip h3 {
+.tutorial-panel h3 {
     margin: 0 0 8px;
     font-size: 1rem;
     font-weight: 600;
     color: var(--heading);
 }
 
-.tutorial-tooltip p {
+.tutorial-panel p {
     margin: 0;
     font-size: 0.875rem;
     line-height: 1.5;
@@ -124,35 +108,16 @@
     background: var(--surface-hover);
 }
 
-.tutorial-next-btn {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-    border-color: transparent;
-}
-
-.tutorial-next-btn:hover {
-    background: var(--btn-primary-hover);
-}
-
+.tutorial-next-btn,
 .tutorial-finish-btn {
     background: var(--btn-primary-bg);
     color: var(--btn-primary-text);
     border-color: transparent;
 }
 
+.tutorial-next-btn:hover,
 .tutorial-finish-btn:hover {
     background: var(--btn-primary-hover);
-}
-
-@keyframes tutorialTooltipIn {
-    from {
-        opacity: 0;
-        transform: translate(-50%, 10px);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
 }
 
 /* ========================================
@@ -160,28 +125,27 @@
 ======================================== */
 
 @media (min-width: 601px) {
-    .tutorial-tooltip {
+    .tutorial-panel {
         width: min(400px, calc(100vw - 40px));
         padding: 20px;
         bottom: 30px;
     }
 
-    .tutorial-tooltip h3 {
+    .tutorial-panel h3 {
         font-size: 1.1rem;
     }
 
-    .tutorial-tooltip p {
+    .tutorial-panel p {
         font-size: 0.9rem;
     }
 }
 
 @media (min-width: 1024px) {
-    .tutorial-tooltip {
-        width: 400px;
+    .tutorial-panel {
         bottom: 40px;
     }
 
-    .tutorial-tooltip h3 {
+    .tutorial-panel h3 {
         font-size: 1.15rem;
     }
 }

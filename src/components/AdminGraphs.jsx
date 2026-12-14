@@ -8,7 +8,6 @@ import {
     Pie,
     PieChart,
     ResponsiveContainer,
-    Tooltip,
     XAxis,
     YAxis
 } from "recharts";
@@ -130,8 +129,6 @@ function getHourFromNotification(dateTime) {
 export default function AdminGraphs() {
     const [feedbacks, setFeedbacks] = useState([]);
     const [categoryCounts, setCategoryCounts] = useState({});
-    const [searchedCounts, setSearchedCounts] = useState({});
-    const [navigatedCounts, setNavigatedCounts] = useState({});
     const [usageByHour, setUsageByHour] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -195,8 +192,6 @@ export default function AdminGraphs() {
                 });
 
                 setCategoryCounts(counts);
-                setSearchedCounts(searched);
-                setNavigatedCounts(navigated);
                 setUsageByHour(hourlyUsage);
 
                 const peakUsage = hourlyUsage.reduce(
@@ -253,9 +248,7 @@ export default function AdminGraphs() {
         .map(({ key, label }) => ({
             name: label,
             key,
-            value: categoryCounts[key],
-            searched: searchedCounts[key] || 0,
-            navigated: navigatedCounts[key] || 0
+            value: categoryCounts[key]
         }));
 
     return (
@@ -286,7 +279,6 @@ export default function AdminGraphs() {
                                         <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                                         <XAxis dataKey="rating" tickFormatter={(rating) => `${rating} / 5`} tick={{ fill: "var(--text-secondary)" }} />
                                         <YAxis allowDecimals={false} tick={{ fill: "var(--text-secondary)" }} />
-                                        <Tooltip contentStyle={{ backgroundColor: "var(--surface)", color: "var(--text-primary)", borderColor: "var(--border)" }} />
                                         <Bar dataKey="count" name="Feedbacks" fill="var(--text-accent)" radius={[5, 5, 0, 0]} />
                                     </BarChart>
                                 </ResponsiveContainer>
@@ -314,10 +306,6 @@ export default function AdminGraphs() {
                                                 <Cell key={item.key} fill={`var(--${item.key})`} />
                                             ))}
                                         </Pie>
-                                        <Tooltip contentStyle={{ backgroundColor: "var(--surface)", color: "var(--text-primary)", borderColor: "var(--border)" }} formatter={(value, name, item) => [
-                                            `${value} (${item.payload.searched} searched, ${item.payload.navigated} navigated)`,
-                                            name
-                                        ]} />
                                         <Legend wrapperStyle={{ color: "var(--text-secondary)" }} />
                                     </PieChart>
                                 </ResponsiveContainer>
@@ -343,7 +331,6 @@ export default function AdminGraphs() {
                                         <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
                                         <XAxis dataKey="time" interval={2} angle={-25} textAnchor="end" height={50} tick={{ fill: "var(--text-secondary)", fontSize: 11 }} />
                                         <YAxis allowDecimals={false} tick={{ fill: "var(--text-secondary)" }} />
-                                        <Tooltip contentStyle={{ backgroundColor: "var(--surface)", color: "var(--text-primary)", borderColor: "var(--border)" }} labelFormatter={(time) => `${time} (local time)`} />
                                         <Bar dataKey="uses" name="Notifications" fill="var(--text-accent)" radius={[4, 4, 0, 0]} />
                                     </BarChart>
                                 </ResponsiveContainer>

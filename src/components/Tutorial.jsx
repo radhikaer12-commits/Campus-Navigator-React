@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import "./Tutorial.css";
-function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setToastContent, setToastActive, setSearchBar,
+function Tutorial({ onClose, setFiltersOpen, setIsInfoOpen, setToastContent, setToastActive, setSearchBar,
     setSelectedLocation
 }) {
     const [step, setStep] = useState(0);
@@ -64,19 +64,8 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setToastCont
             setIsInfoOpen(false);
         }
     };
-    useEffect(() => {
-        if (!active) return;
-
-        setStep(0);
-    }, [active]);
-
 
     useEffect(() => {
-        if (!active) {
-            setHighlight(null);
-            return;
-        }
-
         const currentStep = steps[step];
 
         if (!currentStep) return;
@@ -152,10 +141,7 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setToastCont
             cancelAnimationFrame(firstFrame);
             cancelAnimationFrame(secondFrame);
         };
-    }, [active, step]);
-
-
-    if (!active) return null;
+    }, [step]);
 
     const currentStep = steps[step];
 
@@ -187,19 +173,9 @@ function Tutorial({ active, onClose, setFiltersOpen, setIsInfoOpen, setToastCont
     return (
         <div id="tutorial-overlay">
 
-            {highlight && (
-                <div
-                    className="tutorial-highlight"
-                    style={{
-                        top: highlight.top,
-                        left: highlight.left,
-                        width: highlight.width,
-                        height: highlight.height
-                    }}
-                />
-            )}
+            {highlight && <div className="tutorial-highlight" style={highlight} />}
 
-            <div className="tutorial-tooltip">
+            <div className="tutorial-panel">
 
                 <div className="tutorial-step-count">
                     Step {step + 1}

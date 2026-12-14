@@ -3,22 +3,20 @@ import { useSelector } from "react-redux";
 
 function Map({
     selectedCategory = "all",
-    setMenuOpen = () => {},
     onLocationSelect,
     route = [],
     mapTheme = "campus"
 }) {
     const selectedLocation = useSelector(
-        state => state.location.selectedLocation
+        state => state.locations.selectedLocation
     );
 
     const locations = useSelector(
-        state => state.location.items
+        state => state.locations.items
     );
 
     const mapRef = useRef(null);
 
-    const [tooltip, setTooltip] = useState({});
     const [mapLoaded, setMapLoaded] = useState(false);
 
     // Load SVG map
@@ -75,8 +73,7 @@ function Map({
         }
 
         function handleMapClick(event) {
-            const target = event.target;
-            const building = target.closest(".location");
+            const building = event.target.closest(".location");
 
             if (!building) {
                 return;
@@ -96,25 +93,7 @@ function Map({
                 loc => String(loc.id) === String(building.id)
             );
 
-            if (!location) {
-                console.log(
-                    "No matching location found for SVG ID:",
-                    building.id
-                );
-                return;
-            }
-
-            const box = building.getBoundingClientRect();
-            const mapBox = mapRef.current.getBoundingClientRect();
-
-            setTooltip({
-                name: location.name,
-                x: box.left - mapBox.left + box.width / 2,
-                y: box.top - mapBox.top
-            });
-
-            onLocationSelect(location);
-            setMenuOpen(false);
+            if (location) onLocationSelect(location);
         }
 
         svgElement.addEventListener("click", handleMapClick);
@@ -122,7 +101,7 @@ function Map({
         return () => {
             svgElement.removeEventListener("click", handleMapClick);
         };
-    }, [mapLoaded, locations, onLocationSelect, setMenuOpen]);
+    }, [mapLoaded, locations, onLocationSelect]);
 
     // Highlight selected building
     useEffect(() => {
@@ -226,21 +205,7 @@ function Map({
         }
 
         route.connectors?.forEach(({ start, end }) => {
-            const line = document.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "path"
-            );
-
-            line.setAttribute("class", "road route-highlight");
-
-            line.setAttribute(
-                "d",
-                `M${start.x} ${start.y}L${end.x} ${end.y}`
-            );
-
-            line.setAttribute("fill", "none");
-
-            overlay.appendChild(line);
+            drawRouteSegment(`M${start.x} ${start.y}L${end.x} ${end.y}`);
         });
 
         if (overlay.childNodes.length) {

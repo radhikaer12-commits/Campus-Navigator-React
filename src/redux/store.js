@@ -1,10 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import locationReducer from "./locationSlice";
-import locationsReducer from "./locationSlice";
+import locationsReducer from "./locationsSlice";
 
 export const store = configureStore({
     reducer: {
-        location: locationReducer,
         locations: locationsReducer
     }
 });

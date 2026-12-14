@@ -1,42 +1,37 @@
-import { useState } from "react";
-import { expect, it } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-import locationsReducer from "../redux/locationSlice";
-import SearchBar from "../components/SearchBar";
+import { it, expect } from "vitest";
+import { filterFoodItems } from "../utils/foodUtils";
 
-it("shows food outlets that match the food search", () => {
-    const store = configureStore({
-        reducer: { locations: locationsReducer }
-    });
-    const Harness = () => {
-        const [search, setSearch] = useState("");
-        return (
-            <SearchBar
-                search={search}
-                setSearch={setSearch}
-                setSelectedLocation={() => {}}
-                setIsInfoOpen={() => {}}
-                isFood
-                setOnFood={() => {}}
-                setToastActive={() => {}}
-                setToastContent={() => {}}
-                isSearchBar
-                setSearchBar={() => {}}
-            />
-        );
-    };
+it("shows only vegetarian food when veg is selected", () => {
 
-    render(
-        <Provider store={store}>
-            <Harness />
-        </Provider>
-    );
+    const foodItems = [
+        { name: "Paneer Roll", isVeg: true },
+        { name: "Chicken Roll", isVeg: false },
+        { name: "Veg Burger", isVeg: true },
+        { name: "Chicken Pizza", isVeg: false }
+    ];
 
-    fireEvent.change(screen.getByPlaceholderText("Search food..."), {
-        target: { value: "Chicken Burger" }
-    });
+    const result = filterFoodItems(foodItems, "veg");
 
-    expect(screen.getByText("Grab & Go")).toBeInTheDocument();
+    expect(result.length).toBe(2);
+    expect(result[0].name).toBe("Paneer Roll");
+    expect(result[1].name).toBe("Veg Burger");
+
+    expect(result.every(item => item.isVeg)).toBe(true);
+});
+
+it("shows only non-vegetarian food when nonveg is selected", () => {
+
+    const foodItems = [
+        { name: "Paneer Roll", isVeg: true },
+        { name: "Chicken Roll", isVeg: false },
+        { name: "Veg Burger", isVeg: true },
+        { name: "Chicken Pizza", isVeg: false }
+    ];
+
+    const result = filterFoodItems(foodItems, "nonveg");
+    expect(result.length).toBe(2);
+    expect(result[0].name).toBe("Chicken Roll");
+    expect(result[1].name).toBe("Chicken Pizza");
+
+    expect(result.every(item => !item.isVeg)).toBe(true);
 });

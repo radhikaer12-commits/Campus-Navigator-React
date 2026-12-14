@@ -16,10 +16,6 @@ function MobileMenu({
         navigate("/");
     };
 
-    const onFeedbackClick = () => {
-        navigate("/feedback-form");
-    };
-
     return (
         <div id="mobile-menu" 
         className={menuOpen ? "open" : ""}>

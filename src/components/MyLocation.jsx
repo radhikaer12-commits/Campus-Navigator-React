@@ -1,10 +1,9 @@
-
 function MyLocation({ currentLocation, setSelectedLocation, setIsInfoOpen }) {
     const handleLocationClick = () => {
-        if (currentLocation) {
-            setSelectedLocation(currentLocation);
-            setIsInfoOpen(true);
-        }
+        if (!currentLocation) return;
+
+        setSelectedLocation(currentLocation);
+        setIsInfoOpen(true);
     };
 
     return (

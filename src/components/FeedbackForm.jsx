@@ -94,7 +94,7 @@ function FeedbackForm() {
             setMessage("");
             setRating(0);
 
-        } catch (error) {
+        } catch {
             setError("Unable to submit feedback. Please try again.");
         }
     }

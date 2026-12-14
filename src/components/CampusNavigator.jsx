@@ -25,11 +25,9 @@ import {
     clearSelectedLocation,
     fetchLocations,
     setSelectedLocation
-} from "../redux/locationSlice";
+} from "../redux/locationsSlice";
 
 function CampusNavigator() {
-    const [menuOpen, setMenuOpen] = useState(false);
-
     const { User } = useAuth();
 
     const currentLocationKey = getProfileStorageKey("currentLocation", User);
@@ -38,13 +36,11 @@ function CampusNavigator() {
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
+    const selectedLocation = useSelector(state => state.locations.selectedLocation);
+
     useEffect(() => {
         dispatch(fetchLocations());
     }, [dispatch]);
-
-    const selectedLocation = useSelector(
-        state => state.location.selectedLocation
-    );
 
     const [search, setSearch] = useState("");
     const [isSearchBar, setSearchBar] = useState(false);
@@ -284,7 +280,6 @@ function CampusNavigator() {
 
         setIsInfoOpen(false);
         setFiltersOpen(false);
-        setMenuOpen(false);
     };
 
     function handleLocationSelect(location) {
@@ -302,8 +297,6 @@ function CampusNavigator() {
                 onTheme={() => setDarkMode(prev => !prev)}
                 setIsInfoOpen={setIsInfoOpen}
                 darkMode={darkMode}
-                menuOpen={menuOpen}
-                setMenuOpen={setMenuOpen}
                 onAbout={onAbout}
                 onLegend={onLegend}
                 onRecent={onRecent}
@@ -356,7 +349,6 @@ function CampusNavigator() {
                             selectedCategory={selectedCategory}
                             onLocationSelect={handleLocationSelect}
                             route={route}
-                            setMenuOpen={setMenuOpen}
                             mapTheme={mapTheme}
                         />
                     </TransformComponent>
@@ -369,7 +361,6 @@ function CampusNavigator() {
                     handleNavigationUI={handleNavigationUI}
                     setToastActive={setToastActive}
                     setToastContent={setToastContent}
-                    currentLocationKey={currentLocationKey}
                 />
 
                 {modalOpen && (
@@ -459,7 +450,6 @@ function CampusNavigator() {
 
                 {tutorialActive && (
                     <Tutorial
-                        active={tutorialActive}
                         onClose={() => setTutorialActive(false)}
                         setFiltersOpen={setFiltersOpen}
                         setIsInfoOpen={setIsInfoOpen}
