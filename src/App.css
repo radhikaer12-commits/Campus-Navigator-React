@@ -472,8 +472,7 @@ header > nav button:hover {
     min-width: 0;
 }
 
-#profile-btn,
-#visitors-mode-btn {
+#profile-btn {
     flex: 0 0 auto;
     width: 40px;
     height: 40px;
