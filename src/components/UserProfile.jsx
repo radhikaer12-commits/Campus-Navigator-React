@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../Context/AuthContext';
 
@@ -14,10 +14,6 @@ export default function UserProfile() {
     const [password, setPassword] = useState('');
     const [message, setMessage] = useState('');
     const [isSaving, setIsSaving] = useState(false);
-
-    useEffect(() => {
-        setEmail(User?.email || '');
-    }, [User]);
 
     async function handleSave(event) {
         event.preventDefault();

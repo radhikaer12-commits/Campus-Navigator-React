@@ -4,7 +4,7 @@ import { getProfileStorageKey } from "./utils/profileStorage";
 import { saveNotification } from "./utils/getNotifications";
 import LandingPage from "./components/LandingPage";
 import CampusNavigator from "./components/CampusNavigator";
-import { Routes, Route, Navigate } from "react-router-dom"
+import { Routes, Route, Navigate, useParams } from "react-router-dom"
 import { CampusLegend } from "./components/CampusLegend";
 import Admin from "./components/Admin";
 import Userfeedback from "./components/Userfeedback";
@@ -36,6 +36,27 @@ import EventsLayout from "./components/EventsLayout";
 import EventRegistration from "./components/EventRegistration";
 import MyRegistrations from "./components/MyRegistrations";
 const AdminGraphs = lazy(() => import("./components/AdminGraphs"));
+
+function RequireAdmin({ children }) {
+  const { User } = useAuth();
+
+  if (!User) return <Navigate to="/users/" replace />;
+  if (User.role !== "admin") return <Navigate to="/campus-navigator" replace />;
+
+  return children;
+}
+
+function RequireUserProfile() {
+  const { User } = useAuth();
+  const { userId } = useParams();
+
+  if (!User) return <Navigate to="/users/" replace />;
+  if (String(User.id) !== String(userId)) {
+    return <Navigate to={`/users/${User.id}`} replace />;
+  }
+
+  return <UserProfile />;
+}
 
 
 function App() {
@@ -171,10 +192,10 @@ function App() {
 
       </Route>
       <Route path="users/:userId"
-        element={<UserProfile />}>
+        element={<RequireUserProfile />}>
 
       </Route>
-      <Route path='/admin' element={<Admin />}>
+      <Route path='/admin' element={<RequireAdmin><Admin /></RequireAdmin>}>
         <Route path='userfeedback' element={<Userfeedback />}></Route>
         <Route path='editing-map-locations' element={<MapInformation />}></Route>
         <Route

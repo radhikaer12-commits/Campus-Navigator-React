@@ -10,12 +10,11 @@ export function AuthProvider({ children }) {
         return savedUser ? JSON.parse(savedUser) : null;
     });
 
-    const [visitorsMode, setVisitorsMode] = useState(false);
-
     useEffect(() => {
         if (User) {
             // Don't store the password in localStorage
-            const { password, ...safeUser } = User;
+            const safeUser = { ...User };
+            delete safeUser.password;
 
             localStorage.setItem(
                 "loggedInUser",
@@ -30,9 +29,7 @@ export function AuthProvider({ children }) {
         <AuthContext.Provider
             value={{
                 User,
-                setUser,
-                visitorsMode,
-                setVisitorsMode
+                setUser
             }}
         >
             {children}

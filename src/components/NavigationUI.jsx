@@ -1,10 +1,9 @@
-export default function ({ currentLocation, selectedLocation, walkTime,isInfoOpen,setIsInfoOpen,filtersOpen,setFiltersOpen,setRoute}) {
+export default function NavigationUI({ currentLocation, selectedLocation, walkTime, isInfoOpen, setIsInfoOpen, setRoute }) {
   const onExit = () => {
     setRoute([]);
     document.querySelector(".navigationUI").classList.remove('active');
     document.querySelector("#search-wrapper").classList.remove('hidden');
     setIsInfoOpen(!isInfoOpen);
-    setFiltersOpen(filtersOpen);
     document.querySelector("header").style.display = "";
     document.querySelector("#current-location-container").style.display = "";
 

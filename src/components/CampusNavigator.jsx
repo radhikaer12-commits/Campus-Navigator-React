@@ -31,17 +31,12 @@ function CampusNavigator() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     const { User } = useAuth();
-    const { visitorsMode } = useAuth();
 
     const currentLocationKey = getProfileStorageKey("currentLocation", User);
     const recentLocationsKey = getProfileStorageKey("recentLocations", User);
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
-
-    const { items: locations, loading, error } = useSelector(
-        state => state.locations
-    );
 
     useEffect(() => {
         dispatch(fetchLocations());
@@ -251,8 +246,7 @@ function CampusNavigator() {
 
         if (
             selectedLocation.category === "hostel" &&
-            !User &&
-            !visitorsMode
+            !User
         ) {
             alert(
                 "Restricted Access! Identity verification required. Please log-in or sign-in first."
@@ -328,8 +322,6 @@ function CampusNavigator() {
                     walkTime={walkTime}
                     isInfoOpen={isInfoOpen}
                     setIsInfoOpen={setIsInfoOpen}
-                    filtersOpen={filtersOpen}
-                    setFiltersOpen={setFiltersOpen}
                     setRoute={setRoute}
                 />
             </div>

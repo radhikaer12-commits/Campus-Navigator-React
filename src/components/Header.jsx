@@ -1,22 +1,17 @@
 import { useState } from "react";
 import SearchBar from "./SearchBar";
-import SearchFilters from "./SearchFilters";
-import MapThemePalette from "./MapThemePalette";
-import Filters from "./Filters";
 import MyLocation from "./MyLocation";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../Context/AuthContext";
-import Events from "./Events";
 
 function Header({
     search, setSearch, setSelectedLocation, onTheme, setIsInfoOpen, darkMode, onHowToUse,
     setMenuOpen, onRecent, onAbout, onLegend, setToastContent, setToastActive, currentLocation,
     setSearchBar, isSearchBar
 }) {
-    const { User, setUser } = useAuth();
+    const { User } = useAuth();
     const [isFood, setOnFood] = useState(false);
     const [mobileNavOpen, setMobileNavOpen] = useState(false);
-    const { visitorsMode, setVisitorsMode } = useAuth();
     const navigate = useNavigate();
     function handleHowToUse() {
         setMobileNavOpen(false);
@@ -80,26 +75,14 @@ function Header({
                         }}>Events</button>
                     </div>
                 </div>
-                {visitorsMode ? (
-                    <>
-                        <button id="visitors-mode-btn"
-                            onClick={() => {
-                                alert("You are currently accessing the campus through Visitor's Mode")
-                            }}><i className="fa-solid fa-user-check"></i></button>
-                        <span></span>
-                    </>
-                ) : (
-                    <button id="profile-btn"
-                        onClick={() => {
-                            if (!User) {
-                                navigate("/users/")
-                            } else {
-                                navigate(`/users/${User.id}`)
-                            }
-                        }}><i className="fa-solid fa-circle-user"></i></button>
-                )
-
-                }
+                <button id="profile-btn"
+                    onClick={() => {
+                        if (!User) {
+                            navigate("/users/")
+                        } else {
+                            navigate(`/users/${User.id}`)
+                        }
+                    }}><i className="fa-solid fa-circle-user"></i></button>
                 {User?.role === 'admin' && (
                     <button
                         id="admin-dashboard-btn"

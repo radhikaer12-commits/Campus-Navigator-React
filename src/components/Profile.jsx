@@ -6,7 +6,6 @@ export default function Profile() {
     const [isloggingin, setloggingin] = useState(true);
     const [loginId, setLoginId] = useState("");
     const { setUser } = useAuth();
-    const { setVisitorsMode } = useAuth();
     const [authError, setAuthError] = useState('');
 
     const handleLogin = async (event) => {
@@ -234,18 +233,6 @@ export default function Profile() {
                         <p>Already have an account ? <button onClick={() => {
                             setloggingin(true);
                         }}>Login Now!</button></p>
-                        <div id='visitors-mode-container'>
-                            <p>OR</p>
-                            <h4>Don't want to Sign - Up? - Enable <strong>Visitor's Mode</strong> to temporarily access all the Explore U. features.</h4>
-                            <button onClick={() => {
-                                setVisitorsMode(true);
-                                alert("Visitor's Mode Enabled for next 30 mins");
-                                navigate('/campus-navigator');
-                                setTimeout(() => {
-                                    setVisitorsMode(false)
-                                }, 30 * 60 * 1000)
-                            }}>Enable Visitor's Mode</button>
-                        </div>
                     </div>
                 )
             }

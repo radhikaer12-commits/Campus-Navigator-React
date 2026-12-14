@@ -197,46 +197,6 @@
     font-size: 0.875rem;
 }
 
-#visitors-mode-container {
-    margin-top: 4px;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 8px;
-}
-
-#visitors-mode-container p {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-}
-
-#visitors-mode-container h4 {
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: var(--text-secondary);
-    line-height: 1.4;
-}
-
-#visitors-mode-container button {
-    width: 100%;
-    padding: 10px 14px;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    background-color: var(--surface);
-    color: var(--text-primary);
-    font-size: 0.875rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-#visitors-mode-container button:hover {
-    background-color: var(--surface-hover);
-    border-color: var(--text-accent);
-}
-
 /* =========================================
    UserProfile — Mobile First
    ========================================= */

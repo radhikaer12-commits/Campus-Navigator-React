@@ -28,8 +28,7 @@ canvas {
         order: 0;
     }
 
-    #profile-btn,
-    #visitors-mode-btn {
+    #profile-btn {
         order: 1;
         margin-left: auto;
         flex: 0 0 42px;
@@ -333,8 +332,7 @@ canvas {
         font-size: 19px;
     }
 
-    #profile-btn,
-    #visitors-mode-btn {
+    #profile-btn {
         order: 2;
     }
 
